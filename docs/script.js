@@ -1,5 +1,5 @@
 /* ==========================================================================
-   iPhone Link v5.1.0 - Official Interactive Website Script (Pure Native Rust)
+   iPhone Link v5.2.0 - Official Interactive Website Script (Pure Native Rust)
    Zero Emoji - 100% Inline Vector SVG Icons - Obsidian Carbon & Apple Daylight
    ========================================================================== */
 (function () {
@@ -412,7 +412,7 @@
     if (typeof fetch !== "function") return Promise.resolve(null);
     var total = 0;
     var page = 0;
-    var nextUrl = "https://api.github.com/repos/kelvindaniyar/iphone-link/releases?per_page=100";
+    var nextUrl = "https://api.github.com/repos/shukanghuang/iphone-link/releases?per_page=100";
 
     function fetchPage(url) {
       if (!url || page >= LIVE_STATS_MAX_PAGES) {
@@ -451,7 +451,7 @@
 
   function fetchRepoStars() {
     if (typeof fetch !== "function") return Promise.resolve(null);
-    return fetch("https://api.github.com/repos/kelvindaniyar/iphone-link", { cache: "no-store" })
+    return fetch("https://api.github.com/repos/shukanghuang/iphone-link", { cache: "no-store" })
       .then(function (r) {
         if (!r || !r.ok) return null;
         return r.json();
@@ -722,7 +722,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     5. LIVE INTERACTIVE 1:1 SIMULATOR (iPhone Link v5.1.0)
+     5. LIVE INTERACTIVE 1:1 SIMULATOR (iPhone Link v5.2.0)
      -------------------------------------------------------------------------- */
   var SIM_TEXTS = {
     id: {
@@ -766,7 +766,7 @@
       clipStatusActive: "Universal Clipboard Aktif (Teks, Link & Gambar)",
       btnKb: "Tampilkan Keyboard Layar iPhone (Ctrl+K)",
       secUpdater: "PEMBARUAN & PRIVASI",
-      updReady: "v5.1.0 (Terbaru)",
+      updReady: "v5.2.0 (Terbaru)",
       btnCheckUpd: "Periksa Pembaruan",
       btnWipe: "Hapus Data Privasi",
       secDiag: "DIAGNOSTIK 5-TITIK",
@@ -780,7 +780,7 @@
       diagCodec: "Codec Video",
       diagReady60: "Siap (60 FPS)",
       drawerSaweriaBtn: "Dukung Kreator di Saweria",
-      drawerFooterCredit: "iPhone Link v5.1.0 by Kelvin Daniyar · GPL-3.0",
+      drawerFooterCredit: "iPhone Link v5.2.0 by Kelvin Daniyar · GPL-3.0",
       lsTitle: "Kirim File (LocalSend)",
       lsSecPeers: "PERANGKAT DI WI-FI",
       lsRescanBtn: "Pindai Ulang",
@@ -841,7 +841,7 @@
       clipStatusActive: "Universal Clipboard Active (Text, Links & Images)",
       btnKb: "Toggle iPhone On-Screen Keyboard (Ctrl+K)",
       secUpdater: "APP UPDATES & PRIVACY",
-      updReady: "v5.1.0 (Latest)",
+      updReady: "v5.2.0 (Latest)",
       btnCheckUpd: "Check for Updates",
       btnWipe: "Clear Privacy Data",
       secDiag: "5-POINT DIAGNOSTICS",
@@ -855,7 +855,7 @@
       diagCodec: "Video Codec",
       diagReady60: "Ready (60 FPS)",
       drawerSaweriaBtn: "Support Creator on Saweria",
-      drawerFooterCredit: "iPhone Link v5.1.0 by Kelvin Daniyar · GPL-3.0",
+      drawerFooterCredit: "iPhone Link v5.2.0 by Kelvin Daniyar · GPL-3.0",
       lsTitle: "Send Files (LocalSend)",
       lsSecPeers: "DEVICES ON WI-FI",
       lsRescanBtn: "Rescan",
@@ -1303,7 +1303,7 @@
     var connLabel = simState.conn === "wifi"
       ? "Wi-Fi 60fps"
       : (simState.conn === "airplay" ? "AirPlay HD" : "USB 60fps");
-    if (simReadoutEl) simReadoutEl.textContent = devLabel + " - " + connLabel + " (v5.1.0)";
+    if (simReadoutEl) simReadoutEl.textContent = devLabel + " - " + connLabel + " (v5.2.0)";
 
     var isEn = simState.lang === "en";
     if (simBadgeMirrorEl) {
@@ -1910,9 +1910,9 @@
   if (simCheckUpdBtn) {
     simCheckUpdBtn.addEventListener("click", function () {
       var msg = simState.lang === "en"
-        ? "iPhone Link v5.1.0 is up to date!"
-        : "iPhone Link v5.1.0 adalah versi terbaru!";
-      if (simUpdStatusEl) simUpdStatusEl.textContent = "v5.1.0";
+        ? "iPhone Link v5.2.0 is up to date!"
+        : "iPhone Link v5.2.0 adalah versi terbaru!";
+      if (simUpdStatusEl) simUpdStatusEl.textContent = "v5.2.0";
       showSimToast(msg);
     });
   }
@@ -2055,19 +2055,19 @@
   }
 
   /* --------------------------------------------------------------------------
-     6. FULL SITE LANGUAGE SWITCHER (ID <-> EN) & CHECKSUM VERIFIER (v5.1.0)
+     6. FULL SITE LANGUAGE SWITCHER (ID <-> EN) & CHECKSUM VERIFIER (v5.2.0)
      -------------------------------------------------------------------------- */
   var langIdBtn = document.getElementById("btn-lang-id");
   var langEnBtn = document.getElementById("btn-lang-en");
 
   var SHA_TABLE = {
     setup: {
-      name: "iPhone-Link-v5.1.0-Setup.exe",
+      name: "iPhone-Link-v5.2.0-Setup.exe",
       size: "52.75 MiB",
       sha: "C0E6670208B85D0079377302CF578EAA8ECBB16917B9300DB7C6F2A2359E6F8E"
     },
     zip: {
-      name: "iPhone-Link-Win64-Native-Rust-v5.1.0.zip",
+      name: "iPhone-Link-Win64-Native-Rust-v5.2.0.zip",
       size: "10.98 MiB",
       sha: "44CD9F7AC8AB0E6C1B1D6960A8CE87E20EB51F38FA60A499775F7EC03B42A958"
     },
@@ -2166,9 +2166,9 @@
       var typ = (document.getElementById("fb-type") || {}).value || "Feedback";
       var dev = (document.getElementById("fb-device") || {}).value || "Windows 11 / iOS 17-27";
       var msg = (document.getElementById("fb-msg") || {}).value || "";
-      var title = encodeURIComponent("[v5.1.0 " + typ + "] " + dev);
+      var title = encodeURIComponent("[v5.2.0 " + typ + "] " + dev);
       var body = encodeURIComponent("**Category:** " + typ + "\n**Device / OS:** " + dev + "\n\n**Message:**\n" + msg);
-      window.open("https://github.com/kelvindaniyar/iphone-link/issues/new?title=" + title + "&body=" + body, "_blank", "noopener");
+      window.open("https://github.com/shukanghuang/iphone-link/issues/new?title=" + title + "&body=" + body, "_blank", "noopener");
     });
   }
 

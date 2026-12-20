@@ -2329,7 +2329,7 @@ pub fn dispatch_physical_button_name(name: &str, state: &str) -> Result<bool, St
     }
 
     let (page, usage, hold_ms) = resolve_named_button(&n)
-        .ok_or_else(|| format!("Tombol HID tidak dikenal: {name}"))?;
+        .ok_or_else(|| format!("未知的 HID 按键：{name}"))?;
     let ev_down = ButtonEvent {
         page,
         usage,
@@ -2478,12 +2478,12 @@ pub fn dispatch_physical_swipe_direction(direction: &str) -> Result<bool, String
         }
         "notifications" | "notif" | "control" | "control-center" | "control_center" => {
             let steps = build_system_top_edge_swipe_steps(&dir, get_active_rotation_deg())
-                .ok_or_else(|| format!("Arah gestur tidak dikenal: {direction}"))?;
+                .ok_or_else(|| format!("未知的手势方向：{direction}"))?;
             let sent = dispatch_physical_touch_steps(&steps);
             crate::mirror::request_live_pli();
             Ok(sent)
         }
-        _ => Err(format!("Arah gestur tidak dikenal: {direction}")),
+        _ => Err(format!("未知的手势方向：{direction}")),
     }
 }
 

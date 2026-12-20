@@ -1676,6 +1676,7 @@ fn validate_public_external_url(url: &str) -> bool {
         "https://saweria.co/kelvindaniyar"
             | "https://github.com/kelvindaniyar"
             | "https://github.com/kelvindaniyar/iphone-link"
+            | "https://github.com/shukanghuang/iphone-link"
             | "https://github.com/teyboxv1/pane-iphone-mirror-windows"
             | "https://www.icloud.com/shortcuts/bbb096d97e174c1386f15e31aedef8ff"
             | "ms-windows-store://pdp/?ProductId=9n4wgh0z6vhq"
@@ -2217,7 +2218,7 @@ fn spawn_native_localsend_file_picker(
             let title_w = to_wide(if lang_en {
                 "Choose files to send to iPhone (LocalSend)"
             } else {
-                "Pilih file untuk dikirim ke iPhone (LocalSend)"
+                "选择要发送到 iPhone 的文件（LocalSend）"
             });
             let filter_w: Vec<u16> = "All Files (*.*)\0*.*\0\0".encode_utf16().collect();
 
@@ -2426,7 +2427,7 @@ fn pick_localsend_folder_dialog_sync(initial_dir: &Path, lang_en: bool) -> Optio
             let title_w = to_wide(if lang_en {
                 "Choose LocalSend Receive Folder"
             } else {
-                "Pilih Folder Penerima LocalSend"
+                "选择 LocalSend 接收文件夹"
             });
             let _ = set_title(dialog_ptr, title_w.as_ptr());
         }
@@ -2517,7 +2518,7 @@ fn spawn_localsend_folder_picker(
 
 fn open_localsend_receive_folder(dir: &Path) -> Result<(), String> {
     if let Err(e) = fs::create_dir_all(dir) {
-        return Err(format!("Gagal membuat folder tujuan: {e}"));
+        return Err(format!("创建目标文件夹失败：{e}"));
     }
     let dry_run = cfg!(test)
         || std::env::var("IPHONE_LINK_DRY_RUN_SHELL_OPEN")
@@ -2530,7 +2531,7 @@ fn open_localsend_receive_folder(dir: &Path) -> Result<(), String> {
         return Ok(());
     }
     let Some(sh_exec) = win32().shell_execute_w else {
-        return Err("ShellExecuteW tidak tersedia".to_string());
+        return Err("ShellExecuteW 不可用".to_string());
     };
     let op_w = to_wide("open");
     let path_str = dir.to_string_lossy();
@@ -2549,7 +2550,7 @@ fn open_localsend_receive_folder(dir: &Path) -> Result<(), String> {
     if res > 32 {
         Ok(())
     } else {
-        Err(format!("Gagal membuka Explorer (kode {res})"))
+        Err(format!("无法打开资源管理器（代码 {res}）"))
     }
 }
 
@@ -2575,7 +2576,7 @@ fn format_localsend_batch_summary(files: &[LocalSendUploadFile], lang_en: bool) 
         return if lang_en {
             "0 files".to_string()
         } else {
-            "0 file".to_string()
+            "0 个文件".to_string()
         };
     };
     let leaf = Path::new(&first.file_name)
@@ -2588,7 +2589,7 @@ fn format_localsend_batch_summary(files: &[LocalSendUploadFile], lang_en: bool) 
     } else if lang_en {
         format!("{leaf} (+{} more)", files.len() - 1)
     } else {
-        format!("{leaf} (+{} lainnya)", files.len() - 1)
+        format!("{leaf}（另 +{} 个）", files.len() - 1)
     }
 }
 
@@ -2622,7 +2623,7 @@ fn collect_effective_hint_ips(
 
 fn format_peer_meta_label(peer: &LocalSendPeer, lang_en: bool) -> String {
     let proto = peer.protocol.as_str().to_ascii_uppercase();
-    let ready = if lang_en { "Ready" } else { "Siap" };
+    let ready = if lang_en { "Ready" } else { "就绪" };
     if !peer.device_model.is_empty() {
         format!("{} · {} · {}", peer.device_model, proto, ready)
     } else {
@@ -2642,12 +2643,12 @@ pub fn format_localsend_card1_subtitle(
         if lang_en {
             "No active device detected (see Status below)".to_string()
         } else {
-            "Belum ada perangkat aktif (lihat Status di bawah)".to_string()
+            "未检测到活动设备（见下方状态）".to_string()
         }
     } else if lang_en {
         "Open LocalSend on iPhone, then tap Rescan".to_string()
     } else {
-        "Buka LocalSend di iPhone, lalu klik Pindai Ulang".to_string()
+        "在 iPhone 上打开 LocalSend，然后点击“重新扫描”".to_string()
     }
 }
 
@@ -2905,13 +2906,13 @@ fn format_eta_compact(eta_secs: Option<u64>, lang_en: bool) -> Option<String> {
         Some(if lang_en {
             format!("{mins}m {rem}s left")
         } else {
-            format!("sisa {mins} mnt {rem} dtk")
+            format!("剩余 {mins} 分 {rem} 秒")
         })
     } else {
         Some(if lang_en {
             format!("{secs}s left")
         } else {
-            format!("sisa {secs} dtk")
+            format!("剩余 {secs} 秒")
         })
     }
 }
@@ -2924,9 +2925,9 @@ pub fn format_localsend_telemetry_lines(
     let total_files = p.file_count.max(1);
     let verb = match (p.direction, lang_en) {
         (LocalSendTransferDirection::Sending, true) => "Sending",
-        (LocalSendTransferDirection::Sending, false) => "Mengirim",
+        (LocalSendTransferDirection::Sending, false) => "发送中",
         (LocalSendTransferDirection::Receiving, true) => "Receiving",
-        (LocalSendTransferDirection::Receiving, false) => "Menerima",
+        (LocalSendTransferDirection::Receiving, false) => "接收中",
     };
     let leaf = Path::new(&p.current_file)
         .file_name()
@@ -2952,7 +2953,7 @@ pub fn sanitize_pasteboard_error_for_ui(raw_err: &str, is_en: bool) -> &'static 
         return if is_en {
             "Clipboard sync timed out, retrying..."
         } else {
-            "Sinkronisasi clipboard lambat, mencoba ulang..."
+            "剪贴板同步超时，正在重试..."
         };
     }
     if pasteboard::is_transient_xpc_transport_error(raw_err)
@@ -2962,7 +2963,7 @@ pub fn sanitize_pasteboard_error_for_ui(raw_err: &str, is_en: bool) -> &'static 
         return if is_en {
             "Reconnecting clipboard channel..."
         } else {
-            "Menyambung ulang saluran clipboard..."
+            "正在重新连接剪贴板通道..."
         };
     }
     if lower.contains("unavailable")
@@ -2970,12 +2971,12 @@ pub fn sanitize_pasteboard_error_for_ui(raw_err: &str, is_en: bool) -> &'static 
         || lower.contains("absent")
         || lower.contains("not ready")
         || lower.contains("no active")
-        || lower.contains("belum siap")
+        || lower.contains("未就绪")
     {
         return if is_en {
             "CoreDevice Pasteboard unavailable (fallback mode)"
         } else {
-            "Pasteboard CoreDevice belum siap (mode fallback)"
+            "CoreDevice 剪贴板不可用（回退模式）"
         };
     }
     if (lower.contains("image") || lower.contains("gambar"))
@@ -2988,7 +2989,7 @@ pub fn sanitize_pasteboard_error_for_ui(raw_err: &str, is_en: bool) -> &'static 
         return if is_en {
             "Clipboard image exceeds 20 MB limit"
         } else {
-            "Gambar clipboard melebihi batas 20 MB"
+            "剪贴板图片超过 20 MB 上限"
         };
     }
     if (lower.contains("text") || lower.contains("teks"))
@@ -3001,13 +3002,13 @@ pub fn sanitize_pasteboard_error_for_ui(raw_err: &str, is_en: bool) -> &'static 
         return if is_en {
             "Clipboard text exceeds 2 MB limit"
         } else {
-            "Teks clipboard melebihi batas 2 MB"
+            "剪贴板文本超过 2 MB 上限"
         };
     }
     if is_en {
         "Clipboard sync temporarily interrupted"
     } else {
-        "Sinkronisasi clipboard sementara terkendala"
+        "剪贴板同步暂时中断"
     }
 }
 
@@ -3023,7 +3024,7 @@ pub fn format_clipboard_sync_status_text(
             if lang_en {
                 "Auto-sync paused".to_string()
             } else {
-                "Sinkronisasi otomatis dimatikan".to_string()
+                "自动同步已暂停".to_string()
             },
         );
     }
@@ -3039,7 +3040,7 @@ pub fn format_clipboard_sync_status_text(
             if lang_en {
                 "CoreDevice Pasteboard Active (Text & Image)".to_string()
             } else {
-                "CoreDevice Pasteboard Aktif (Teks & Gambar)".to_string()
+                "CoreDevice 剪贴板已启用（文本与图片）".to_string()
             },
         ),
         PasteboardCapability::Unsupported => (
@@ -3047,7 +3048,7 @@ pub fn format_clipboard_sync_status_text(
             if lang_en {
                 "PasteboardService unavailable; Ctrl+V uses HID typing fallback".to_string()
             } else {
-                "PasteboardService tidak tersedia; Ctrl+V tetap memakai ketik HID".to_string()
+                "PasteboardService 不可用；Ctrl+V 将回退为 HID 模拟输入".to_string()
             },
         ),
         PasteboardCapability::Idle => (
@@ -3055,7 +3056,7 @@ pub fn format_clipboard_sync_status_text(
             if lang_en {
                 "Standby: ready when iPhone mirroring starts".to_string()
             } else {
-                "Siaga: aktif otomatis saat mirroring berjalan".to_string()
+                "待机：iPhone 镜像开始后自动启用".to_string()
             },
         ),
     }
@@ -3084,7 +3085,7 @@ pub fn format_localsend_receiver_status_text(
             if lang_en {
                 format!("Active on port {port} · Alias: {alias}")
             } else {
-                format!("Aktif di port {port} · Alias: {alias}")
+                format!("已在端口 {port} 上启用 · 别名：{alias}")
             },
         ),
         LocalSendReceiverStatus::Stopped => (
@@ -3092,7 +3093,7 @@ pub fn format_localsend_receiver_status_text(
             if lang_en {
                 "Receiver paused (iPhone to PC off).".to_string()
             } else {
-                "Penerima nonaktif (terima dari iPhone mati).".to_string()
+                "接收已暂停（iPhone -> PC 已关闭）。".to_string()
             },
         ),
         LocalSendReceiverStatus::PortInUse { port } => (
@@ -3100,7 +3101,7 @@ pub fn format_localsend_receiver_status_text(
             if lang_en {
                 format!("Port {port} is used by another LocalSend app.")
             } else {
-                format!("Port {port} sedang dipakai aplikasi LocalSend lain.")
+                format!("端口 {port} 正被其他 LocalSend 应用占用。")
             },
         ),
         LocalSendReceiverStatus::Error(msg) => ("error", msg.clone()),
@@ -3270,12 +3271,12 @@ fn apply_localsend_event_to_ui(
             u.set_localsend_title(SharedString::from(if lang_en {
                 "Finding iPhone LocalSend..."
             } else {
-                "Mencari LocalSend di iPhone..."
+                "正在查找 iPhone 上的 LocalSend..."
             }));
             u.set_localsend_detail(SharedString::from(if lang_en {
                 "Probing LAN Wi-Fi and multicast 53317..."
             } else {
-                "Memindai Wi-Fi LAN dan multicast 53317..."
+                "正在探测局域网 Wi-Fi 与 53317 多播..."
             }));
             u.set_localsend_progress(0.15);
         }
@@ -3304,7 +3305,7 @@ fn apply_localsend_event_to_ui(
                         u.set_localsend_title(SharedString::from(if lang_en {
                             "LocalSend Scan Result"
                         } else {
-                            "Hasil Pindai LocalSend"
+                            "LocalSend 扫描结果"
                         }));
                         u.set_localsend_detail(SharedString::from(err_msg));
                         u.set_localsend_progress(0.0);
@@ -3354,12 +3355,12 @@ fn apply_localsend_event_to_ui(
             u.set_localsend_title(SharedString::from(if lang_en {
                 "Choose Target iPhone"
             } else {
-                "Pilih iPhone Tujuan"
+                "选择目标 iPhone"
             }));
             u.set_localsend_detail(SharedString::from(if lang_en {
                 "Multiple LocalSend devices found on LAN"
             } else {
-                "Ditemukan beberapa perangkat LocalSend di LAN"
+                "局域网中发现多台 LocalSend 设备"
             }));
             u.set_localsend_progress(0.0);
         }
@@ -3381,13 +3382,13 @@ fn apply_localsend_event_to_ui(
             u.set_localsend_title(SharedString::from(if lang_en {
                 format!("Waiting for {peer_alias}...")
             } else {
-                format!("Menunggu konfirmasi di {peer_alias}...")
+                format!("正在等待 {peer_alias} 确认...")
             }));
             let (sz_detail, _) = format_localsend_transfer_detail(1, file_count, total_bytes, total_bytes);
             u.set_localsend_detail(SharedString::from(if lang_en {
                 format!("{file_count} item(s) - {sz_detail} - Tap Accept on iPhone")
             } else {
-                format!("{file_count} file - {sz_detail} - Ketuk Terima di iPhone")
+                format!("{file_count} 个文件 - {sz_detail} - 请在 iPhone 上点击“接受”")
             }));
             u.set_localsend_progress(0.25);
         }
@@ -3402,7 +3403,7 @@ fn apply_localsend_event_to_ui(
             u.set_localsend_title(SharedString::from(if lang_en {
                 "LocalSend PIN Required"
             } else {
-                "Diperlukan PIN LocalSend"
+                "需要 LocalSend PIN"
             }));
             u.set_localsend_detail(SharedString::from(message));
             u.set_localsend_progress(0.0);
@@ -3470,18 +3471,18 @@ fn apply_localsend_event_to_ui(
             let card_title = if lang_en {
                 format!("Incoming from {peer_alias}")
             } else {
-                format!("Kiriman masuk dari {peer_alias}")
+                format!("来自 {peer_alias} 的传入文件")
             };
             let offer_title = if peer_model.trim().is_empty() {
                 if lang_en {
                     format!("{peer_alias} wants to send {file_count} file(s)")
                 } else {
-                    format!("{peer_alias} ingin mengirim {file_count} file")
+                    format!("{peer_alias} 想要发送 {file_count} 个文件")
                 }
             } else if lang_en {
                 format!("{peer_alias} ({peer_model}) wants to send {file_count} file(s)")
             } else {
-                format!("{peer_alias} ({peer_model}) ingin mengirim {file_count} file")
+                format!("{peer_alias}（{peer_model}）想要发送 {file_count} 个文件")
             };
             let sz = format_single_size_compact(total_bytes);
             let mut names_vec: Vec<&str> = preview_names
@@ -3551,7 +3552,7 @@ fn apply_localsend_event_to_ui(
             u.set_localsend_title(SharedString::from(if lang_en {
                 format!("Received {files_received} file(s) from {peer_alias}")
             } else {
-                format!("Diterima {files_received} file dari {peer_alias}")
+                format!("已接收来自 {peer_alias} 的 {files_received} 个文件")
             }));
             let sz = format_single_size_compact(total_bytes);
             let first_leaf = saved_names
@@ -3564,9 +3565,9 @@ fn apply_localsend_event_to_ui(
             } else if lang_en {
                 format!("{first_leaf} (+{} more)", files_received - 1)
             } else {
-                format!("{first_leaf} (+{} lainnya)", files_received - 1)
+                format!("{first_leaf}（另 +{} 个）", files_received - 1)
             };
-            let prefix = if lang_en { "[Received]" } else { "[Terima]" };
+            let prefix = if lang_en { "[Received]" } else { "[已接收]" };
             u.set_localsend_detail(SharedString::from(format!("{sum_core} · {sz}")));
             u.set_localsend_progress(1.0);
             push_localsend_session_history(
@@ -3605,7 +3606,7 @@ fn apply_localsend_event_to_ui(
             u.set_localsend_title(SharedString::from(if lang_en {
                 format!("Sent {files_sent} file(s) to {peer_alias}")
             } else {
-                format!("Terkirim {files_sent} file ke {peer_alias}")
+                format!("已向 {peer_alias} 发送 {files_sent} 个文件")
             }));
             let (sz, _) = format_localsend_transfer_detail(1, 1, total_bytes, total_bytes);
             u.set_localsend_detail(SharedString::from(sz.clone()));
@@ -3616,13 +3617,13 @@ fn apply_localsend_event_to_ui(
                     if lang_en {
                         format!("{files_sent} file(s)")
                     } else {
-                        format!("{files_sent} file")
+                        format!("{files_sent} 个文件")
                     }
                 } else {
                     s
                 }
             };
-            let prefix = if lang_en { "[Sent]" } else { "[Kirim]" };
+            let prefix = if lang_en { "[Sent]" } else { "[已发送]" };
             push_localsend_session_history(
                 u,
                 history,
@@ -3646,14 +3647,14 @@ fn apply_localsend_event_to_ui(
             u.set_localsend_title(SharedString::from(if lang_en {
                 "Transfer Cancelled"
             } else {
-                "Pengiriman Dibatalkan"
+                "传输已取消"
             }));
             u.set_localsend_detail(SharedString::from(message.as_str()));
             u.set_localsend_progress(0.0);
             let sum_lbl = {
                 let s = batch_label.borrow().clone();
                 if s.is_empty() {
-                    if lang_en { "Cancelled".to_string() } else { "Dibatalkan".to_string() }
+                    if lang_en { "Cancelled".to_string() } else { "已取消".to_string() }
                 } else {
                     s
                 }
@@ -3676,7 +3677,7 @@ fn apply_localsend_event_to_ui(
             u.set_localsend_title(SharedString::from(if lang_en {
                 "LocalSend Transfer Failed"
             } else {
-                "Gagal Mengirim via LocalSend"
+                "LocalSend 传输失败"
             }));
             u.set_localsend_detail(SharedString::from(message.as_str()));
             u.set_localsend_progress(0.0);
@@ -4702,7 +4703,7 @@ fn parse_launchpad_from_status(val: &serde_json::Value, lang_en: bool) -> Launch
                     if lang_en {
                         format!("{model} · {badge} · iPhone IP: {ip}")
                     } else {
-                        format!("{model} · {badge} · IP iPhone: {ip}")
+                        format!("{model} · {badge} · iPhone IP：{ip}")
                     }
                 } else {
                     format!("{model} · {badge}")
@@ -4724,20 +4725,20 @@ fn parse_launchpad_from_status(val: &serde_json::Value, lang_en: bool) -> Launch
     let model_name = hero_base.to_string();
     let hero_title = if !sel_name.is_empty() {
         if sel_ready {
-            if lang_en { format!("{hero_base} ready") } else { format!("{hero_base} siap") }
+            if lang_en { format!("{hero_base} ready") } else { format!("{hero_base} 就绪") }
         } else {
             format!("{hero_base} (Offline)")
         }
     } else if lang_en {
         "Connect your iPhone".to_string()
     } else {
-        "Hubungkan iPhone Anda".to_string()
+        "连接你的 iPhone".to_string()
     };
 
     let hero_subtitle = if lang_en {
         "Unlock screen, then press Start mirroring.".to_string()
     } else {
-        "Buka kunci, lalu tekan Mulai mirroring.".to_string()
+        "解锁屏幕，然后点击“开始镜像”。".to_string()
     };
 
     let pill_title = if !sel_name.is_empty() {
@@ -4745,7 +4746,7 @@ fn parse_launchpad_from_status(val: &serde_json::Value, lang_en: bool) -> Launch
     } else if lang_en {
         "Scanning iOS devices...".to_string()
     } else {
-        "Memindai perangkat iOS...".to_string()
+        "正在扫描 iOS 设备...".to_string()
     };
     let pill_detail = if !sel_detail.is_empty() {
         sel_detail.clone()
@@ -4756,31 +4757,31 @@ fn parse_launchpad_from_status(val: &serde_json::Value, lang_en: bool) -> Launch
         if lang_en {
             format!("Wi-Fi Ready (iPhone LAN IP: {sel_ip})")
         } else {
-            format!("Wi-Fi Siap (IP iPhone di LAN: {sel_ip})")
+            format!("Wi-Fi 就绪（iPhone 局域网 IP：{sel_ip}）")
         }
     } else if sel_ready && !sel_detail.is_empty() {
         sel_detail.clone()
     } else if lang_en {
         "Ready to scan iPhone over LAN Wi-Fi.".to_string()
     } else {
-        "Siap memindai iPhone di jaringan Wi-Fi LAN.".to_string()
+        "已就绪，可通过局域网 Wi-Fi 扫描 iPhone。".to_string()
     };
     let status_pill_short = if sel_wifi && !sel_ip.is_empty() {
         if lang_en {
             format!("Wi-Fi · iPhone IP: {sel_ip}")
         } else {
-            format!("Wi-Fi · IP iPhone: {sel_ip}")
+            format!("Wi-Fi · iPhone IP：{sel_ip}")
         }
     } else if sel_usb {
         if lang_en {
             "USB Ready".to_string()
         } else {
-            "USB Siap".to_string()
+            "USB 就绪".to_string()
         }
     } else if lang_en {
         "Ready".to_string()
     } else {
-        "Siap".to_string()
+        "就绪".to_string()
     };
     let status_pill_wide = status_pill_short.clone();
 
@@ -4808,7 +4809,7 @@ fn build_diag_rows_from_json(val: &serde_json::Value, lang_en: bool) -> Vec<Diag
         let status = if lang_en {
             d.get(lbl_en_key).and_then(|v| v.as_str()).unwrap_or(if ok { "OK" } else { "Pending" })
         } else {
-            d.get(lbl_id_key).and_then(|v| v.as_str()).unwrap_or(if ok { "Siap" } else { "Belum" })
+            d.get(lbl_id_key).and_then(|v| v.as_str()).unwrap_or(if ok { "就绪" } else { "未就绪" })
         };
         DiagRow {
             label: SharedString::from(if lang_en { label_en } else { label_id }),
@@ -4820,15 +4821,15 @@ fn build_diag_rows_from_json(val: &serde_json::Value, lang_en: bool) -> Vec<Diag
     let dev_status = if lang_en {
         d.get("developer_mode_label").and_then(|v| v.as_str()).unwrap_or("Check USB")
     } else {
-        d.get("developer_mode_label_id").and_then(|v| v.as_str()).unwrap_or("Cek via USB")
+        d.get("developer_mode_label_id").and_then(|v| v.as_str()).unwrap_or("通过 USB 检查")
     };
     vec![
         item("Apple USB Driver", "Apple USB Driver", "apple_driver_installed", "apple_driver_label_id", "apple_driver_label"),
-        item("Layanan Apple Mobile", "Apple Mobile Service", "apple_service_running", "apple_service_label_id", "apple_service_label"),
-        item("Layanan usbmuxd (27015)", "usbmuxd Service (27015)", "tcp_port_27015_normal", "tcp_port_label_id", "tcp_port_label"),
-        item("Codec Video HEVC 60fps", "HEVC 60fps Video Codec", "hevc_codec_installed", "hevc_codec_label_id", "hevc_codec_label"),
+        item("Apple 移动设备服务", "Apple Mobile Service", "apple_service_running", "apple_service_label_id", "apple_service_label"),
+        item("usbmuxd 服务 (27015)", "usbmuxd Service (27015)", "tcp_port_27015_normal", "tcp_port_label_id", "tcp_port_label"),
+        item("HEVC 60fps 视频编解码器", "HEVC 60fps Video Codec", "hevc_codec_installed", "hevc_codec_label_id", "hevc_codec_label"),
         DiagRow {
-            label: SharedString::from(if lang_en { "iOS Developer Mode" } else { "Developer Mode iOS" }),
+            label: SharedString::from(if lang_en { "iOS Developer Mode" } else { "iOS 开发者模式" }),
             status: SharedString::from(dev_status),
             ok: dev_ok,
         },
@@ -4853,12 +4854,12 @@ fn extract_amfi_ui_feedback(dv: &serde_json::Value, lang_en: bool) -> (bool, Str
                 if lang_en {
                     "Developer Mode menu revealed on your iPhone. Open Settings -> Privacy & Security -> Developer Mode -> Turn On.".to_string()
                 } else {
-                    "Menu Developer Mode berhasil dimunculkan. Buka Pengaturan -> Privasi & Keamanan -> Mode Pengembang -> Nyalakan.".to_string()
+                    "已在你 iPhone 上显示“开发者模式”菜单。请打开 设置 -> 隐私与安全性 -> 开发者模式 -> 打开。".to_string()
                 }
             } else if lang_en {
                 "Connect your iPhone via USB cable, unlock it, and tap Trust This Computer first.".to_string()
             } else {
-                "Hubungkan iPhone via kabel USB, buka kunci layar, & ketuk Trust This Computer terlebih dahulu.".to_string()
+                "请先用 USB 数据线连接 iPhone，解锁屏幕，并点击“信任此电脑”。".to_string()
             }
         });
     (ok, msg)
@@ -4896,12 +4897,12 @@ fn format_updater_ui_state(
         if lang_en {
             format!("New version available: iPhone Link v{latest_ver}")
         } else {
-            format!("Tersedia pembaruan: iPhone Link v{latest_ver}")
+            format!("有新版本可用：iPhone Link v{latest_ver}")
         }
     } else if lang_en {
         format!("iPhone Link v{} is up to date.", crate::updater::CURRENT_VERSION)
     } else {
-        format!("iPhone Link v{} sudah versi terbaru.", crate::updater::CURRENT_VERSION)
+        format!("iPhone Link v{} 已是最新版本。", crate::updater::CURRENT_VERSION)
     };
     (update_avail, latest_ver, release_url, download_url, status_text)
 }
@@ -4916,8 +4917,8 @@ fn format_anti_blank_overlay_copy(reason: &str, lang_en: bool) -> (String, Strin
                 )
             } else {
                 (
-                    "Media Feature Pack Belum Terpasang".to_string(),
-                    "Windows Edisi N/KN belum memiliki codec Media Foundation (H.264/HEVC). Buka Optional Features, pasang Media Feature Pack, lalu restart Windows.".to_string(),
+                    "需要安装 Media Feature Pack".to_string(),
+                    "Windows N/KN 版缺少 Media Foundation 编解码器（H.264/HEVC）。请打开“可选功能”，安装 Media Feature Pack，然后重启 Windows。".to_string(),
                 )
             }
         }
@@ -4929,8 +4930,8 @@ fn format_anti_blank_overlay_copy(reason: &str, lang_en: bool) -> (String, Strin
                 )
             } else {
                 (
-                    "Mode AirPlay Diperlukan (iOS < 27)".to_string(),
-                    "Apple membatasi mirroring USB 60fps & kontrol mouse/keyboard hanya untuk iOS 27+. Lanjut ke Mode AirPlay (Wi-Fi) untuk tampilan & audio saja.".to_string(),
+                    "需要使用 AirPlay 模式（iOS < 27）".to_string(),
+                    "Apple 仅允许 iOS 27+ 使用 60fps USB 镜像及鼠标/键盘控制。请切换到 AirPlay 模式（Wi-Fi），仅支持画面与音频（只读观看）。".to_string(),
                 )
             }
         }
@@ -4942,8 +4943,8 @@ fn format_anti_blank_overlay_copy(reason: &str, lang_en: bool) -> (String, Strin
                 )
             } else {
                 (
-                    "Codec Video HEVC Belum Terpasang".to_string(),
-                    "PC belum memiliki HEVC Video Extensions. Pindah ke Mode AirPlay H.264 (berjalan di semua PC Windows 10/11) atau pasang HEVC Gratis.".to_string(),
+                    "此电脑缺少 HEVC 编解码器".to_string(),
+                    "你的电脑尚未安装 HEVC Video Extensions。请切换到 AirPlay H.264（适用于所有 Windows 10/11 电脑），或安装免费 HEVC。".to_string(),
                 )
             }
         }
@@ -4955,8 +4956,8 @@ fn format_anti_blank_overlay_copy(reason: &str, lang_en: bool) -> (String, Strin
                 )
             } else {
                 (
-                    "Dekoder HEVC GPU Gagal Dimulai".to_string(),
-                    "Dekoder hardware HEVC gagal diinisialisasi. Pindah ke Mode AirPlay H.264 (bawaan Windows) atau pasang HEVC Gratis.".to_string(),
+                    "硬件 HEVC 解码器启动失败".to_string(),
+                    "GPU HEVC 解码初始化失败。请切换到 AirPlay H.264（Windows 内置解码器），或安装免费 HEVC 扩展。".to_string(),
                 )
             }
         }
@@ -4968,8 +4969,8 @@ fn format_anti_blank_overlay_copy(reason: &str, lang_en: bool) -> (String, Strin
                 )
             } else {
                 (
-                    "Belum Ada Frame Video Masuk".to_string(),
-                    "Sesi berjalan tetapi belum ada frame tampil setelah 7 detik. Pindah ke AirPlay H.264 (kompatibel iOS 17-26 & Win 10) atau pasang HEVC Gratis.".to_string(),
+                    "尚未收到视频帧".to_string(),
+                    "镜像已启动，但 7 秒后仍无画面。请切换到 AirPlay H.264（兼容 iOS 17-26 与 Win 10），或安装免费 HEVC。".to_string(),
                 )
             }
         }
@@ -5000,7 +5001,7 @@ pub fn parse_start_mirror_outcome_v2(resp: &str, lang_en: bool) -> StartMirrorOu
             return StartMirrorOutcome::Error(if lang_en {
                 "Failed to parse start-mirror response from local engine.".to_string()
             } else {
-                "Gagal membaca respons mulai mirroring dari mesin lokal.".to_string()
+                "无法解析本地引擎返回的启动镜像响应。".to_string()
             });
         }
     };
@@ -5075,7 +5076,7 @@ pub fn parse_start_mirror_outcome_v2(resp: &str, lang_en: bool) -> StartMirrorOu
         let fallback = if lang_en {
             "Could not start mirroring. Verify iPhone unlock & USB/Wi-Fi connection."
         } else {
-            "Gagal memulai mirroring. Pastikan iPhone terbuka kuncinya & koneksi USB/Wi-Fi aktif."
+            "无法开始镜像。请确认 iPhone 已解锁且 USB/Wi-Fi 连接正常。"
         };
         return StartMirrorOutcome::Error(if err_msg.is_empty() {
             fallback.to_string()
@@ -5164,9 +5165,9 @@ fn resolve_udid_and_start_mirror_v2(
 
     if udid.is_empty() && mode != "airplay" {
         return StartMirrorOutcome::Error(if lang_en {
-            "No iPhone selected or detected yet. Plug in USB or tap Pindai Wi-Fi first.".to_string()
+            "No iPhone selected or detected yet. Plug in USB or tap Scan Wi-Fi first.".to_string()
         } else {
-            "Belum ada iPhone terdeteksi. Hubungkan kabel USB atau klik Pindai Wi-Fi terlebih dahulu.".to_string()
+            "尚未选择或检测到 iPhone。请先插入 USB 或点击“扫描 Wi-Fi”。".to_string()
         });
     }
 
@@ -5384,25 +5385,25 @@ pub fn resolve_topbar_status_pill_text(
             }
         }
         "waiting_airplay" => {
-            if lang_en { "AirPlay Ready".to_string() } else { "AirPlay Siap".to_string() }
+            if lang_en { "AirPlay Ready".to_string() } else { "AirPlay 就绪".to_string() }
         }
         "starting" => {
             if stage == "waiting_airplay" || airplay_active || transport.eq_ignore_ascii_case("airplay") {
-                if lang_en { "AirPlay Ready".to_string() } else { "AirPlay Siap".to_string() }
+                if lang_en { "AirPlay Ready".to_string() } else { "AirPlay 就绪".to_string() }
             } else if lang_en {
                 "Connecting\u{2026}".to_string()
             } else {
-                "Menyambungkan\u{2026}".to_string()
+                "正在连接…".to_string()
             }
         }
         "error" => "Error".to_string(),
         _ => {
             if stage == "waiting_airplay" {
-                if lang_en { "AirPlay Ready".to_string() } else { "AirPlay Siap".to_string() }
+                if lang_en { "AirPlay Ready".to_string() } else { "AirPlay 就绪".to_string() }
             } else if lang_en {
                 "Ready".to_string()
             } else {
-                "Siap".to_string()
+                "就绪".to_string()
             }
         }
     }
@@ -5502,11 +5503,11 @@ pub fn compute_audio_ui_presentation(
             live_active: false,
             live_state: "device",
             bt_active: false,
-            telemetry_text: if lang_en { "iPhone Only" } else { "Di iPhone" }.to_string(),
+            telemetry_text: if lang_en { "iPhone Only" } else { "仅 iPhone" }.to_string(),
             banner_text: if lang_en {
                 "Audio played on iPhone only"
             } else {
-                "Audio diputar di iPhone saja"
+                "音频仅在 iPhone 上播放"
             }
             .to_string(),
         };
@@ -5520,7 +5521,7 @@ pub fn compute_audio_ui_presentation(
             banner_text: if lang_en {
                 "PC Audio muted (Alt+M to unmute)"
             } else {
-                "Audio PC dibisukan (Alt+M untuk bunyi)"
+                "电脑音频已静音（按 Alt+M 取消静音）"
             }
             .to_string(),
         };
@@ -5543,7 +5544,7 @@ pub fn compute_audio_ui_presentation(
             banner_text: if lang_en {
                 "AirPlay Audio Ready (Auto on playback)"
             } else {
-                "Audio AirPlay Siap (Otomatis saat video diputar)"
+                "AirPlay 音频就绪（播放时自动启用）"
             }
             .to_string(),
         };
@@ -5554,18 +5555,18 @@ pub fn compute_audio_ui_presentation(
             if lang_en {
                 format!("A2DP Connected: {dev} (48 kHz WASAPI)")
             } else {
-                format!("A2DP Terhubung: {dev} (48 kHz WASAPI)")
+                format!("A2DP 已连接：{dev}（48 kHz WASAPI）")
             }
         } else if lang_en {
             "PC Audio Active (48 kHz WASAPI / A2DP)".to_string()
         } else {
-            "Audio PC Aktif (48 kHz WASAPI / A2DP)".to_string()
+            "电脑音频已启用（48 kHz WASAPI / A2DP）".to_string()
         };
         return AudioUiPresentation {
             live_active: true,
             live_state: "active",
             bt_active: true,
-            telemetry_text: if lang_en { "BT A2DP Active" } else { "BT A2DP Aktif" }.to_string(),
+            telemetry_text: if lang_en { "BT A2DP Active" } else { "蓝牙 A2DP 已启用" }.to_string(),
             banner_text: banner,
         };
     }
@@ -5574,11 +5575,11 @@ pub fn compute_audio_ui_presentation(
             live_active: false,
             live_state: "connecting",
             bt_active: false,
-            telemetry_text: if lang_en { "Connecting..." } else { "Menyambungkan..." }.to_string(),
+            telemetry_text: if lang_en { "Connecting..." } else { "正在连接..." }.to_string(),
             banner_text: if lang_en {
                 "Connecting PC Audio (Bluetooth A2DP)..."
             } else {
-                "Menyambungkan Audio PC (Bluetooth A2DP)..."
+                "正在连接电脑音频（蓝牙 A2DP）..."
             }
             .to_string(),
         };
@@ -5588,11 +5589,11 @@ pub fn compute_audio_ui_presentation(
             live_active: false,
             live_state: "error",
             bt_active: false,
-            telemetry_text: if lang_en { "BT Disconnected" } else { "BT Terputus" }.to_string(),
+            telemetry_text: if lang_en { "BT Disconnected" } else { "蓝牙已断开" }.to_string(),
             banner_text: if lang_en {
                 "Bluetooth A2DP not connected (pair iPhone <-> PC in Windows)"
             } else {
-                "Bluetooth A2DP belum tersambung (pastikan Bluetooth iPhone <-> PC terhubung)"
+                "蓝牙 A2DP 未连接（请在 Windows 中将 iPhone 与电脑配对）"
             }
             .to_string(),
         };
@@ -5605,7 +5606,7 @@ pub fn compute_audio_ui_presentation(
         banner_text: if lang_en {
             "PC Audio Ready (Auto on mirror start)"
         } else {
-            "Audio PC Siap (Otomatis aktif saat mirroring)"
+            "PC 音频就绪（镜像时自动启用）"
         }
         .to_string(),
     }
@@ -5656,7 +5657,7 @@ pub fn compute_audio_ui_presentation_with_coredevice(
             banner_text: if lang_en {
                 format!("PC Audio Active (Native CoreDevice WASAPI 48 kHz · {cd_target_ms}ms)")
             } else {
-                format!("Audio PC Aktif (Native CoreDevice WASAPI 48 kHz · {cd_target_ms}ms)")
+                format!("电脑音频已启用（原生 CoreDevice WASAPI 48 kHz · {cd_target_ms}ms）")
             },
         };
     }
@@ -5923,7 +5924,7 @@ pub fn run_native_ui(
     ui.set_localsend_portable_mode(
         iphone_link_apple::app_paths::install_mode_label().eq_ignore_ascii_case("Portable"),
     );
-    let init_ready_pill = if init_en { "Ready" } else { "Siap" };
+    let init_ready_pill = if init_en { "Ready" } else { "就绪" };
     ui.set_status_pill(SharedString::from(init_ready_pill));
     ui.set_status_pill_compact(SharedString::from(init_ready_pill));
     if should_use_disk_blur_cache(false) {
@@ -6278,7 +6279,7 @@ pub fn run_native_ui(
                     u2.set_status_pill(SharedString::from(if u2.get_lang_en() {
                         "Ready"
                     } else {
-                        "Siap"
+                        "就绪"
                     }));
                     if let Ok(mut d) = dims_2.lock() {
                         *d = (0, 0);
@@ -6774,7 +6775,7 @@ pub fn run_native_ui(
                 u.set_localsend_detail(SharedString::from(if en {
                     "Cancelling transfer..."
                 } else {
-                    "Membatalkan transfer..."
+                    "正在取消传输..."
                 }));
             }
         });
@@ -6995,7 +6996,7 @@ pub fn run_native_ui(
                 u.set_localsend_detail(SharedString::from(if en {
                     "Receiving files from iPhone..."
                 } else {
-                    "Memulai penerimaan file dari iPhone..."
+                    "正在接收来自 iPhone 的文件..."
                 }));
                 u.set_localsend_progress(0.0);
             }
@@ -7116,7 +7117,7 @@ pub fn run_native_ui(
                     u.set_localsend_title(SharedString::from(if en {
                         "Cannot Open Receive Folder"
                     } else {
-                        "Gagal Membuka Folder Penerima"
+                        "无法打开接收文件夹"
                     }));
                     u.set_localsend_detail(SharedString::from(err));
                 }
@@ -7652,7 +7653,7 @@ pub fn run_native_ui(
                 }
                 record_ui_action("set_lang_en", &format!("langEn={en}"), Some(&u));
             }
-            let code = if en { "en" } else { "id" };
+            let code = if en { "en" } else { "zh" };
             let body = format!(r#"{{"language":"{code}"}}"#);
             let st_t = st_c.clone();
             let wd_t = wd_c.clone();
@@ -7841,11 +7842,11 @@ pub fn run_native_ui(
             )));
             u.set_status_pill(SharedString::from(full_pill));
             u.set_connecting_detail(SharedString::from(if mode == "airplay" {
-                if lang_en { "Starting AirPlay H.264 receiver..." } else { "Menyiapkan penerima AirPlay H.264..." }
+                if lang_en { "Starting AirPlay H.264 receiver..." } else { "正在启动 AirPlay H.264 接收器..." }
             } else if transport == "wifi" {
-                if lang_en { "Discovering Wi-Fi tunnel..." } else { "Menghubungkan tunnel Wi-Fi..." }
+                if lang_en { "Discovering Wi-Fi tunnel..." } else { "正在发现 Wi-Fi 隧道..." }
             } else {
-                if lang_en { "Initializing USB tunnel..." } else { "Menghubungkan kabel USB..." }
+                if lang_en { "Initializing USB tunnel..." } else { "正在初始化 USB 隧道..." }
             }));
             if let Some(ref p) = *pipe_rc.borrow() {
                 p.reset_for_new_session();
@@ -7897,7 +7898,7 @@ pub fn run_native_ui(
                                     u2.set_connecting_detail(SharedString::from(if u2.get_lang_en() {
                                         "Auto AirPlay H.264 + Audio active (View Only, PC lacks HEVC codec)."
                                     } else {
-                                        "Mode AirPlay H.264 + Audio aktif (Tampilan Saja, PC belum ada codec HEVC)."
+                                        "AirPlay H.264 + 音频模式已启用（仅画面，电脑尚未安装 HEVC 编解码器）。"
                                     }));
                                 }
                             }
@@ -7920,7 +7921,7 @@ pub fn run_native_ui(
                                 u2.set_first_frame_ready(false);
                                 u2.set_is_airplay_session(false);
                                 u2.set_error_text(SharedString::from(""));
-                                u2.set_status_pill(SharedString::from(if u2.get_lang_en() { "Ready" } else { "Siap" }));
+                                u2.set_status_pill(SharedString::from(if u2.get_lang_en() { "Ready" } else { "就绪" }));
                                 let (ab_title, ab_fallback) =
                                     format_anti_blank_overlay_copy(&reason, u2.get_lang_en());
                                 let ab_detail = if u2.get_lang_en() {
@@ -7948,7 +7949,7 @@ pub fn run_native_ui(
                                 u2.set_video_layer_active(false);
                                 u2.set_first_frame_ready(false);
                                 u2.set_is_airplay_session(false);
-                                u2.set_status_pill(SharedString::from(if u2.get_lang_en() { "Ready" } else { "Siap" }));
+                                u2.set_status_pill(SharedString::from(if u2.get_lang_en() { "Ready" } else { "就绪" }));
                                 let clean_err = iphone_link_apple::diag_log::sanitize_ui_no_raw_udid(&err_msg);
                                 u2.set_error_text(SharedString::from(clean_err));
                             }
@@ -8007,7 +8008,7 @@ pub fn run_native_ui(
             u.set_connecting_detail(SharedString::from(if lang_en {
                 "Switching to universal AirPlay H.264 mode..."
             } else {
-                "Beralih ke mode universal AirPlay H.264..."
+                "正在切换到通用 AirPlay H.264 模式..."
             }));
             if let Some(ref p) = *pipe_rc.borrow() {
                 p.reset_for_new_session();
@@ -8080,7 +8081,7 @@ pub fn run_native_ui(
                     if lang_en {
                         "Optional Features opened. Install 'Media Feature Pack', then restart Windows."
                     } else {
-                        "Optional Features dibuka. Pasang 'Media Feature Pack', lalu restart Windows."
+                        "已打开“可选功能”。请安装“Media Feature Pack”，然后重启 Windows。"
                     }
                 } else {
                     let resp = inprocess_api(&st_t, &wd_t, "POST", "/api/system/install_hevc", "{}");
@@ -8106,7 +8107,7 @@ pub fn run_native_ui(
                     if lang_en {
                         "Free HEVC installer/Store opened. Or tap Switch to AirPlay H.264 above right now."
                     } else {
-                        "Installer/Store HEVC Gratis dibuka. Atau langsung klik Pindah ke AirPlay H.264 di atas."
+                        "已打开免费 HEVC 安装程序/商店。或者立即点击上方的“切换到 AirPlay H.264”。"
                     }
                 };
                 let _ = slint::invoke_from_event_loop(move || {
@@ -8225,7 +8226,7 @@ pub fn run_native_ui(
             u.set_stage(SharedString::from(""));
             u.set_stage_progress(0);
             u.set_error_text(SharedString::from(""));
-            let ready_pill = if u.get_lang_en() { "Ready" } else { "Siap" };
+            let ready_pill = if u.get_lang_en() { "Ready" } else { "就绪" };
             u.set_status_pill(SharedString::from(ready_pill));
             u.set_status_pill_compact(SharedString::from(ready_pill));
             if let Ok(mut d) = dims_sh.lock() {
@@ -9034,7 +9035,7 @@ pub fn run_native_ui(
                 u.set_crop_right(0);
                 let en = u.get_lang_en();
                 u.set_fb_crop_state(2);
-                u.set_fb_crop_text(SharedString::from(if en { "Reset" } else { "Direset" }));
+                u.set_fb_crop_text(SharedString::from(if en { "Reset" } else { "已重置" }));
                 record_ui_action("reset_crop", "top=0,bottom=0,left=0,right=0", Some(&u));
                 schedule_fb_reset(ui_weak.clone(), |u2| {
                     u2.set_fb_crop_state(0);
@@ -9082,7 +9083,7 @@ pub fn run_native_ui(
             }
             let en = u.get_lang_en();
             u.set_fb_crop_state(2);
-            u.set_fb_crop_text(SharedString::from(if en { "Saved" } else { "Tersimpan" }));
+            u.set_fb_crop_text(SharedString::from(if en { "Saved" } else { "已保存" }));
             record_ui_action(
                 "save_crop",
                 &format!("top={ct},bottom={cb},left={cl},right={cr}"),
@@ -9191,9 +9192,11 @@ pub fn run_native_ui(
                 let resp = inprocess_api(&st_t, &wd_t, "POST", "/api/audio/pair", "{}");
                 let _ = slint::invoke_from_event_loop(move || {
                     if let Some(u) = ui_w2.upgrade() {
-                        u.set_airplay_audio_telemetry(SharedString::from(
-                            if resp.contains("\"ok\":true") { "BT Pairing Ready" } else { "BT Pair Triggered" },
-                        ));
+                        let ok_pair = resp.contains("\"ok\":true");
+                        let pair_txt = if u.get_lang_en() {
+                            if ok_pair { "BT Pairing Ready" } else { "BT Pair Triggered" }
+                        } else if ok_pair { "蓝牙配对就绪" } else { "已触发蓝牙配对" };
+                        u.set_airplay_audio_telemetry(SharedString::from(pair_txt));
                     }
                 });
             });
@@ -9230,7 +9233,7 @@ pub fn run_native_ui(
             router_c.update_config(|c| c.trackpad_speed_pct = spd as u32);
             let en = u.get_lang_en();
             u.set_fb_speed_state(2);
-            u.set_fb_speed_text(SharedString::from(if en { "Saved" } else { "Tersimpan" }));
+            u.set_fb_speed_text(SharedString::from(if en { "Saved" } else { "已保存" }));
             record_ui_action("save_trackpad_speed", &format!("speed={spd}"), Some(&u));
             schedule_fb_reset(ui_weak.clone(), |u2| {
                 u2.set_fb_speed_state(0);
@@ -9326,7 +9329,7 @@ pub fn run_native_ui(
                     u.set_clipboard_feedback(SharedString::from(if u.get_lang_en() {
                         "Opening link in system browser..."
                     } else {
-                        "Membuka tautan di browser sistem..."
+                        "正在系统浏览器中打开链接…"
                     }));
                 }
                 record_ui_action("open_external_url", &url, Some(&u));
@@ -9345,7 +9348,7 @@ pub fn run_native_ui(
         ui.on_paste_to_iphone(move || {
             let lang_en = ui_weak.upgrade().map(|u| {
                 u.set_fb_paste_state(1);
-                u.set_fb_paste_text(SharedString::from(if u.get_lang_en() { "Working..." } else { "Memproses..." }));
+                u.set_fb_paste_text(SharedString::from(if u.get_lang_en() { "Working..." } else { "处理中…" }));
                 record_ui_action("paste_to_iphone", "", Some(&u));
                 u.get_lang_en()
             }).unwrap_or(false);
@@ -9365,18 +9368,18 @@ pub fn run_native_ui(
                         let ok = resp.contains("\"ok\":true");
                         u.set_fb_paste_state(if ok { 2 } else { 3 });
                         u.set_fb_paste_text(SharedString::from(if ok {
-                            if lang_en { "✓ Pasted" } else { "✓ Ditempel" }
+                            if lang_en { "✓ Pasted" } else { "✓ 已粘贴" }
                         } else if lang_en {
                             "✗ Empty/Idle"
                         } else {
-                            "✗ Gagal"
+                            "✗ 空或未就绪"
                         }));
                         u.set_clipboard_feedback(SharedString::from(if ok {
-                            if lang_en { "Text pasted to iPhone" } else { "Teks ditempel ke iPhone" }
+                            if lang_en { "Text pasted to iPhone" } else { "文本已粘贴到 iPhone" }
                         } else if lang_en {
                             "Clipboard empty or iPhone not ready"
                         } else {
-                            "Clipboard kosong / iPhone belum siap"
+                            "剪贴板为空或 iPhone 未就绪"
                         }));
                         schedule_fb_reset(ui_w2, |u2| {
                             u2.set_fb_paste_state(0);
@@ -9395,7 +9398,7 @@ pub fn run_native_ui(
         ui.on_copy_ocr_text(move || {
             let lang_en = ui_weak.upgrade().map(|u| {
                 u.set_fb_ocr_state(1);
-                u.set_fb_ocr_text(SharedString::from(if u.get_lang_en() { "OCR..." } else { "Memproses..." }));
+                u.set_fb_ocr_text(SharedString::from(if u.get_lang_en() { "OCR..." } else { "处理中…" }));
                 record_ui_action("copy_ocr", "", Some(&u));
                 u.get_lang_en()
             }).unwrap_or(false);
@@ -9416,18 +9419,18 @@ pub fn run_native_ui(
                         let ok = resp.contains("\"ok\":true");
                         u.set_fb_ocr_state(if ok { 2 } else { 3 });
                         u.set_fb_ocr_text(SharedString::from(if ok {
-                            if lang_en { "✓ Copied" } else { "✓ Disalin" }
+                            if lang_en { "✓ Copied" } else { "✓ 已复制" }
                         } else if lang_en {
                             "✗ No Text"
                         } else {
-                            "✗ Gagal"
+                            "✗ 空或未就绪"
                         }));
                         u.set_clipboard_feedback(SharedString::from(if ok {
-                            if lang_en { "OCR text copied to PC Clipboard" } else { "OCR selesai disalin ke Clipboard PC" }
+                            if lang_en { "OCR text copied to PC Clipboard" } else { "OCR 文本已复制到电脑剪贴板" }
                         } else if lang_en {
                             "No screen text available for OCR"
                         } else {
-                            "Belum ada teks layar untuk OCR"
+                            "屏幕上没有可供 OCR 的文本"
                         }));
                         schedule_fb_reset(ui_w2, |u2| {
                             u2.set_fb_ocr_state(0);
@@ -9453,7 +9456,7 @@ pub fn run_native_ui(
             }
             let lang_en = ui_weak.upgrade().map(|u| {
                 u.set_fb_grab_state(1);
-                u.set_fb_grab_text(SharedString::from(if u.get_lang_en() { "Grabbing..." } else { "Memproses..." }));
+                u.set_fb_grab_text(SharedString::from(if u.get_lang_en() { "Grabbing..." } else { "处理中…" }));
                 record_ui_action("grab_link", "", Some(&u));
                 u.get_lang_en()
             }).unwrap_or(false);
@@ -9516,18 +9519,18 @@ pub fn run_native_ui(
                         let ok = resp.contains("\"ok\":true") && resp.contains("http");
                         u.set_fb_grab_state(if ok { 2 } else { 3 });
                         u.set_fb_grab_text(SharedString::from(if ok {
-                            if lang_en { "✓ Link Copied" } else { "✓ Disalin" }
+                            if lang_en { "✓ Link Copied" } else { "✓ 已复制" }
                         } else if lang_en {
                             "✗ No Link"
                         } else {
-                            "✗ Gagal"
+                            "✗ 空或未就绪"
                         }));
                         u.set_clipboard_feedback(SharedString::from(if ok {
-                            if lang_en { "Link grabbed & copied to PC Clipboard!" } else { "Tautan diambil & disalin ke Clipboard!" }
+                            if lang_en { "Link grabbed & copied to PC Clipboard!" } else { "链接已提取并复制到电脑剪贴板！" }
                         } else if lang_en {
                             "No copied HTTP(S) link found on iPhone screen"
                         } else {
-                            "Tautan HTTP(S) belum ditemukan di layar iPhone"
+                            "在 iPhone 屏幕上未找到已复制的 HTTP(S) 链接"
                         }));
                         schedule_fb_reset(ui_w2, |u2| {
                             u2.set_fb_grab_state(0);
@@ -9552,11 +9555,11 @@ pub fn run_native_ui(
             if let Some(u) = ui_weak.upgrade() {
                 let en = u.get_lang_en();
                 u.set_fb_cache_state(2);
-                u.set_fb_cache_text(SharedString::from(if en { "✓ Cleared" } else { "✓ Bersih" }));
+                u.set_fb_cache_text(SharedString::from(if en { "✓ Cleared" } else { "✓ 已清除" }));
                 u.set_clipboard_feedback(SharedString::from(if en {
                     "OCR copy cache cleared"
                 } else {
-                    "Cache salinan OCR dibersihkan"
+                    "OCR 复制缓存已清除"
                 }));
                 record_ui_action("clear_cache", "ok=true", Some(&u));
                 schedule_fb_reset(ui_weak.clone(), |u2| {
@@ -9593,11 +9596,11 @@ pub fn run_native_ui(
             let url = u.get_shortcut_bridge_url().to_string();
             let ok = crate::ocr_engine::write_win32_clipboard(&url);
             u.set_clipboard_feedback(SharedString::from(if ok {
-                if u.get_lang_en() { "Shortcut URL copied to Clipboard" } else { "URL Shortcut disalin ke Clipboard" }
+                if u.get_lang_en() { "Shortcut URL copied to Clipboard" } else { "快捷指令 URL 已复制到剪贴板" }
             } else if u.get_lang_en() {
                 "URL ready for Apple Shortcuts"
             } else {
-                "URL disiapkan untuk Apple Shortcuts"
+                "已为 Apple 快捷指令准备好 URL"
             }));
             record_ui_action("copy_shortcut_url", &format!("ok={ok}"), Some(&u));
         });
@@ -9613,7 +9616,7 @@ pub fn run_native_ui(
                 u.set_clipboard_feedback(SharedString::from(if u.get_lang_en() {
                     "Opening iCloud Shortcut link in browser..."
                 } else {
-                    "Membuka tautan iCloud Shortcut di browser..."
+                    "正在浏览器中打开 iCloud 快捷指令链接…"
                 }));
                 record_ui_action("open_icloud_shortcut", icloud_url, Some(&u));
             }
@@ -9630,7 +9633,7 @@ pub fn run_native_ui(
                 )
             } else {
                 format!(
-                    "Setup Pintasan iPhone (iOS 27): Ambil Clipboard/URL -> URL Encode -> Buka/Get Contents ke {bridge_url}<encoded>"
+                    "iPhone 快捷指令设置（iOS 27）：获取剪贴板/URL -> URL 编码 -> 打开/获取内容到 {bridge_url}<encoded>"
                 )
             };
             let ok = crate::ocr_engine::write_win32_clipboard(&prompt);
@@ -9638,12 +9641,12 @@ pub fn run_native_ui(
                 if u.get_lang_en() {
                     "Siri / Shortcuts guide copied to Clipboard!"
                 } else {
-                    "Panduan Pintasan Siri disalin ke Clipboard!"
+                    "Siri / 快捷指令指南已复制到剪贴板！"
                 }
             } else if u.get_lang_en() {
                 "Failed to copy Shortcuts guide"
             } else {
-                "Gagal menyalin panduan Pintasan"
+                "复制快捷指令指南失败"
             }));
             record_ui_action("copy_siri_prompt", &format!("ok={ok}"), Some(&u));
         });
@@ -9663,7 +9666,7 @@ pub fn run_native_ui(
                     u.set_fb_wake_text(SharedString::from(if u.get_lang_en() {
                         "Waking..."
                     } else {
-                        "Memproses..."
+                        "处理中…"
                     }));
                     record_ui_action("wake_unlock", &format!("hasPin={has_pin_digits}"), Some(&u));
                     (u.get_lang_en(), pin)
@@ -9681,13 +9684,13 @@ pub fn run_native_ui(
                         let verified = ok && hid_live && dispatched;
                         u.set_fb_wake_state(if verified { 2 } else { 3 });
                         u.set_fb_wake_text(SharedString::from(if verified {
-                            if lang_en { "✓ Unlocked" } else { "✓ Dibuka" }
+                            if lang_en { "✓ Unlocked" } else { "✓ 已解锁" }
                         } else if !hid_live {
-                            if lang_en { "✗ Need Mirror" } else { "✗ Perlu Mirror" }
+                            if lang_en { "✗ Need Mirror" } else { "✗ 需要先镜像" }
                         } else if lang_en {
                             "✗ Failed"
                         } else {
-                            "✗ Gagal"
+                            "✗ 空或未就绪"
                         }));
                         schedule_fb_reset(ui_w2, |u2| {
                             u2.set_fb_wake_state(0);
@@ -9719,7 +9722,7 @@ pub fn run_native_ui(
                     u.set_fb_lock_text(SharedString::from(if u.get_lang_en() {
                         "Locking..."
                     } else {
-                        "Memproses..."
+                        "处理中…"
                     }));
                     record_ui_action("lock_screen", "", Some(&u));
                     u.get_lang_en()
@@ -9740,13 +9743,13 @@ pub fn run_native_ui(
                         let verified = ok && hid_live && dispatched;
                         u.set_fb_lock_state(if verified { 2 } else { 3 });
                         u.set_fb_lock_text(SharedString::from(if verified {
-                            if lang_en { "✓ Locked" } else { "✓ Terkunci" }
+                            if lang_en { "✓ Locked" } else { "✓ 已锁定" }
                         } else if !hid_live {
-                            if lang_en { "✗ Need Mirror" } else { "✗ Perlu Mirror" }
+                            if lang_en { "✗ Need Mirror" } else { "✗ 需要先镜像" }
                         } else if lang_en {
                             "✗ Failed"
                         } else {
-                            "✗ Gagal"
+                            "✗ 空或未就绪"
                         }));
                         schedule_fb_reset(ui_w2, |u2| {
                             u2.set_fb_lock_state(0);
@@ -9768,11 +9771,11 @@ pub fn run_native_ui(
             u.set_stealth_active(next);
             u.set_fb_stealth_state(2);
             u.set_fb_stealth_text(SharedString::from(if next {
-                if lang_en { "✓ Dimmed" } else { "✓ Digelapkan" }
+                if lang_en { "✓ Dimmed" } else { "✓ 已变暗" }
             } else if lang_en {
                 "✓ Restored"
             } else {
-                "✓ Dipulihkan"
+                "✓ 已恢复"
             }));
             record_ui_action("toggle_stealth", &format!("stealth={next}"), Some(&u));
             schedule_fb_reset(ui_weak.clone(), |u2| {
@@ -9814,17 +9817,17 @@ pub fn run_native_ui(
                         u.set_fb_pin_text(SharedString::from(if en {
                             "✓ Saved"
                         } else {
-                            "✓ Tersimpan"
+                            "✓ 已保存"
                         }));
                     }
                     Err(_) => {
                         u.set_fb_pin_state(3);
                         u.set_fb_pin_text(SharedString::from(if raw_digits.is_empty() {
-                            if en { "✗ Empty" } else { "✗ Kosong" }
+                            if en { "✗ Empty" } else { "✗ 为空" }
                         } else if en {
                             "✗ 4-8 digits"
                         } else {
-                            "✗ 4-8 digit"
+                            "✗ 请输入 4-8 位数字"
                         }));
                     }
                 }
@@ -9870,11 +9873,11 @@ pub fn run_native_ui(
                 u.set_has_last_frame_blur(false);
                 u.set_last_frame_blur_image(Image::default());
                 u.set_fb_wipe_state(2);
-                u.set_fb_wipe_text(SharedString::from(if en { "✓ Wiped" } else { "✓ Terhapus" }));
+                u.set_fb_wipe_text(SharedString::from(if en { "✓ Wiped" } else { "✓ 已清除" }));
                 u.set_clipboard_feedback(SharedString::from(if en {
                     "Privacy data & PIN wiped cleanly"
                 } else {
-                    "Data privasi & PIN dihapus bersih"
+                    "隐私数据与 PIN 已彻底清除"
                 }));
                 record_ui_action("wipe_privacy", "ok=true", Some(&u));
                 schedule_fb_reset(ui_weak.clone(), |u2| {
@@ -9960,7 +9963,7 @@ pub fn run_native_ui(
                 u.set_wifi_status_text(SharedString::from(if en {
                     "Stop mirroring first before setting up Wi-Fi."
                 } else {
-                    "Hentikan mirroring terlebih dahulu sebelum mengatur Wi-Fi."
+                    "请先停止镜像，再设置 Wi-Fi。"
                 }));
                 return;
             }
@@ -9968,7 +9971,7 @@ pub fn run_native_ui(
             u.set_wifi_status_text(SharedString::from(if en {
                 "Setting up Wi-Fi via USB..."
             } else {
-                "Mengatur Wi-Fi via USB..."
+                "正在通过 USB 设置 Wi-Fi..."
             }));
             let st_t = st_c.clone();
             let wd_t = wd_c.clone();
@@ -10011,18 +10014,18 @@ pub fn run_native_ui(
                                     .map(str::trim)
                                     .filter(|s| !s.is_empty())
                                     .unwrap_or(if is_ok {
-                                        if en2 { "Wi-Fi pairing active" } else { "Wi-Fi pairing aktif" }
+                                        if en2 { "Wi-Fi pairing active" } else { "Wi-Fi 配对已启用" }
                                     } else if en2 {
                                         "Plug in iPhone via USB briefly and retry Set up Wi-Fi."
                                     } else {
-                                        "Hubungkan iPhone via USB sebentar lalu coba Pairing Wi-Fi."
+                                        "请先用 USB 短时连接 iPhone，然后重试 Wi-Fi 配对。"
                                     });
                                 iphone_link_apple::diag_log::sanitize_ui_no_raw_udid(raw)
                             }
                             Err(_) => if en2 {
                                 "Failed to process Wi-Fi pairing response.".to_string()
                             } else {
-                                "Gagal memproses respons Pairing Wi-Fi.".to_string()
+                                "处理 Wi-Fi 配对响应失败。".to_string()
                             },
                         };
                         u2.set_wifi_status_text(SharedString::from(display_msg));
@@ -10089,11 +10092,11 @@ pub fn run_native_ui(
                     u.set_diag_feedback_text(SharedString::from(if en {
                         "Unlocking Developer Mode via USB..."
                     } else {
-                        "Membuka menu Developer Mode via USB..."
+                        "正在通过 USB 解锁开发者模式..."
                     }));
                     (
                         u.get_selected_udid().to_string(),
-                        if en { "Unlocking Developer Mode..." } else { "Membuka Menu Developer Mode..." },
+                        if en { "Unlocking Developer Mode..." } else { "正在解锁开发者模式..." },
                     )
                 })
                 .unwrap_or_default();
@@ -10176,7 +10179,7 @@ pub fn run_native_ui(
             u.set_fb_diag_copy_text(SharedString::from(if en {
                 "Copying..."
             } else {
-                "Menyalin..."
+                "正在复制..."
             }));
             let st_t = st_c.clone();
             let ui_w2 = ui_weak.clone();
@@ -10189,11 +10192,11 @@ pub fn run_native_ui(
                         let en2 = u2.get_lang_en();
                         u2.set_fb_diag_copy_state(if ok { 2 } else { 3 });
                         u2.set_fb_diag_copy_text(SharedString::from(if ok {
-                            if en2 { "Copied!" } else { "Tersalin!" }
+                            if en2 { "Copied!" } else { "已复制！" }
                         } else if en2 {
                             "Copy Failed"
                         } else {
-                            "Gagal Salin"
+                            "复制失败"
                         }));
                         let ui_w3 = ui_w2.clone();
                         let copy_g3 = copy_g2.clone();
@@ -10259,7 +10262,7 @@ pub fn run_native_ui(
                     u.set_update_status_text(SharedString::from(if en {
                         "Checking for updates..."
                     } else {
-                        "Memeriksa pembaruan..."
+                        "正在检查更新..."
                     }));
                     u.get_update_channel().to_string()
                 })
@@ -10283,9 +10286,9 @@ pub fn run_native_ui(
                             u.set_update_status_text(SharedString::from(st_txt));
                         } else {
                             u.set_update_status_text(SharedString::from(if en {
-                                "iPhone Link v5.1.0 is up to date."
+                                "iPhone Link v5.2.0 is up to date."
                             } else {
-                                "iPhone Link v5.1.0 sudah versi terbaru."
+                                "iPhone Link v5.2.0 已是最新版本。"
                             }));
                         }
                     }
@@ -10452,7 +10455,7 @@ pub fn run_native_ui(
                         u.set_localsend_title(SharedString::from(if lang_en {
                             "Cannot Write to Selected Folder"
                         } else {
-                            "Folder Tujuan Tidak Dapat Ditulis"
+                            "无法写入所选文件夹"
                         }));
                         u.set_localsend_detail(SharedString::from(err_msg));
                     }
@@ -10468,7 +10471,7 @@ pub fn run_native_ui(
                     u.set_localsend_detail(SharedString::from(if u.get_lang_en() {
                         "Wait for the active transfer to finish first"
                     } else {
-                        "Tunggu pengiriman aktif selesai terlebih dahulu"
+                        "请先等待当前传输完成"
                     }));
                     continue;
                 }
@@ -10818,7 +10821,7 @@ pub fn run_native_ui(
                                                         if lang_en {
                                                             "Clipboard text exceeds 2 MB cap".to_string()
                                                         } else {
-                                                            "Teks clipboard melebihi batas 2 MB".to_string()
+                                                            "剪贴板文本超过 2 MB 上限".to_string()
                                                         },
                                                     ));
                                                     return;
@@ -10829,7 +10832,7 @@ pub fn run_native_ui(
                                                         if lang_en {
                                                             "Clipboard image exceeds 20 MB cap".to_string()
                                                         } else {
-                                                            "Gambar clipboard melebihi batas 20 MB".to_string()
+                                                            "剪贴板图片超过 20 MB 上限".to_string()
                                                         },
                                                     ));
                                                     return;
@@ -11095,23 +11098,23 @@ pub fn run_native_ui(
                         if wd_en {
                             "DDI preparation/mount timed out (>120s). Unplug & replug the USB cable, unlock your iPhone, verify Trust, Developer Mode & internet, or click Copy Diagnostic Log."
                         } else {
-                            "Penyiapan/pemasangan DDI terlalu lama (>120 detik). Cabut lalu colok ulang kabel USB, buka kunci iPhone, cek Trust, Developer Mode & internet, atau klik Salin Log Diagnostik."
+                            "DDI 准备/挂载时间过长（>120 秒）。请重新插拔 USB 数据线，解锁 iPhone，检查“信任”、开发者模式与网络，或点击“复制诊断日志”。"
                         }
                     } else if wd_en {
                         "USB/CoreDevice handshake timed out (>90s). Unplug & replug the USB cable, unlock your iPhone, verify Trust & Developer Mode, or click Copy Diagnostic Log."
                     } else {
-                        "Koneksi USB/CoreDevice terlalu lama (>90 detik). Cabut lalu colok ulang kabel USB, buka kunci iPhone, cek Trust & Developer Mode, atau klik Salin Log Diagnostik."
+                        "USB/CoreDevice 连接时间过长（>90 秒）。请重新插拔 USB 数据线，解锁 iPhone，检查“信任”与开发者模式，或点击“复制诊断日志”。"
                     }
                 } else if is_ddi_wd {
                     if wd_en {
                         "Developer Disk Image step stalled (>45s). Unlock iPhone, check internet/firewall to Apple TSS, or click Copy Diagnostic Log."
                     } else {
-                        "Proses Developer Disk Image tertahan (>45 detik). Buka kunci layar iPhone, cek koneksi internet/firewall ke Apple TSS, atau klik Salin Log Diagnostik."
+                        "Developer Disk Image 处理卡住（>45 秒）。请解锁 iPhone 屏幕，检查电脑到 Apple TSS 的网络/防火墙，或点击“复制诊断日志”。"
                     }
                 } else if wd_en {
                     "Connection stalled at the current step (>25s). Replug USB cable, check Apple Mobile Device Service / conflicting apps, or click Copy Diagnostic Log."
                 } else {
-                    "Koneksi tertahan pada tahap ini (>25 detik). Colok ulang kabel USB, cek Apple Mobile Device Service / aplikasi bentrok, atau klik Salin Log Diagnostik."
+                    "连接在此阶段停滞（>25 秒）。请重新插拔 USB 数据线，检查 Apple Mobile Device Service / 冲突应用，或点击“复制诊断日志”。"
                 };
                 std::thread::spawn(move || {
                     let _ = mirror::global_stop_screen();
@@ -11127,7 +11130,7 @@ pub fn run_native_ui(
                 u.set_phase(SharedString::from("idle"));
                 u.set_stage(SharedString::from(""));
                 u.set_stage_progress(0);
-                let ready_pill = if wd_en { "Ready" } else { "Siap" };
+                let ready_pill = if wd_en { "Ready" } else { "就绪" };
                 u.set_status_pill(SharedString::from(ready_pill));
                 u.set_status_pill_compact(SharedString::from(ready_pill));
                 u.set_error_text(SharedString::from(wd_msg));
@@ -11256,7 +11259,7 @@ pub fn run_native_ui(
             let transport_str = u.get_transport_tab().to_string();
             let pill = if effective_phase == "idle" {
                 let mut cur = u.get_status_pill().to_string();
-                if cur == "Siap" || cur == "Ready" {
+                if cur == "就绪" || cur == "Ready" {
                     cur = format_status_pill_with_transport(
                         effective_phase,
                         &effective_stage,
@@ -13520,7 +13523,7 @@ pub fn run_native_ui_selftest() -> i32 {
                                 && resolve_topbar_status_pill_text("running", "streaming", "airplay", true, true) == "AirPlay"
                                 && resolve_topbar_status_pill_text("running", "streaming", "wifi", false, true) == "Mirroring · Wi-Fi"
                                 && resolve_topbar_status_pill_text("running", "streaming", "usb", false, true) == "Mirroring · USB"
-                                && resolve_topbar_status_pill_text("starting", "waiting_airplay", "wifi", true, false) == "AirPlay Siap"
+                                && resolve_topbar_status_pill_text("starting", "waiting_airplay", "wifi", true, false) == "AirPlay 就绪"
                                 && resolve_topbar_status_pill_text("starting", "waiting_airplay", "wifi", true, true) == "AirPlay Ready";
                             let trace_valid_json =
                                 serde_json::from_str(
@@ -13696,7 +13699,7 @@ pub fn run_native_ui_selftest() -> i32 {
                             .iter()
                             .all(|b| b.fits_346px);
                             let topbar_auto_ok = ar_on && ar_off && budgets_ok && main_src.contains("text: \"AUTO\";");
-                            let saweria_ok = main_src.contains("Dukung Kreator di Saweria")
+                            let saweria_ok = main_src.contains("在 Saweria 支持作者")
                                 && main_src.contains("Support Creator on Saweria")
                                 // Superseded by Tahap 288 V3 / Tahap 293 / Tahap 308: clean single-row footer "iPhone Link v5.1.0 by Kelvin Daniyar · GPL-3.0"
                                 && main_src.contains("iPhone Link v5.1.0 by")
@@ -13715,21 +13718,21 @@ pub fn run_native_ui_selftest() -> i32 {
                                 .unwrap_or("");
                             // Superseded by Tahap 306: clean Card 5 removes legacy Alt+V/C/R/B & iOS 27 Shortcut card while preserving 13 modern chips & Universal Clipboard.
                             let ui_259_parity_ok = chips_cnt == 13
-                                && !standby_chunk.contains("Mode Video Stream")
+                                && !standby_chunk.contains("视频流模式")
                                 && !main_src.contains("iOS 27 Shortcut")
                                 && [
-                                    "Simpan Crop",
+                                    "保存裁剪",
                                     "Save Crop",
-                                    "Simpan Kecepatan",
+                                    "保存速度",
                                     "Save Speed",
-                                    "KECEPATAN GESTUR TRACKPAD",
-                                    "Pintasan Lintas Platform",
+                                    "触控板手势速度",
+                                    "跨平台快捷键",
                                     "Tempel Clipboard PC",
-                                    "Sinkronisasi Clipboard",
+                                    "通用剪贴板同步",
                                     "Universal Clipboard Sync",
-                                    "Opsi Fallback Bluetooth A2DP",
-                                    "Detail Perangkat & Koneksi",
-                                    "Panduan & Pemecahan Masalah",
+                                    "蓝牙 A2DP 备用选项",
+                                    "设备与连接详情",
+                                    "指南与故障排除",
                                     "(Ctrl+K)",
                                 ]
                                 .iter()
@@ -13773,7 +13776,7 @@ pub fn run_native_ui_selftest() -> i32 {
                                 && main_src.contains("root.is-en ? \"Right\" : \"Kanan (Right)\"")
                                 && sum_en.wifi_text.contains("Wi-Fi Ready (iPhone LAN IP:")
                                 && sum_en.status_pill_short.contains("iPhone IP:")
-                                && !sum_en.wifi_text.contains("Siap");
+                                && !sum_en.wifi_text.contains("就绪");
                             (
                                 ui_259_parity_ok,
                                 chips_cnt,
@@ -13842,7 +13845,7 @@ pub fn run_native_ui_selftest() -> i32 {
                                 && seq_seg.contains("\"Menyambungkan ke\"")
                                 && seq_seg.contains("\"Connecting to\"")
                                 && seq_seg.contains("Open Control Center on iPhone → Screen Mirroring → select 'iPhone Link'")
-                                && seq_seg.contains("Buka Pusat Kontrol di iPhone → Pencerminan Layar → pilih 'iPhone Link'")
+                                && seq_seg.contains("在 iPhone 上打开控制中心 → 屏幕镜像 → 选择“iPhone Link”")
                                 && seq_seg.contains("root.glass-shell")
                                 && !seq_seg.contains("1E293BE8")
                                 && !seq_seg.contains("E2ECF7D8")
@@ -13852,7 +13855,7 @@ pub fn run_native_ui_selftest() -> i32 {
                                 && !seq_seg.contains("\"Batal\"")
                                 && !seq_seg.contains("\"Cancel\"")
                                 && !seq_seg.contains("stop-mirror")
-                                && resolve_topbar_status_pill_text("starting", "connecting", "usb", false, false) == "Menyambungkan\u{2026}"
+                                && resolve_topbar_status_pill_text("starting", "connecting", "usb", false, false) == "正在连接…"
                                 && resolve_topbar_status_pill_text("starting", "connecting", "usb", false, true) == "Connecting\u{2026}"
                                 && !should_use_disk_blur_cache(true);
 
@@ -14235,16 +14238,16 @@ mod tests {
     fn test_native_ui_8card_drawer_and_crop_clamp_parity() {
         let main_src = include_str!("../ui/main_window.slint");
         for marker in [
-            "TAMPILAN & BAHASA",
-            "RASIO & UKURAN LAYAR",
+            "外观与语言",
+            "显示比例与尺寸",
             "AUDIO (IPHONE -> PC)",
-            "KECEPATAN GESTUR TRACKPAD",
-            "KEYBOARD & PINTASAN",
-            "LAYAR IPHONE & MODE SILUMAN",
-            "KONEKSI & KONTROL MIRRORING",
-            "PEMBARUAN PERANGKAT LUNAK",
+            "触控板手势速度",
+            "键盘与快捷键",
+            "iPhone 屏幕与隐身控制",
+            "连接与镜像控制",
+            "软件更新",
             "Kelvin Daniyar",
-            "POTONG TEPI (0-24 PX PRESISI)",
+            "边缘裁剪（0-24 像素精度）",
         ] {
             assert!(main_src.contains(marker), "Missing drawer card/section marker: {marker}");
         }
@@ -14333,11 +14336,11 @@ mod tests {
             );
         }
         for required_label in [
-            "Sinkron Audio (Lip Sync)",
+            "音画同步（Lip Sync）",
             "Lip Sync",
-            "Mode Video Stream",
+            "视频流模式",
             "Video Stream Mode",
-            "Mulai mirroring",
+            "开始镜像",
             "Start mirroring",
         ] {
             assert!(
@@ -14757,7 +14760,7 @@ mod tests {
             .and_then(|s| s.split("// End sequoia-reveal").next())
             .expect("sequoia-reveal section");
         // Superseded by Tahap 288: sequoia-reveal restored 1:1 Tahap 259 clean canvas (no modal card / center Batal; Top Bar Stop handles cancel)
-        assert!(!seq_block.contains("Batal") && !seq_block.contains("Cancel") && !seq_block.contains("stop-mirror"));
+        assert!(!seq_block.contains("取消") && !seq_block.contains("Cancel") && !seq_block.contains("stop-mirror"));
         assert!(!seq_block.contains("root.device-title"));
 
         // 2. Fast O(W*H) 2-pass separable box blur attenuates sharp step edge smoothly
@@ -15365,7 +15368,7 @@ mod tests {
         // AirPlay standby (`starting` / `waiting_airplay`) preserves localized "AirPlay Siap" / "AirPlay Ready"
         assert_eq!(
             resolve_topbar_status_pill_text("starting", "waiting_airplay", "wifi", true, false),
-            "AirPlay Siap"
+            "AirPlay 就绪"
         );
         assert_eq!(
             resolve_topbar_status_pill_text("starting", "waiting_airplay", "wifi", true, true),
@@ -15373,7 +15376,7 @@ mod tests {
         );
         assert_eq!(
             resolve_topbar_status_pill_text("waiting_airplay", "", "wifi", true, false),
-            "AirPlay Siap"
+            "AirPlay 就绪"
         );
         assert_eq!(
             resolve_topbar_status_pill_text("waiting_airplay", "", "wifi", true, true),
@@ -15627,39 +15630,39 @@ mod tests {
     fn test_tahap282_slint_tahap259_full_drawer_10_card_and_micro_controls_parity() {
         let main_src = include_str!("../ui/main_window.slint");
         for required in [
-            "TAMPILAN & BAHASA",
-            "RASIO & UKURAN LAYAR",
-            "Simpan Crop",
+            "外观与语言",
+            "显示比例与尺寸",
+            "保存裁剪",
             "Save Crop",
-            "Atas (Top)",
-            "Bawah (Bottom)",
-            "Kiri (Left)",
-            "Kanan (Right)",
+            "顶部",
+            "底部",
+            "左侧",
+            "右侧",
             "AUDIO (IPHONE -> PC)",
-            "Di PC ini (USB)",
+            "本机（USB）",
             "This PC (USB)",
-            "Hanya perangkat",
+            "仅 iPhone 播放",
             "Device only",
-            "Volume PC",
-            "Buffer Audio",
-            "Rendah ~20 ms",
+            "电脑音量",
+            "音频缓冲",
+            "低 ~20 毫秒",
             "Low ~20 ms",
-            "Sinkron Audio (Lip Sync)",
-            "Opsi Fallback Bluetooth A2DP",
-            "KECEPATAN GESTUR TRACKPAD",
-            "Simpan Kecepatan",
+            "音画同步（Lip Sync）",
+            "蓝牙 A2DP 备用选项",
+            "触控板手势速度",
+            "保存速度",
             "Save Speed",
-            "KEYBOARD & PINTASAN",
+            "键盘与快捷键",
             // Superseded by Tahap 306: legacy iOS 27 Shortcut block removed in favor of native Universal Clipboard
-            "Pintasan Lintas Platform",
-            "Ctrl+V Tempel Clipboard PC",
-            "Sinkronisasi Clipboard",
+            "跨平台快捷键",
+            "Ctrl+V 粘贴电脑剪贴板",
+            "通用剪贴板同步",
             "Universal Clipboard Sync",
-            "LAYAR IPHONE & MODE SILUMAN",
-            "KONEKSI & KONTROL MIRRORING",
-            "PEMBARUAN PERANGKAT LUNAK",
-            "Detail Perangkat & Koneksi",
-            "Panduan & Pemecahan Masalah",
+            "iPhone 屏幕与隐身控制",
+            "连接与镜像控制",
+            "软件更新",
+            "设备与连接详情",
+            "指南与故障排除",
         ] {
             assert!(
                 main_src.contains(required),
@@ -15668,8 +15671,8 @@ mod tests {
         }
         for removed in [
             "iOS 27 Shortcut",
-            "Ambil iCloud Shortcut",
-            "Salin Prompt Shortcut",
+            "获取 iCloud 快捷指令",
+            "复制提示词快捷指令",
         ] {
             assert!(
                 !main_src.contains(removed),
@@ -15759,7 +15762,7 @@ mod tests {
         let main_src = include_str!("../ui/main_window.slint");
         // Superseded by Tahap 288 V3 / Tahap 293 / Tahap 308: footer simplified cleanly to "iPhone Link v5.1.0 by Kelvin Daniyar · GPL-3.0"
         for needle in [
-            "Dukung Kreator di Saweria",
+            "在 Saweria 支持作者",
             "Support Creator on Saweria",
             "iPhone Link v5.1.0 by",
             "Kelvin Daniyar",
@@ -15808,7 +15811,7 @@ mod tests {
             .and_then(|s| s.split("CARD 1: TAMPILAN & BAHASA").next())
             .expect("Standby Hero Card chunk missing");
         assert!(
-            !standby_chunk.contains("Mode Video Stream") && !standby_chunk.contains("Video Stream Mode"),
+            !standby_chunk.contains("视频流模式") && !standby_chunk.contains("Video Stream Mode"),
             "Standby launchpad must NOT duplicate Card 2 Mode Video Stream selector"
         );
     }
@@ -16551,7 +16554,7 @@ mod tests {
         assert!(seq_seg.contains("\"Connecting to\""));
         assert!(seq_seg.contains("root.device-model-name"));
         assert!(seq_seg.contains("Open Control Center on iPhone → Screen Mirroring → select 'iPhone Link'"));
-        assert!(seq_seg.contains("Buka Pusat Kontrol di iPhone → Pencerminan Layar → pilih 'iPhone Link'"));
+        assert!(seq_seg.contains("在 iPhone 上打开控制中心 → 屏幕镜像 → 选择“iPhone Link”"));
         assert!(seq_seg.contains("root.is-airplay-waiting"));
         assert!(
             !seq_seg.contains("\"Batal\"")
@@ -16937,7 +16940,7 @@ mod tests {
         assert!(seq_seg.contains("\"Connecting to\""));
         assert!(seq_seg.contains("\"Menyambungkan ke\""));
         assert!(seq_seg.contains("Open Control Center on iPhone → Screen Mirroring → select 'iPhone Link'"));
-        assert!(seq_seg.contains("Buka Pusat Kontrol di iPhone → Pencerminan Layar → pilih 'iPhone Link'"));
+        assert!(seq_seg.contains("在 iPhone 上打开控制中心 → 屏幕镜像 → 选择“iPhone Link”"));
         assert!(seq_seg.contains("#0F172A"), "Light cold-start must keep high-contrast #0F172A headline");
         assert!(seq_seg.contains("#334155"), "Light cold-start must keep high-contrast #334155 kicker");
 
@@ -16981,15 +16984,15 @@ mod tests {
         let full_en = resolve_topbar_status_pill_text("starting", "connecting", "usb", false, true);
         let ap_id = resolve_topbar_status_pill_text("starting", "waiting_airplay", "wifi", true, false);
         let ap_en = resolve_topbar_status_pill_text("starting", "waiting_airplay", "wifi", true, true);
-        assert_eq!(full_id, "Menyambungkan\u{2026}");
+        assert_eq!(full_id, "正在连接…");
         assert_eq!(full_en, "Connecting\u{2026}");
-        assert_eq!(ap_id, "AirPlay Siap");
+        assert_eq!(ap_id, "AirPlay 就绪");
         assert_eq!(ap_en, "AirPlay Ready");
 
         // Wide Top Bar keeps full untruncated copy; narrow 346px keeps compact short token
-        assert_eq!(resolve_compact_topbar_status_pill_text(&full_id, true), "Menyambungkan\u{2026}");
+        assert_eq!(resolve_compact_topbar_status_pill_text(&full_id, true), "正在连接…");
         assert_eq!(resolve_compact_topbar_status_pill_text(&full_en, true), "Connecting\u{2026}");
-        assert_eq!(resolve_compact_topbar_status_pill_text(&ap_id, true), "AirPlay Siap");
+        assert_eq!(resolve_compact_topbar_status_pill_text(&ap_id, true), "AirPlay 就绪");
         assert_eq!(resolve_compact_topbar_status_pill_text(&ap_en, true), "AirPlay Ready");
 
         assert_eq!(resolve_compact_topbar_status_pill_text(&full_id, false), "Menyambung");
@@ -17183,7 +17186,7 @@ mod tests {
             "iPhone Link v5.1.0 by ",
             "Kelvin Daniyar",
             " · GPL-3.0",
-            "Dukung Kreator di Saweria",
+            "在 Saweria 支持作者",
             "Support Creator on Saweria",
             "https://saweria.co/kelvindaniyar",
             "https://github.com/kelvindaniyar",
@@ -17355,7 +17358,7 @@ mod tests {
         let sum_usb = parse_launchpad_from_status(&sv_usb_only, false);
         assert_eq!(sum_usb.cards.len(), 1);
         assert_eq!(sum_usb.cards[0].transport_badge.as_str(), "USB");
-        assert_eq!(sum_usb.status_pill_short, "USB Siap");
+        assert_eq!(sum_usb.status_pill_short, "USB 就绪");
 
         // 2. Same device once Wi-Fi paired & online with IP -> "USB + Wi-Fi"
         let sv_paired: serde_json::Value = serde_json::from_str(
@@ -17779,7 +17782,7 @@ mod tests {
         assert!(main_src.contains("ls-drawer-btn := TopIconBtn"));
         assert!(main_src.contains("if root.drawer-mode == \"localsend\" : localsend-drawer-flick := Flickable"));
         assert!(main_src.contains("SESSION TRANSFER HISTORY"));
-        assert!(main_src.contains("Kirim File (LocalSend)"));
+        assert!(main_src.contains("发送文件（LocalSend）"));
         for forbidden_token in ["#111827", "#1E2024", "#181A1E", "#1E293BFF", "#F4F7FCFF"] {
             assert!(
                 !main_src.contains(forbidden_token),
@@ -17807,7 +17810,7 @@ mod tests {
             "TopIconBtn should not expose stage overlay hover state"
         );
         assert!(main_src.contains("localsend-drawer-flick := Flickable"));
-        assert!(main_src.contains("Kirim File (LocalSend)"));
+        assert!(main_src.contains("发送文件（LocalSend）"));
         assert!(main_src.contains("device-type: string,"));
         assert!(main_src.contains("selected: bool,"));
     }
@@ -17858,7 +17861,7 @@ mod tests {
         let sub_online = format_localsend_card1_subtitle(Some(&peer), false, false);
         assert!(sub_online.contains("iPhone"));
         assert!(sub_online.contains("HTTPS"));
-        assert!(sub_online.contains("Siap"));
+        assert!(sub_online.contains("就绪"));
 
         let main_src = include_str!("../ui/main_window.slint");
         assert!(!main_src.contains("ls-tgt-col.preferred-height"));
@@ -17914,7 +17917,7 @@ mod tests {
     fn test_tahap303_drawer_5card_scrollable_zero_overlay_and_firewall_iss_contract() {
         let main_src = include_str!("../ui/main_window.slint");
         assert!(main_src.contains("if root.drawer-mode == \"localsend\" : localsend-drawer-flick := Flickable"));
-        assert!(main_src.contains("TERIMA FILE DARI IPHONE (LOCALSEND)"));
+        assert!(main_src.contains("从 iPhone 接收（LocalSend）"));
         assert!(main_src.contains("RECEIVE FROM IPHONE (LOCALSEND)"));
         assert!(main_src.contains("localsend-accept-offer()"));
         assert!(main_src.contains("localsend-reject-offer()"));
@@ -18003,7 +18006,7 @@ mod tests {
         assert!(main_src.contains("in-out property <string> clipboard-sync-status: \"\";"));
         assert!(main_src.contains("callback set-clipboard-sync-enabled(bool);"));
         assert!(main_src.contains("Universal Clipboard Sync"));
-        assert!(main_src.contains("Sinkronisasi Clipboard"));
+        assert!(main_src.contains("通用剪贴板同步"));
         for bad in ["#111827", "#1E2024", "#181A1E", "#1E293BFF", "#F4F7FCFF", "ls-pill"] {
             assert!(!main_src.contains(bad), "forbidden token in Slint: {bad}");
         }
@@ -18014,27 +18017,27 @@ mod tests {
         let cases = [
             (
                 "pasteboard PULL RPC failed: xpc error: XPC root recv read err: failed to fill whole buffer",
-                "Menyambung ulang saluran clipboard...",
+                "正在重新连接剪贴板通道...",
                 "Reconnecting clipboard channel...",
             ),
             (
                 "pasteboard PULL timeout after 3000ms",
-                "Sinkronisasi clipboard lambat, mencoba ulang...",
+                "剪贴板同步超时，正在重试...",
                 "Clipboard sync timed out, retrying...",
             ),
             (
                 "pasteboardservice unavailable in current session",
-                "Pasteboard CoreDevice belum siap (mode fallback)",
+                "CoreDevice 剪贴板不可用（回退模式）",
                 "CoreDevice Pasteboard unavailable (fallback mode)",
             ),
             (
                 "OpenClipboard os error 5 UnexpectedEof? no, raw SECRET_CLIP_999",
-                "Menyambung ulang saluran clipboard...",
+                "正在重新连接剪贴板通道...",
                 "Reconnecting clipboard channel...",
             ),
             (
                 "OpenClipboard os error 5 raw failure SECRET_CLIP_999",
-                "Sinkronisasi clipboard sementara terkendala",
+                "剪贴板同步暂时中断",
                 "Clipboard sync temporarily interrupted",
             ),
         ];
@@ -18092,7 +18095,7 @@ mod tests {
             rec_id,
             Some((
                 "active",
-                "CoreDevice Pasteboard Aktif (Teks & Gambar)".to_string()
+                "CoreDevice 剪贴板已启用（文本与图片）".to_string()
             ))
         );
         let rec_en = recover_clipboard_sync_banner_if_error(
@@ -18135,11 +18138,11 @@ mod tests {
             "Clear Copy Cache",
             "Grab Link",
             "iOS 27 Shortcut",
-            "Ambil iCloud Shortcut",
+            "获取 iCloud 快捷指令",
             "Get iCloud Shortcut",
-            "Salin Prompt Shortcut",
+            "复制提示词快捷指令",
             "Copy Shortcut Prompt",
-            "Panduan Setup",
+            "设置指南",
             "Setup Guide",
             "Alt+C (Copy to PC)",
             "Alt+V (Paste PC Text)",
@@ -18157,19 +18160,19 @@ mod tests {
     fn test_tahap306_card5_modern_clipboard_controls_preserved() {
         let main_src = include_str!("../ui/main_window.slint");
         for preserved in [
-            "KEYBOARD & PINTASAN",
+            "键盘与快捷键",
             "KEYBOARD & SHORTCUTS",
-            "Pintasan Lintas Platform",
+            "跨平台快捷键",
             "Cross-Platform Shortcuts",
-            "Ctrl+V Tempel Clipboard PC",
+            "Ctrl+V 粘贴电脑剪贴板",
             "Ctrl+V Pastes PC Clipboard",
-            "Sinkronisasi Clipboard",
+            "通用剪贴板同步",
             "Universal Clipboard Sync",
             "root.clipboard-sync-enabled",
             "root.clipboard-sync-state",
             "root.clipboard-sync-status",
             "root.set-clipboard-sync-enabled(",
-            "Tampilkan Keyboard Layar iPhone (Ctrl+K)",
+            "切换 iPhone 屏幕键盘（Ctrl+K）",
             "Toggle iPhone On-Screen Keyboard (Ctrl+K)",
             "Ctrl+C (iOS Copy)",
             "Ctrl+V (iOS Paste)",

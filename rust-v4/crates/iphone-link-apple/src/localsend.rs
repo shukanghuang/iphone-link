@@ -488,9 +488,9 @@ pub fn validate_localsend_target_host(host: &str) -> Result<Ipv4Addr, String> {
     let trimmed = host.trim();
     let ip: Ipv4Addr = trimmed
         .parse()
-        .map_err(|_| "Host LocalSend harus berupa alamat IPv4 LAN yang valid".to_string())?;
+        .map_err(|_| "LocalSend 主机必须是有效的局域网 IPv4 地址".to_string())?;
     if !is_allowed_localsend_target_ipv4(ip) {
-        return Err("Alamat IP tujuan bukan jaringan LAN privat yang diizinkan".to_string());
+        return Err("目标 IP 地址不在允许的私有局域网范围内".to_string());
     }
     Ok(ip)
 }
@@ -795,11 +795,11 @@ pub fn sanitize_incoming_relative_file_name(raw: &str) -> Result<String, String>
         return Err("Nama file kosong".to_string());
     }
     if normalized.starts_with("//") {
-        return Err("Path UNC tidak diizinkan".to_string());
+        return Err("不允许使用 UNC 路径".to_string());
     }
     let bytes = normalized.as_bytes();
     if bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' {
-        return Err("Prefix drive Windows tidak diizinkan".to_string());
+        return Err("不允许使用 Windows 盘符前缀".to_string());
     }
 
     let mut clean_segments: Vec<String> = Vec::new();
@@ -808,10 +808,10 @@ pub fn sanitize_incoming_relative_file_name(raw: &str) -> Result<String, String>
             continue;
         }
         if raw_seg == ".." {
-            return Err("Path traversal (..) tidak diizinkan".to_string());
+            return Err("不允许路径穿越（..）".to_string());
         }
         if raw_seg.len() >= 2 && raw_seg.as_bytes()[1] == b':' && raw_seg.as_bytes()[0].is_ascii_alphabetic() {
-            return Err("Prefix drive Windows tidak diizinkan".to_string());
+            return Err("不允许使用 Windows 盘符前缀".to_string());
         }
         let mut cleaned: String = raw_seg
             .chars()
@@ -836,7 +836,7 @@ pub fn sanitize_incoming_relative_file_name(raw: &str) -> Result<String, String>
     }
 
     if clean_segments.is_empty() {
-        return Err("Nama file tidak memiliki karakter valid".to_string());
+        return Err("文件名不包含有效字符".to_string());
     }
     Ok(clean_segments.join("/"))
 }
@@ -886,7 +886,7 @@ pub fn sanitize_relative_file_name(rel: &str) -> Result<String, String> {
     let mut parts = Vec::new();
     for seg in trimmed.split('/') {
         if seg.is_empty() || seg == "." || seg == ".." || seg.contains(':') {
-            return Err("Path file relatif tidak valid".to_string());
+            return Err("相对文件路径无效".to_string());
         }
         parts.push(seg);
     }
@@ -907,7 +907,7 @@ fn collect_dir_recursive(
     next_id: &mut usize,
 ) -> Result<(), String> {
     let entries = fs::read_dir(dir_path)
-        .map_err(|_| "Sebagian folder tidak dapat dibaca saat menyiapkan kirim file".to_string())?;
+        .map_err(|_| "准备发送文件时部分文件夹无法读取".to_string())?;
     let mut sorted_paths: Vec<PathBuf> = Vec::new();
     for entry_res in entries {
         let Ok(entry) = entry_res else {
@@ -1000,7 +1000,7 @@ pub fn collect_drop_files(paths: &[PathBuf]) -> Result<Vec<LocalSendUploadFile>,
     }
 
     if out.is_empty() {
-        return Err("Tidak ada file valid yang dapat dikirim".to_string());
+        return Err("没有可发送的有效文件".to_string());
     }
     Ok(out)
 }
@@ -1078,7 +1078,7 @@ pub fn build_prepare_upload_json(
     root.insert("info".to_string(), info_val);
     root.insert("files".to_string(), Value::Object(files_map));
     serde_json::to_string(&Value::Object(root))
-        .map_err(|e| format!("Gagal menyusun payload prepare-upload: {e}"))
+        .map_err(|e| format!("构建 prepare-upload 载荷失败：{e}"))
 }
 
 /// Maps HTTP status and response JSON from `POST /api/localsend/v2/prepare-upload`.
@@ -1089,13 +1089,13 @@ pub fn parse_prepare_upload_response(
     match status {
         200 => {
             let val = serde_json::from_slice(body)
-                .map_err(|e| format!("Respons JSON prepare-upload tidak valid: {e}"))?;
+                .map_err(|e| format!("prepare-upload JSON 响应无效：{e}"))?;
             let session_id = val
                 .get("sessionId")
                 .and_then(|v| v.as_str())
                 .map(str::trim)
                 .filter(|s| !s.is_empty())
-                .ok_or_else(|| "Respons prepare-upload tidak memiliki sessionId".to_string())?
+                .ok_or_else(|| "prepare-upload 响应缺少 sessionId".to_string())?
                 .to_string();
             let mut file_tokens = BTreeMap::new();
             if let Some(files_obj) = val.get("files").and_then(|v| v.as_object()) {
@@ -1129,42 +1129,42 @@ pub fn map_http_status_to_user_message(status: u32, lang_en: bool) -> String {
             if lang_en {
                 "Transfer complete".to_string()
             } else {
-                "Pengiriman selesai".to_string()
+                "发送完成".to_string()
             }
         }
         204 => {
             if lang_en {
                 "Finished via Quick Save".to_string()
             } else {
-                "Selesai lewat Quick Save".to_string()
+                "已通过快速保存完成".to_string()
             }
         }
         401 => {
             if lang_en {
                 "Enter LocalSend PIN shown on iPhone".to_string()
             } else {
-                "Masukkan PIN LocalSend di iPhone".to_string()
+                "请输入 iPhone 上显示的 LocalSend PIN 码".to_string()
             }
         }
         403 => {
             if lang_en {
                 "Transfer declined on iPhone".to_string()
             } else {
-                "Pengiriman ditolak oleh iPhone".to_string()
+                "iPhone 拒绝了此次传输".to_string()
             }
         }
         409 => {
             if lang_en {
                 "iPhone LocalSend is busy with another transfer".to_string()
             } else {
-                "LocalSend iPhone sedang sibuk menerima sesi lain".to_string()
+                "iPhone 上的 LocalSend 正忙于接收其他会话".to_string()
             }
         }
         429 => {
             if lang_en {
                 "Too many requests. Wait a few seconds and retry".to_string()
             } else {
-                "Terlalu cepat mencoba, tunggu beberapa detik".to_string()
+                "操作过于频繁，请等待几秒后重试".to_string()
             }
         }
         500..=599 => {
@@ -1178,7 +1178,7 @@ pub fn map_http_status_to_user_message(status: u32, lang_en: bool) -> String {
             if lang_en {
                 format!("Unexpected LocalSend response (HTTP {other})")
             } else {
-                format!("Respons LocalSend tidak terduga (HTTP {other})")
+                format!("LocalSend 返回了意外的响应（HTTP {other}）")
             }
         }
     }
@@ -1204,28 +1204,28 @@ fn format_transport_error_clause(err: &LocalSendTransportError, lang_en: bool) -
             if lang_en {
                 "TCP port 53317 refused connection".to_string()
             } else {
-                "port TCP 53317 menolak koneksi".to_string()
+                "TCP 端口 53317 拒绝连接".to_string()
             }
         }
         LocalSendTransportError::Timeout => {
             if lang_en {
                 "connection timed out".to_string()
             } else {
-                "koneksi timeout".to_string()
+                "连接超时".to_string()
             }
         }
         LocalSendTransportError::HostUnreachable => {
             if lang_en {
                 "LAN route unreachable".to_string()
             } else {
-                "rute LAN tidak terjangkau".to_string()
+                "局域网路由不可达".to_string()
             }
         }
         LocalSendTransportError::TlsHandshakeFailed { stage, detail } => {
             if lang_en {
                 format!("TLS {stage} failed ({detail})")
             } else {
-                format!("TLS {stage} gagal ({detail})")
+                format!("TLS {stage} 失败（{detail}）")
             }
         }
         LocalSendTransportError::TlsAlert(code) => {
@@ -1243,7 +1243,7 @@ fn format_transport_error_clause(err: &LocalSendTransportError, lang_en: bool) -
             if lang_en {
                 format!("non-HTTP/invalid HTTP response ({detail})")
             } else {
-                format!("respons bukan HTTP valid ({detail})")
+                format!("响应不是有效的 HTTP（{detail}）")
             }
         }
         LocalSendTransportError::ResponseTooLarge => {
@@ -1277,7 +1277,7 @@ pub fn format_localsend_diag_error(err: &LocalSendDiagError, lang_en: bool) -> S
             if lang_en {
                 "Target IPv4 address is not an allowed private LAN host".to_string()
             } else {
-                "Alamat IPv4 tujuan bukan host LAN privat yang diizinkan".to_string()
+                "目标 IPv4 地址不是允许的私有局域网主机".to_string()
             }
         }
         LocalSendDiagError::Cancelled => {
@@ -1300,7 +1300,7 @@ pub fn format_localsend_diag_error(err: &LocalSendDiagError, lang_en: bool) -> S
                 )
             } else {
                 format!(
-                    "HTTPS gagal saat {stage}: {h_s}; fallback HTTP port 53317 gagal: {p_s}."
+                    "HTTPS 在 {stage} 阶段失败：{h_s}；回退到 HTTP 端口 53317 也失败：{p_s}。"
                 )
             }
         }
@@ -1313,21 +1313,21 @@ pub fn format_localsend_diag_error(err: &LocalSendDiagError, lang_en: bool) -> S
                 if lang_en {
                     "iPhone port 53317 refused connection. Open the LocalSend app on iPhone.".to_string()
                 } else {
-                    "Port 53317 iPhone belum merespons (koneksi ditolak). Buka aplikasi LocalSend di layar iPhone.".to_string()
+                    "iPhone 的 53317 端口无响应（连接被拒绝）。请在 iPhone 屏幕上打开 LocalSend 应用。".to_string()
                 }
             }
             LocalSendTransportError::Timeout => {
                 if lang_en {
                     "Connection to iPhone timed out. Check shared Wi-Fi without AP Isolation and allow LocalSend in Windows Firewall.".to_string()
                 } else {
-                    "Koneksi ke iPhone timeout. Pastikan satu jaringan Wi-Fi tanpa AP Isolation dan izinkan LocalSend di Windows Firewall.".to_string()
+                    "连接 iPhone 超时。请确保双方处于同一 Wi-Fi 网络且未开启 AP 隔离，并允许 LocalSend 通过 Windows 防火墙。".to_string()
                 }
             }
             LocalSendTransportError::HostUnreachable => {
                 if lang_en {
                     "LAN route to iPhone is unreachable. Check Wi-Fi connection.".to_string()
                 } else {
-                    "Jalur jaringan LAN ke iPhone tidak terjangkau. Periksa koneksi Wi-Fi.".to_string()
+                    "通往 iPhone 的局域网路径不可达。请检查 Wi-Fi 连接。".to_string()
                 }
             }
             LocalSendTransportError::Cancelled => {
@@ -1342,7 +1342,7 @@ pub fn format_localsend_diag_error(err: &LocalSendDiagError, lang_en: bool) -> S
                 if lang_en {
                     format!("LocalSend failed ({scheme} {stage}): {clause}.")
                 } else {
-                    format!("LocalSend gagal ({scheme} {stage}): {clause}.")
+                    format!("LocalSend 失败（{scheme} {stage}）：{clause}。")
                 }
             }
         },
@@ -1351,21 +1351,21 @@ pub fn format_localsend_diag_error(err: &LocalSendDiagError, lang_en: bool) -> S
                 if lang_en {
                     "iPhone port 53317 has not responded yet (code 12029). Open the LocalSend app on iPhone.".to_string()
                 } else {
-                    "Port 53317 iPhone belum merespons (kode 12029). Buka aplikasi LocalSend di layar iPhone.".to_string()
+                    "iPhone 的 53317 端口无响应（代码 12029）。请在 iPhone 屏幕上打开 LocalSend 应用。".to_string()
                 }
             }
             LocalSendHttpErrorKind::Timeout12002 => {
                 if lang_en {
                     "Connection to iPhone timed out (code 12002). Check shared Wi-Fi without AP Isolation and allow LocalSend in Windows Firewall.".to_string()
                 } else {
-                    "Koneksi ke iPhone timeout (kode 12002). Pastikan satu jaringan Wi-Fi tanpa AP Isolation dan izinkan LocalSend di Windows Firewall.".to_string()
+                    "连接 iPhone 超时（代码 12002）。请确保双方处于同一 Wi-Fi 网络且未开启 AP 隔离，并允许 LocalSend 通过 Windows 防火墙。".to_string()
                 }
             }
             LocalSendHttpErrorKind::HostUnreachable12007 => {
                 if lang_en {
                     "LAN route to iPhone is unreachable (code 12007). Check Wi-Fi connection.".to_string()
                 } else {
-                    "Jalur jaringan LAN ke iPhone tidak terjangkau (kode 12007). Periksa koneksi Wi-Fi.".to_string()
+                    "通往 iPhone 的局域网路径不可达（代码 12007）。请检查 Wi-Fi 连接。".to_string()
                 }
             }
             LocalSendHttpErrorKind::TlsFallbackCandidate => {
@@ -1375,7 +1375,7 @@ pub fn format_localsend_diag_error(err: &LocalSendDiagError, lang_en: bool) -> S
                     )
                 } else {
                     format!(
-                        "Handshake HTTPS/TLS gagal (kode {code}) dan fallback HTTP port 53317 gagal saat {stage}. Pastikan aplikasi LocalSend aktif di iPhone."
+                        "HTTPS/TLS 握手失败（代码 {code}），且回退到 HTTP 端口 53317 在 {stage} 阶段失败。请确保 iPhone 上的 LocalSend 应用处于打开状态。"
                     )
                 }
             }
@@ -1393,7 +1393,7 @@ pub fn format_localsend_diag_error(err: &LocalSendDiagError, lang_en: bool) -> S
                     )
                 } else {
                     format!(
-                        "Koneksi LocalSend gagal ({scheme} {stage}, kode {c}). Pastikan LocalSend terbuka di iPhone."
+                        "LocalSend 连接失败（{scheme} {stage}，代码 {c}）。请确保 iPhone 上的 LocalSend 已打开。"
                     )
                 }
             }
@@ -1406,13 +1406,13 @@ pub fn format_localsend_diag_error(err: &LocalSendDiagError, lang_en: bool) -> S
                     )
                 } else {
                     format!(
-                        "Perangkat merespons HTTP {status} pada {endpoint} di port 53317 (bukan LocalSend v2 yang kompatibel)."
+                        "设备在端口 53317 的 {endpoint} 返回 HTTP {status}（不是兼容的 LocalSend v2）。"
                     )
                 }
             } else if lang_en {
                 format!("LocalSend rejected {endpoint} with HTTP {status}.")
             } else {
-                format!("LocalSend menolak {endpoint} dengan HTTP {status}.")
+                format!("LocalSend 以 HTTP {status} 拒绝了 {endpoint}。")
             }
         }
         LocalSendDiagError::NoPeerFoundOnLan {
@@ -1428,7 +1428,7 @@ pub fn format_localsend_diag_error(err: &LocalSendDiagError, lang_en: bool) -> S
                         )
                     } else {
                         format!(
-                            "LocalSend aktif belum ditemukan ({probed_count} kandidat dicek). Penyebab terakhir: {cause}"
+                            "尚未找到可用的 LocalSend（已检查 {probed_count} 个候选）。最后的原因：{cause}"
                         )
                     }
                 } else {
@@ -1437,7 +1437,7 @@ pub fn format_localsend_diag_error(err: &LocalSendDiagError, lang_en: bool) -> S
             } else if lang_en {
                 "No active LocalSend v2 device found on local Wi-Fi (0 candidates responded). Open LocalSend on iPhone and click Rescan.".to_string()
             } else {
-                "Tidak ada perangkat LocalSend v2 aktif ditemukan di Wi-Fi lokal (0 kandidat merespons). Buka aplikasi LocalSend di iPhone lalu klik Pindai Ulang.".to_string()
+                "本地 Wi-Fi 中未找到可用的 LocalSend v2 设备（0 个候选响应）。请在 iPhone 上打开 LocalSend 应用，然后点击“重新扫描”。".to_string()
             }
         }
     }
@@ -5603,7 +5603,7 @@ pub mod receiver {
                     .read_chunk(&mut tmp, self.cancel_flag)
                     .map_err(|e| format!("{e}"))?;
                 if n == 0 {
-                    return Err("Koneksi terputus sebelum file selesai diterima".to_string());
+                    return Err("文件接收完成前连接已断开".to_string());
                 }
                 on_chunk(&tmp[..n])?;
                 remaining = remaining.saturating_sub(n as u64);
@@ -5749,15 +5749,15 @@ pub mod receiver {
         loop {
             let size_line = reader
                 .read_line_crlf(256)
-                .map_err(|e| format!("Chunk header gagal dibaca: {e}"))?;
+                .map_err(|e| format!("读取分块头失败：{e}"))?;
             let hex_part = size_line.split(';').next().unwrap_or("").trim();
             let chunk_size = u64::from_str_radix(hex_part, 16)
-                .map_err(|_| "Ukuran chunk HTTP tidak valid".to_string())?;
+                .map_err(|_| "HTTP 分块大小无效".to_string())?;
             if chunk_size == 0 {
                 loop {
                     let tr = reader
                         .read_line_crlf(4096)
-                        .map_err(|e| format!("Trailer chunked gagal dibaca: {e}"))?;
+                        .map_err(|e| format!("读取 chunked 尾部失败：{e}"))?;
                     if tr.is_empty() {
                         break;
                     }
@@ -5765,16 +5765,16 @@ pub mod receiver {
                 return Ok(total);
             }
             if total.saturating_add(chunk_size) > MAX_UPLOAD_SINGLE_FILE_BYTES {
-                return Err("Ukuran file melebihi batas maksimal 16 GiB".to_string());
+                return Err("文件大小超过 16 GiB 上限".to_string());
             }
             reader.read_exact_streaming(chunk_size, on_chunk)?;
             total = total.saturating_add(chunk_size);
             let mut crlf = [0u8; 2];
             reader
                 .read_exact_buf(&mut crlf)
-                .map_err(|e| format!("Pemisah CRLF chunked tidak lengkap: {e}"))?;
+                .map_err(|e| format!("chunked CRLF 分隔符不完整：{e}"))?;
             if &crlf != b"\r\n" {
-                return Err("Pemisah CRLF chunked tidak valid".to_string());
+                return Err("chunked CRLF 分隔符无效".to_string());
             }
         }
     }
@@ -5868,7 +5868,7 @@ pub mod receiver {
 
     pub fn probe_dir_writable(dir: &Path) -> Result<(), String> {
         fs::create_dir_all(dir)
-            .map_err(|e| format!("Gagal membuat folder tujuan LocalSend: {e}"))?;
+            .map_err(|e| format!("创建 LocalSend 目标文件夹失败：{e}"))?;
         let probe = dir.join(format!(
             ".ipl_ls_probe_{}_{}",
             std::process::id(),
@@ -5878,7 +5878,7 @@ pub mod receiver {
             .write(true)
             .create_new(true)
             .open(&probe)
-            .map_err(|e| format!("Folder tujuan tidak dapat ditulisi: {e}"))?;
+            .map_err(|e| format!("目标文件夹不可写：{e}"))?;
         drop(f);
         let _ = fs::remove_file(&probe);
         Ok(())
@@ -5904,7 +5904,7 @@ pub mod receiver {
             .file_name()
             .and_then(|s| s.to_str())
             .filter(|s| !s.is_empty())
-            .ok_or_else(|| "Nama berkas tujuan tidak valid".to_string())?;
+            .ok_or_else(|| "目标文件名无效".to_string())?;
 
         let target_dir = if parent_rel.as_os_str().is_empty() {
             base_dir.to_path_buf()
@@ -5912,7 +5912,7 @@ pub mod receiver {
             base_dir.join(parent_rel)
         };
         fs::create_dir_all(&target_dir)
-            .map_err(|e| format!("Gagal menyiapkan sub-folder tujuan: {e}"))?;
+            .map_err(|e| format!("准备目标子文件夹失败：{e}"))?;
 
         let (stem, dot_ext) = split_stem_and_dot_ext(leaf);
         let mut chosen_final: Option<PathBuf> = None;
@@ -5930,7 +5930,7 @@ pub mod receiver {
             }
         }
         let final_path = chosen_final
-            .ok_or_else(|| "Terlalu banyak berkas duplikat pada folder tujuan".to_string())?;
+            .ok_or_else(|| "目标文件夹中重复文件过多".to_string())?;
 
         let part_name = format!("{stem}.ipl_part.{}", generate_random_hex_id(8));
         let part_path = target_dir.join(part_name);
@@ -5938,7 +5938,7 @@ pub mod receiver {
             .write(true)
             .create_new(true)
             .open(&part_path)
-            .map_err(|e| format!("Gagal membuat berkas sementara .part: {e}"))?;
+            .map_err(|e| format!("创建临时 .part 文件失败：{e}"))?;
 
         Ok((part_path, part_file, final_path))
     }
@@ -5949,12 +5949,12 @@ pub mod receiver {
         reserved_paths: &mut BTreeSet<PathBuf>,
     ) -> Result<PathBuf, String> {
         let Some(target_dir) = initial_final.parent() else {
-            return Err("Path tujuan akhir tidak memiliki direktori induk".to_string());
+            return Err("最终目标路径缺少上级目录".to_string());
         };
         let leaf = initial_final
             .file_name()
             .and_then(|s| s.to_str())
-            .ok_or_else(|| "Nama berkas akhir tidak valid".to_string())?;
+            .ok_or_else(|| "最终文件名无效".to_string())?;
         let (stem, dot_ext) = split_stem_and_dot_ext(leaf);
 
         if !initial_final.exists() && fs::rename(part_path, initial_final).is_ok() {
@@ -5969,7 +5969,7 @@ pub mod receiver {
                 }
             }
         }
-        Err("Gagal memindahkan berkas .part ke nama tujuan akhir tanpa menimpa berkas ada".to_string())
+        Err("无法在不覆盖现有文件的情况下将 .part 文件重命名为最终目标文件名".to_string())
     }
 
     fn shutdown_sockets_except(shared: &ReceiverShared, except_sock: Option<&Arc<TcpStream>>) {
@@ -6605,7 +6605,7 @@ pub mod receiver {
                 }
                 writer
                     .write_all(chunk)
-                    .map_err(|e| format!("Gagal menulis berkas ke disk: {e}"))?;
+                    .map_err(|e| format!("写入文件到磁盘失败：{e}"))?;
                 written_for_file = written_for_file.saturating_add(chunk.len() as u64);
 
                 let mut emit_ev: Option<LocalSendTransferProgress> = None;
@@ -6668,12 +6668,12 @@ pub mod receiver {
             } else {
                 let target_len = head.content_length.unwrap_or(expected_size);
                 if target_len > MAX_UPLOAD_SINGLE_FILE_BYTES {
-                    return Err("Ukuran unggahan melebihi batas".to_string());
+                    return Err("上传大小超过限制".to_string());
                 }
                 reader.read_exact_streaming(target_len, &mut handle_chunk)?;
             }
             if !head.is_chunked && expected_size > 0 && written_for_file != expected_size {
-                return Err("Ukuran berkas terpotong sebelum selesai".to_string());
+                return Err("文件在完成前被截断".to_string());
             }
             Ok(())
         })();
@@ -6716,7 +6716,7 @@ pub mod receiver {
         if let Err(e) = writer.flush() {
             drop(writer);
             drop(cleanup_guard);
-            let msg = format!("Gagal melakukan flush berkas: {e}");
+            let msg = format!("刷新文件缓冲失败：{e}");
             let _ = shared.ui_tx.send(LocalSendProgressEvent::Error {
                 message: msg.clone(),
             });
@@ -6737,10 +6737,10 @@ pub mod receiver {
                 return Err("Session mutex error".to_string());
             };
             let Some(ref mut sess) = *active else {
-                return Err("Sesi penerimaan telah dibatalkan".to_string());
+                return Err("接收会话已取消".to_string());
             };
             if sess.session_id != session_id || sess.cancelled.load(Ordering::Acquire) {
-                return Err("Sesi penerimaan telah dibatalkan".to_string());
+                return Err("接收会话已取消".to_string());
             }
             let saved_final = atomic_rename_with_collision_guard(
                 &part_path,
@@ -6895,7 +6895,7 @@ pub mod receiver {
                     st
                 } else {
                     let st = LocalSendReceiverStatus::Error(format!(
-                        "Gagal membuka port {} LocalSend: {e}",
+                        "打开 LocalSend 端口 {} 失败：{e}",
                         config.port
                     ));
                     let _ = ui_tx.send(LocalSendProgressEvent::ReceiverStatusChanged(st.clone()));
@@ -6979,7 +6979,7 @@ pub mod receiver {
                         }
                     }
                 })
-                .map_err(|e| LocalSendReceiverStatus::Error(format!("Gagal spawn receiver thread: {e}")))?;
+                .map_err(|e| LocalSendReceiverStatus::Error(format!("启动接收线程失败：{e}")))?;
 
             let mcast_thread = if enable_mcast {
                 let shared_mcast = shared.clone();
@@ -8490,14 +8490,14 @@ where
     F: FnMut(LocalSendProgressEvent),
 {
     if files.is_empty() {
-        let msg = "Tidak ada file valid yang dapat dikirim".to_string();
+        let msg = "没有可发送的有效文件".to_string();
         emit(LocalSendProgressEvent::Error {
             message: msg.clone(),
         });
         return LocalSendDirectTransferOutcome::ProtocolOrSessionError(msg);
     }
     if !is_allowed_localsend_target_ipv4(peer.ip) {
-        let msg = "Target IPv4 tidak berada di LAN privat yang diizinkan".to_string();
+        let msg = "目标 IPv4 不在允许的私有局域网内".to_string();
         emit(LocalSendProgressEvent::Error {
             message: msg.clone(),
         });
@@ -8648,7 +8648,7 @@ where
         .filter_map(|f| file_tokens.get(&f.id).map(|tok| (f, tok)))
         .collect();
     if accepted_files.is_empty() {
-        let msg = "Tidak ada file yang dipilih oleh penerima di iPhone".to_string();
+        let msg = "iPhone 接收端未选择任何文件".to_string();
         emit(LocalSendProgressEvent::Error {
             message: msg.clone(),
         });

@@ -473,7 +473,7 @@ pub fn send_tss_request(req: &plist::Dictionary) -> Result<plist::Dictionary, Id
                 return parse_tss_response(&resp.body);
             }
             Ok(resp) => {
-                last_err = format!("Apple TSS HTTP status {} dari {url}", resp.status_code);
+                last_err = format!("Apple TSS 返回 HTTP 状态 {}（来自 {url}）", resp.status_code);
             }
             Err(e) => {
                 last_err = e;
@@ -481,7 +481,7 @@ pub fn send_tss_request(req: &plist::Dictionary) -> Result<plist::Dictionary, Id
         }
     }
     Err(IdeviceError::UnexpectedResponse(format!(
-        "Gagal menghubungi server Apple TSS (butuh internet 1x untuk menandatangani DDI; periksa internet/DNS/firewall PC): {last_err}"
+        "无法连接 Apple TSS 服务器（签名 DDI 需要联网一次；请检查电脑的网络/DNS/防火墙）：{last_err}"
     )))
 }
 

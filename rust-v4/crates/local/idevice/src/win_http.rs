@@ -269,18 +269,18 @@ fn format_winhttp_error(context: &str, url: &str) -> String {
     let code = unsafe { ffi::GetLastError() };
     let detail = match code {
         ffi::ERROR_WINHTTP_NAME_NOT_RESOLVED => {
-            "Tidak ada koneksi internet atau DNS tidak dapat dijangkau (offline / DNS unresolved)"
+            "没有互联网连接或 DNS 无法解析（离线 / DNS 未解析）"
         }
         ffi::ERROR_WINHTTP_CANNOT_CONNECT | ffi::ERROR_WINHTTP_CONNECTION_ERROR => {
-            "Gagal terhubung ke server (offline atau koneksi diblokir)"
+            "无法连接到服务器（离线或连接被阻止）"
         }
-        ffi::ERROR_WINHTTP_TIMEOUT => "Koneksi ke server timeout (periksa jaringan internet Anda)",
+        ffi::ERROR_WINHTTP_TIMEOUT => "连接服务器超时（请检查你的网络）",
         ffi::ERROR_WINHTTP_SECURE_FAILURE => {
-            "Handshake HTTPS/TLS gagal (periksa jam sistem Windows atau sertifikat)"
+            "HTTPS/TLS 握手失败（请检查 Windows 系统时间或证书）"
         }
-        _ => "Kesalahan jaringan WinHTTP",
+        _ => "WinHTTP 网络错误",
     };
-    format!("{context} gagal untuk {url}: {detail} [WinHTTP={code}]")
+    format!("{context} 失败（{url}）：{detail} [WinHTTP={code}]")
 }
 
 /// HTTP response returned by `http_post_xml` or `http_get_bytes`.
@@ -633,7 +633,7 @@ where
 {
     if let Some(parent) = dest_path.parent() {
         fs::create_dir_all(parent)
-            .map_err(|e| format!("Gagal membuat folder tujuan {}: {e}", parent.display()))?;
+            .map_err(|e| format!("创建目标文件夹 {} 失败：{e}", parent.display()))?;
     }
 
     let part_path = PathBuf::from(format!("{}.part", dest_path.display()));
@@ -650,12 +650,12 @@ where
         )?;
         if status != 200 {
             return Err(format!(
-                "HTTP status {status} saat mengunduh {final_url}"
+                "下载 {final_url} 时返回 HTTP 状态 {status}"
             ));
         }
 
         let mut file = File::create(&part_path)
-            .map_err(|e| format!("Gagal membuat file sementara {}: {e}", part_path.display()))?;
+            .map_err(|e| format!("创建临时文件 {} 失败：{e}", part_path.display()))?;
         let mut downloaded: u64 = 0;
         let mut buf = vec![0u8; 64 * 1024];
 
@@ -685,23 +685,23 @@ where
                 break;
             }
             file.write_all(&buf[..read_n as usize])
-                .map_err(|e| format!("Gagal menulis file sementara {}: {e}", part_path.display()))?;
+                .map_err(|e| format!("写入临时文件 {} 失败：{e}", part_path.display()))?;
             downloaded = downloaded.saturating_add(u64::from(read_n));
             on_progress(downloaded, content_len);
         }
 
         if downloaded == 0 {
-            return Err(format!("Server mengembalikan berkas kosong (0 byte) untuk {final_url}"));
+            return Err(format!("服务器为 {final_url} 返回了空文件（0 字节）"));
         }
         if let Some(expected) = content_len {
             if expected > 0 && downloaded < expected {
                 return Err(format!(
-                    "Unduhan terputus ({downloaded}/{expected} byte) untuk {final_url}"
+                    "{final_url} 下载中断（{downloaded}/{expected} 字节）"
                 ));
             }
         }
         file.flush()
-            .map_err(|e| format!("Gagal flush {}: {e}", part_path.display()))?;
+            .map_err(|e| format!("刷新 {} 失败：{e}", part_path.display()))?;
         drop(file);
 
         if dest_path.exists() {
@@ -709,7 +709,7 @@ where
         }
         fs::rename(&part_path, dest_path).map_err(|e| {
             format!(
-                "Gagal memindahkan {} -> {}: {e}",
+                "移动 {} -> {} 失败：{e}",
                 part_path.display(),
                 dest_path.display()
             )

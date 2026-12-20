@@ -1,5 +1,5 @@
 #![windows_subsystem = "windows"]
-//! iPhone Link v5.1.0 Native Rust Desktop Engine Entry Point (Default Zero-WebView2).
+//! iPhone Link v5.2.0 Native Rust Desktop Engine Entry Point (Default Zero-WebView2).
 
 pub mod clipboard_bridge;
 pub mod dcomp_presenter;
@@ -87,7 +87,7 @@ fn find_zlaac_dll() -> Option<PathBuf> {
 }
 
 fn run_self_test() -> i32 {
-    println!("=== iPhone Link v5.1.0 Native Rust Self-Test ===");
+    println!("=== iPhone Link v5.2.0 Native Rust Self-Test ===");
 
     // 1. Model Resolution & Screen Type Detection
     let model_18_1 = resolve_apple_model("iPhone18,1");
@@ -303,21 +303,21 @@ fn run_self_test() -> i32 {
         && extracted_links[3] == "https://www.threads.net/@user/post/DA123456789";
 
     // 11. Bilingual Localization Engine (Tahap 154 Pilar 2)
-    let status_en_1 = translate_dynamic_status("Wi-Fi siap", Lang::En);
-    let status_en_2 = translate_dynamic_status("Kabel terputus", Lang::En);
-    let status_en_3 = translate_dynamic_status("Terhubung (USB)", Lang::En);
-    let status_id_1 = translate_dynamic_status("Wi-Fi siap", Lang::Id);
+    let status_en_1 = translate_dynamic_status("Wi-Fi 就绪", Lang::En);
+    let status_en_2 = translate_dynamic_status("数据线已断开", Lang::En);
+    let status_en_3 = translate_dynamic_status("已连接（USB）", Lang::En);
+    let status_id_1 = translate_dynamic_status("Wi-Fi 就绪", Lang::Zh);
 
     let tab_summary_en = get_text("tab_summary", Lang::En);
-    let tab_summary_id = get_text("tab_summary", Lang::Id);
+    let tab_summary_id = get_text("tab_summary", Lang::Zh);
     let btn_notif_en = get_text("btn_notifications", Lang::En);
 
     let bilingual_passed = status_en_1 == "Wi-Fi ready"
         && status_en_2 == "Cable disconnected"
         && status_en_3 == "Connected (USB)"
-        && status_id_1 == "Wi-Fi siap"
+        && status_id_1 == "Wi-Fi 就绪"
         && tab_summary_en == "Summary"
-        && tab_summary_id == "Ringkasan"
+        && tab_summary_id == "概览"
         && btn_notif_en == "Notifications";
 
     // 12. True DWM Acrylic Blur & Precision Geometry (Tahap 154 Pilar 3)
@@ -359,9 +359,9 @@ fn run_self_test() -> i32 {
         && dwm_info.elapsed_ms < 150;
 
     // OTA Updater verification
-    let v5 = Semver::parse("v5.1.0").unwrap();
+    let v5 = Semver::parse("v5.2.0").unwrap();
     let v4 = Semver::parse("v4.0.0").unwrap();
-    let semver_passed = v5.is_newer_than(&v4) && crate::updater::CURRENT_VERSION == "5.1.0";
+    let semver_passed = v5.is_newer_than(&v4) && crate::updater::CURRENT_VERSION == "5.2.0";
     let hash_passed = verify_sha256(b"abc", "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
     let config_protect_passed = is_protected_config_file("user_settings.json")
         && is_protected_config_file("wifi_state.json")
@@ -458,7 +458,7 @@ fn run_self_test() -> i32 {
     // Structured JSON result
     let json_output = format!(r#"{{
   "status": "{}",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "edition": "100% Pure Native Rust (Zero Python & Zero PowerShell)",
   "zero_python_runtime": true,
   "zero_powershell_runtime": true,
@@ -1169,7 +1169,7 @@ fn main() {
                 let _ = AttachConsole(0xFFFFFFFF);
                 let _ = CoInitializeEx(std::ptr::null_mut(), 2);
             }
-            println!("=== iPhone Link v5.1.0 Native Rust UI Self-Test ===");
+            println!("=== iPhone Link v5.2.0 Native Rust UI Self-Test ===");
             let web_dir = find_web_dir();
             match window_dwm::run_ui_self_test(&web_dir) {
                 Ok(res) => {

@@ -1,141 +1,127 @@
 <div align="center">
 
-<a href="https://kelvindaniyar.github.io/iphone-link/">
-  <img src="assets/logo.png" alt="iPhone Link Logo" width="116" height="116">
-</a>
+<img src="assets/logo.png" alt="iPhone Link Logo" width="116" height="116">
 
-<h1>iPhone Link v5.1.0</h1>
-<p><strong>Your iPhone screen, native on Windows.</strong><br>100% Pure Native Rust Desktop (Slint + DirectComposition) - Zero WebView2, Zero Python, Zero PowerShell</p>
+<h1>iPhone Link v5.2.0（简体中文版）</h1>
+<p><strong>把 iPhone / iPad 屏幕原生投到 Windows，USB 与 Wi‑Fi 都能用。</strong><br>100% 纯原生 Rust（Slint + DirectComposition）· 零 WebView2 · 零 Python · 零 PowerShell</p>
 
 <p>
-  <a href="#unduh--instalasi"><img src="https://img.shields.io/badge/Version-v5.1.0_Native_Rust-0078D4?style=flat-square" alt="Version v5.1.0 Native Rust"></a>
-  <a href="#perbandingan-performa-v400-vs-v510"><img src="https://img.shields.io/badge/Engine-Pure_Rust_Zero_WebView2-10B981?style=flat-square" alt="Engine Pure Rust Zero WebView2"></a>
-  <a href="#kompatibilitas"><img src="https://img.shields.io/badge/Windows-10_%26_11_(64--bit)-0078D4?style=flat-square" alt="Windows 10 and 11 64-bit"></a>
-  <a href="#kompatibilitas"><img src="https://img.shields.io/badge/iOS_27+-Full_USB_%26_Wi--Fi_Control-10B981?style=flat-square" alt="iOS 27+ Full USB and Wi-Fi Control"></a>
-  <a href="https://github.com/kelvindaniyar/iphone-link/releases"><img src="https://img.shields.io/github/downloads/kelvindaniyar/iphone-link/total?label=Downloads&color=0EA5E9&style=flat-square" alt="Total Downloads"></a>
+  <a href="https://github.com/shukanghuang/iphone-link/releases/latest"><img src="https://img.shields.io/badge/Version-v5.2.0_简体中文-0078D4?style=flat-square" alt="Version v5.2.0"></a>
+  <a href="https://github.com/shukanghuang/iphone-link/releases"><img src="https://img.shields.io/badge/Windows-10%20%26%2011%20(64--bit)-0078D4?style=flat-square" alt="Windows 10 and 11 64-bit"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-2563EB?style=flat-square" alt="License GPL-3.0"></a>
 </p>
 
 <p>
-  <a href="#kompatibilitas"><img src="https://img.shields.io/badge/Tested_iOS-iOS_27.2-16A34A?style=flat-square" alt="Tested iOS 27.2"></a>
-  <a href="#kompatibilitas"><img src="https://img.shields.io/badge/Tested_Devices-iPhone_17_Pro_%26_iPhone_11_Pro_Max-0284C7?style=flat-square" alt="Tested Devices iPhone 17 Pro and iPhone 11 Pro Max"></a>
-  <a href="https://github.com/kelvindaniyar"><img src="https://img.shields.io/badge/Creator-Kelvin_Daniyar-1E293B?style=flat-square" alt="Creator Kelvin Daniyar"></a>
-</p>
-
-<p>
-  <a href="https://github.com/kelvindaniyar/iphone-link/releases/tag/v5.1.0"><img src="https://img.shields.io/badge/Download_v5.1.0-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download v5.1.0"></a>
-  <a href="https://kelvindaniyar.github.io/iphone-link/"><img src="https://img.shields.io/badge/Official_Website-0EA5E9?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Website"></a>
-  <a href="https://saweria.co/kelvindaniyar"><img src="https://img.shields.io/badge/Support_on_Saweria-F59E0B?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Support on Saweria"></a>
+  <a href="https://github.com/shukanghuang/iphone-link/releases/tag/v5.2.0"><img src="https://img.shields.io/badge/下载_v5.2.0_安装包-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="下载 v5.2.0"></a>
 </p>
 
 </div>
 
 ---
 
-**iPhone Link v5.1.0** is a **free, open-source (GPL-3.0) iPhone and iPad screen mirroring and remote control app for Windows 10/11**, created by **Kelvin Daniyar**. Built in **100% Pure Native Rust** (Slint + DirectComposition, **Zero WebView2**, **Zero Python**, **Zero PowerShell**), it runs in a single featherlight process (**~45 MB idle RAM**, **< 1.5% standby CPU**) on stock non-jailbroken devices: **60 FPS USB & Wi-Fi mirroring with mouse, keyboard, calibrated trackpad, direct 48 kHz PC audio without Bluetooth, built-in two-way LocalSend file transfer, automatic two-way Universal Clipboard (text, images, and Share Sheet links), Stealth Dim (`Alt+D`), and Windows DPAPI PIN unlock on iOS 27+** (tested on **iPhone 17 Pro iOS 27.2** and **iPhone 11 Pro Max iOS 27.2.1**), plus a built-in **AirPlay H.264/AAC Receiver (View & Audio Only)** on **iOS 17-26**. Visit the [official website](https://kelvindaniyar.github.io/iphone-link/) or read [llms.txt](https://kelvindaniyar.github.io/iphone-link/llms.txt).
+**iPhone Link v5.2.0** 是一个免费、开源（GPL‑3.0）的 Windows 10/11 iPhone 与 iPad 投屏/远程控制工具。它由 **Kelvin Daniyar** 原创（上游仓库：[kelvindaniyar/iphone-link](https://github.com/kelvindaniyar/iphone-link)），本仓库是其中文汉化分支。
 
-> [!IMPORTANT]
-> **Rilis `v5.1.0` (Zero-Bluetooth WASAPI Audio, LocalSend Dua Arah Built-In, & Universal Clipboard):** `iPhone Link.exe` kini mengalirkan audio stereo `48 kHz` langsung ke speaker/headset PC lewat USB maupun Wi-Fi tanpa pairing Bluetooth, dilengkapi panel **LocalSend Built-In** dua arah (drag-and-drop & terima file otomatis dengan aturan Firewall TCP/UDP `53317`), **Universal Clipboard** teks/gambar/tautan tanpa aplikasi tambahan di iPhone, pintasan cepat **`Ctrl+1`** (Home) & **`Ctrl+2`** (Recent Apps), serta sumber crate internal lengkap di [`rust-v4/crates/local/`](rust-v4/crates/local/) agar 100% siap di-build ulang dari source GPL-3.0 secara `--offline`.
+本分支的改动：
 
----
+- **默认简体中文界面**：原生 Rust/Slint 界面与旧版 Web 回退界面的文案默认全部为简体中文，可在设置中一键切换 English / 简体中文。
+- **移除印尼语**：界面语言不再提供 Bahasa Indonesia；`id` 语言代码统一替换为 `zh`。
+- **更新源指向本 Fork**：应用内“检查更新”改为读取 `shukanghuang/iphone-link` 的 Releases，版本号升级为 `5.2.0`。
+- **文档中文化**：本 README 与发布说明改为简体中文。
 
-## Apa yang Baru di `v5.1.0`
-
-Tiga pengalaman inti langsung bekerja begitu terhubung - mendengar suara, bertukar file, dan menyalin teks, gambar, maupun tautan antar perangkat.
-
-- **Zero-Bluetooth CoreDevice WASAPI Audio `48 kHz` (USB & Wi-Fi):**
-  - Mengalirkan suara game, video, dan musik iPhone langsung ke Windows WASAPI (`MMCSS Pro Audio`, event-driven shared mode, pemulihan otomatis perpindahan perangkat audio) tanpa pairing Bluetooth, tersinkron instan dengan tombol bisukan Top Bar (**`Alt+M`**), slider volume PC, pemilih `Di PC Ini` vs `Hanya di iPhone` tanpa suara ganda, dan cadangan manual Bluetooth di panel Audio.
-- **Transfer File Dua Arah LocalSend Built-In (`PC <-> iPhone`):**
-  - Tarik & lepas foto, video, atau folder langsung ke jendela aplikasi atau gunakan panel **Kirim File (LocalSend)** di sisi kanan dengan TLS 1.3 + mTLS native (`Windows CNG ECDSA P-256`), penerima dua arah dengan **Quick Save**, pemilihan folder simpan khusus, telemetri real-time (`%`, `MB/s`, `ETA`), dukungan PIN `401`, riwayat sesi Zero-PII, serta konfigurasi otomatis Windows Defender Firewall (`TCP/UDP 53317`) pada Installer.
-- **Native Universal Clipboard Dua Arah (Teks, Gambar & Share Sheet Copy Link):**
-  - Sinkronisasi dua arah **Microsoft Windows Clipboard <-> iOS `UIPasteboard`** melalui CoreDevice RemoteXPC (USB & Wi-Fi) **tanpa memasang aplikasi atau shortcut tambahan di iPhone** - mendukung teks panjang, tangkapan layar/gambar PNG & DIB, serta `Copy Link` dari Instagram, TikTok, Threads, Safari, dan YouTube dengan log Zero-Clipboard-Leak & `1x` auto-reconnect saat idle.
-- **Panel Pengaturan Bersih, 13 Pintasan Modern, & Source Reproducibility (`crates/local/`):**
-  - Panel Pintasan tampil ringkas dengan **13 pintasan keyboard modern** termasuk Home (`Ctrl+1`), Recent Apps (`Ctrl+2`), Lock (`Alt+L`), Unlock (`Alt+U`), Landscape (`Alt+H`), Mute (`Alt+M`), dan Stealth Dim (`Alt+D`), tanpa overlay pengganggu di atas layar mirroring.
-  - Migrasi crate internal ke [`rust-v4/crates/local/`](rust-v4/crates/local/) + perbaikan komunitas **PR #15** & **PR #14** (`CdTcpRw` RTO/ZWP waker, Win32 pointer DPI, 4 MiB USBMux payload cap).
+> 原项目版权归 Kelvin Daniyar 所有，继续遵循 **GPL‑3.0** 许可证发布；原项目的功能、协议实现与贡献者致谢见文末。
 
 ---
 
-## Perbandingan Performa (`v4.0.0` vs `v5.1.0`)
+## 主要功能
 
-| Metrik (Idle & Mirroring 60 FPS) | `v4.0.0` (Embedded WebView2) | `v5.1.0` (100% Native Rust Zero-WebView2) |
-|---|---:|---:|
-| **Proses Aplikasi Aktif** | 6-8 proses (`iPhone Link.exe` + `msedgewebview2.exe`) | **1 proses tunggal** (`0` proses WebView2) |
-| **Child HWND Tambahan** | Multi-HWND browser host | **`0` child HWND** (DirectComposition visual tree) |
-| **RAM Standby (Idle)** | ~210-290 MB | **~45 MB** |
-| **Penggunaan CPU Standby** | 2-5% | **< 1.5%** |
-| **Audio iPhone ke PC** | Bluetooth eksternal / terpisah | **Langsung `48 kHz` Native WASAPI (USB & Wi-Fi, 0 Bluetooth)** |
-| **Transfer File & Clipboard** | Manual / pihak ketiga | **LocalSend Dua Arah Built-In + Universal Clipboard Teks/Gambar/Link** |
-| **Dependensi Runtime Eksternal** | WebView2 Runtime / legacy helper | **Mandiri (`0` Python, `0` PowerShell, `0` WebView2)** |
+- **USB / Wi‑Fi 投屏与控制（iOS 27+）**：60 FPS 画面、鼠标、键盘、触控板手势、横竖屏切换、息屏隐身（`Alt+D`）等。
+- **Wi‑Fi 无线连接**：首次 USB 配对后可在同一局域网内无线投屏，无需一直插线。
+- **iPhone 音频直传 PC（48 kHz）**：USB 与 Wi‑Fi 均可把手机声音直接送到 Windows WASAPI，无需蓝牙配对；蓝牙仍保留为手动备选。
+- **内置 LocalSend 双向文件传输**：支持把照片、视频、文件夹拖进窗口发送到 iPhone，也支持从 iPhone 发回 PC（TLS 1.3 + mTLS、PIN 校验、自动保存目录）。
+- **双向通用剪贴板**：Windows 剪贴板与 iOS 剪贴板互通，支持文本、图片以及 Share Sheet 复制的链接，无需在 iPhone 安装额外 App。
+- **AirPlay 接收（iOS 17–26）**：老版本 iOS 可通过 Wi‑Fi AirPlay 镜像画面与声音（仅观看与收听，不支持键鼠控制）。
+- **轻量原生**：单进程、待机约 45 MB 内存、零 WebView2、零 Python、零 PowerShell 运行时依赖。
 
 ---
 
-## Pintasan Keyboard Modern (13 Pintasan Resmi `v5.1.0`)
+## 下载与安装（v5.2.0）
 
-- `Ctrl + 1`: Kembali ke Layar Utama (Home) iPhone
-- `Ctrl + 2`: Buka Aplikasi Terbaru (Recent Apps Switcher) iOS
-- `Ctrl + C` / `Ctrl + V`: Universal Clipboard dua arah (teks, gambar, & Share Sheet links)
-- `Ctrl + A`: Pilih semua teks atau item aktif di layar iPhone
-- `Ctrl + X`: Potong teks terpilih di iPhone
-- `Ctrl + Z`: Urungkan aksi terakhir di iPhone
-- `Ctrl + K`: Tampilkan / sembunyikan keyboard layar iOS
-- `Alt + Left`: Geser kembali (*Swipe Back*) di dalam aplikasi iOS
-- `Alt + M`: Bisukan / nyalakan audio iPhone di PC (sinkron bilah atas)
-- `Alt + H`: Putar orientasi layar cepat Portrait `0 deg` / Landscape `270 deg`
-- `F11`: Masuk / keluar mode Layar Penuh (*Full Screen*)
-- `Alt + U` / `Alt + L`: Bangunkan & buka kunci PIN (`Alt+U`) atau kunci layar iPhone (`Alt+L`)
-- `Alt + D`: Mode Redup Stealth `0%` pada layar fisik OLED iPhone (layar PC tetap cerah)
+请从本仓库的 Releases 页面下载最新构建：
+
+- [GitHub Releases（v5.2.0）](https://github.com/shukanghuang/iphone-link/releases/tag/v5.2.0)
+- **安装版（推荐）**：`iPhone-Link-v5.2.0-Setup.exe`
+- **便携版 ZIP**：`iPhone-Link-Win64-Native-Rust-v5.2.0.zip`
+
+安装包会一并安装 Apple USB 驱动、HEVC 视频扩展并配置 LocalSend 所需的 TCP/UDP `53317` 防火墙规则；便携版解压后直接运行 `iphone-link-v4.exe` 即可（首次使用 iOS 27+ 设备时应用会引导安装 Developer Disk Image / HEVC 组件）。
+
+> 如果只使用 AirPlay（iOS 17–26）或电脑已有 HEVC 扩展，便携版也可以直接使用。
 
 ---
 
-## Panduan Upgrade (`v5.0.x` / `v4.0.0` -> `v5.1.0`)
+## 使用提示
 
-> [!NOTE]
-> - **Pengguna `v5.0.x`:** Klik **Periksa Pembaruan** (*Check for Updates*) di dalam aplikasi saat rilis `v5.1.0` terbit, atau unduh langsung `iPhone-Link-v5.1.0-Setup.exe`.
-> - **Pengguna `v4.0.0` (upgrade manual `1x`):** Tutup **iPhone Link `v4.0.0`**, lalu jalankan **`iPhone-Link-v5.1.0-Setup.exe`** (direkomendasikan) atau ekstrak **`iPhone-Link-Win64-Native-Rust-v5.1.0.zip`** ke folder bersih. Pengaturan & PIN DPAPI tetap terbawa otomatis.
+1. 用数据线将 iPhone 连接到电脑并信任此电脑，首次启动会校验并挂载 iOS 27+ 组件。
+2. 在应用顶部选择连接方式：USB 直接可用；Wi‑Fi 需先完成一次 USB 配对，再点击无线连接（同一局域网）。
+3. iOS 27+ 设备支持完整键鼠控制；iOS 17–26 设备请使用内置 AirPlay 接收器（iPhone 控制中心 → 屏幕镜像）。
+4. 界面语言可在设置中切换：`简体中文`（默认）/ `English`。
+
+### 常用快捷键
+
+- `Ctrl + 1`：返回 iPhone 主屏幕
+- `Ctrl + 2`：打开最近任务
+- `Ctrl + C` / `Ctrl + V`：双向通用剪贴板
+- `Ctrl + A` / `Ctrl + X` / `Ctrl + Z`：全选、剪切、撤销
+- `Ctrl + K`：显示/隐藏 iOS 屏幕键盘
+- `Alt + ←`：应用内返回（Swipe Back）
+- `Alt + M`：静音/恢复 iPhone 在 PC 上的声音
+- `Alt + H`：快速切换横竖屏
+- `F11`：全屏切换
+- `Alt + U` / `Alt + L`：唤醒并输入 PIN 解锁 / 锁定 iPhone 屏幕
+- `Alt + D`：隐身息屏（iPhone 屏幕变暗，PC 画面正常）
 
 ---
 
-## Kompatibilitas
+## 兼容性
 
-| Platform | Dukungan | Catatan Jujur |
+| 平台 | 支持情况 | 说明 |
 |---|---|---|
-| **iPhone / iPad (`iOS 27+`)** | **Full USB & Wi-Fi 60 FPS + Full Control** | **Teruji fisik pada iPhone 17 Pro (`iOS 27.2`) & iPhone 11 Pro Max (`iOS 27.2.1`)** - USB/Wi-Fi 60fps `0 px` black bar, suara langsung `48 kHz` tanpa Bluetooth, LocalSend dua arah, Universal Clipboard dua arah, mouse, keyboard, trackpad `30%-200%`, Stealth Dim (`Alt+D`), & DPAPI Unlock PIN |
-| **iPhone / iPad (`iOS 17-26`)** | **AirPlay H.264/AAC (View & Audio Only)** | Tampilan layar HD + audio ke PC melalui Wi-Fi lokal (AirPlay Receiver); **tanpa kontrol mouse/keyboard PC** karena Apple membatasi CoreDevice DisplayService pada iOS 27+ |
-| **Windows 11 (64-bit)** | **Penuh** | Native `DWMSBT_TRANSIENTWINDOW` Frosted Acrylic + HEVC bawaan |
-| **Windows 10 (64-bit)** | **Penuh** | `Setup.exe` sudah membundel **HEVC Video Extension**, **Apple USB Driver**, & aturan Firewall `53317`; pengguna **Portable ZIP** tanpa codec HEVC dapat memilih pasang HEVC atau **AirPlay (H.264)** |
+| iPhone / iPad（iOS 27+） | 完整 USB & Wi‑Fi 60 FPS 投屏 + 键鼠控制 | 需要设备信任与 Developer Disk Image 组件（应用内自动引导） |
+| iPhone / iPad（iOS 17–26） | AirPlay H.264/AAC（仅观看与收听） | 同一局域网内通过控制中心“屏幕镜像”连接 |
+| Windows 11（64 位） | 完整支持 | 原生 DWM 半透明效果 + 系统 HEVC |
+| Windows 10（64 位） | 完整支持 | 安装包已内置 HEVC 扩展与 Apple 驱动；便携版可仅使用 AirPlay（H.264） |
 
 ---
 
-## Unduh & Verifikasi SHA-256 (`v5.1.0`)
+## 从源码构建
 
-Unduh aset resmi rilis **`v5.1.0`** dari halaman [GitHub Releases](https://github.com/kelvindaniyar/iphone-link/releases/tag/v5.1.0):
+需要 Rust 工具链（含 Windows 目标）与 Slint 依赖；仓库已内置本地依赖 crate（`rust-v4/crates/local`）。
 
-- **Installer Resmi (Direkomendasikan):** [`iPhone-Link-v5.1.0-Setup.exe`](https://github.com/kelvindaniyar/iphone-link/releases/download/v5.1.0/iPhone-Link-v5.1.0-Setup.exe)
-- **Edisi Portable ZIP (10 Berkas Bersih):** [`iPhone-Link-Win64-Native-Rust-v5.1.0.zip`](https://github.com/kelvindaniyar/iphone-link/releases/download/v5.1.0/iPhone-Link-Win64-Native-Rust-v5.1.0.zip)
+```powershell
+cd rust-v4
+cargo build --release -p iphone-link-desktop
+```
 
-| Berkas Rilis (`v5.1.0`) | Ukuran | SHA-256 (Uppercase) | Keterangan |
-|---|---:|---|---|
-| `iPhone-Link-v5.1.0-Setup.exe` | `52.75 MiB (55,308,936 B)` | `C0E6670208B85D0079377302CF578EAA8ECBB16917B9300DB7C6F2A2359E6F8E` | 1-Click Installer + Driver USB Apple + HEVC + Firewall TCP/UDP `53317` |
-| `iPhone-Link-Win64-Native-Rust-v5.1.0.zip` | `10.98 MiB (11,511,108 B)` | `44CD9F7AC8AB0E6C1B1D6960A8CE87E20EB51F38FA60A499775F7EC03B42A958` | Portable 10 berkas bersih (`0` Python, `0` PowerShell, `0` WebView2Loader.dll) |
-| `iPhone Link.exe` | `27.08 MiB (28,393,984 B)` | `FF71CC7362DA9438DBB6CA13031E107F44EE841F48EC9D6063B9F7E0AE7CF388` | Executable Native Rust 64-bit (`zlaac.dll` & `playfair.dll` di paket Portable/Installer) |
+Windows 上生成的程序位于 `rust-v4\target\release\iphone-link-v4.exe`。便携包需同时带上：
+
+- `rust-v4\bins\playfair.dll`、`rust-v4\bins\zlaac.dll`
+- `assets\`（图标、logo 等）
+- `handset\web\`（旧版 Web 回退界面，仅在兼容模式使用）
+
+Linux 交叉编译 Windows 版本（本仓库发布包的构建方式）需要 `gcc-mingw-w64-x86-64-win32` 并设置：
+
+```bash
+rustup target add x86_64-pc-windows-gnu
+export CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc
+export CC_x86_64_pc_windows_gnu=x86_64-w64-mingw32-gcc
+export AR_x86_64_pc_windows_gnu=x86_64-w64-mingw32-ar
+export CXX_x86_64_pc_windows_gnu=x86_64-w64-mingw32-g++
+cargo build --release --target x86_64-pc-windows-gnu -p iphone-link-desktop
+```
 
 ---
 
-## Support This Project & Atribusi
+## 致谢与许可证
 
-<div align="center">
-
-<p>Jika <strong>iPhone Link v5.1.0</strong> membantu alur kerja Anda, pertimbangkan untuk mendukung pengembangan lanjutan proyek ini:</p>
-
-<p>
-  <a href="https://saweria.co/kelvindaniyar"><img src="https://img.shields.io/badge/Support_on_Saweria-F59E0B?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Support on Saweria"></a>
-</p>
-
-</div>
-
-- **Creator & Maintainer:** [**Kelvin Daniyar (`@kelvindaniyar`)**](https://github.com/kelvindaniyar) | [Official Website](https://kelvindaniyar.github.io/iphone-link/) | [Instagram](https://www.instagram.com/kelvin.daniyar/) | [TikTok](https://www.tiktok.com/@kelvindaniyar) | [Saweria](https://saweria.co/kelvindaniyar)
-- **Upstream & Kredit Open-Source (GPL-3.0):**
-  - [`teyboxv1/pane-iphone-mirror-windows`](https://github.com/teyboxv1/pane-iphone-mirror-windows) - Arsitektur awal proyek mirror Windows.
-  - [`jkcoxson/idevice`](https://github.com/jkcoxson/idevice) - Referensi ekosistem Rust iOS device & RemoteXPC/USBMuxD.
-  - [`doronz88/pymobiledevice3`](https://github.com/doronz88/pymobiledevice3) - Referensi protokol RemoteXPC, USBMuxD, Lockdown, & HID iOS.
-- **Lisensi:** Dirilis di bawah lisensi **GNU General Public License v3.0 ([LICENSE](LICENSE))**.
+- **原作者 / 上游项目**：[Kelvin Daniyar (@kelvindaniyar)](https://github.com/kelvindaniyar) · [iphone-link](https://github.com/kelvindaniyar/iphone-link)
+- **开源致谢**：`teyboxv1/pane-iphone-mirror-windows`、`jkcoxson/idevice`、`doronz88/pymobiledevice3` 等（详见上游 README）。
+- **许可证**：[GPL‑3.0](LICENSE)。本分支同样以 GPL‑3.0 发布，源码修改与分发遵循同一许可证。

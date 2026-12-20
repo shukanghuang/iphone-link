@@ -2124,7 +2124,7 @@ impl LiveVideoPipeline {
 
     pub fn capture_lossless_bmp(&self) -> Result<Vec<u8>, String> {
         let Some(ref view) = self.view else {
-            return Err("LiveVideoHwnd belum siap".to_string());
+            return Err("LiveVideoHwnd 尚未就绪".to_string());
         };
         let mut v = view.lock().map_err(|_| "Video view lock poisoned".to_string())?;
         v.capture_latest_frame_lossless_bmp()

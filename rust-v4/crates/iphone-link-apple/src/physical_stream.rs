@@ -664,14 +664,14 @@ pub fn translate_coredevice_display_error_bilingual(
         if lang.eq_ignore_ascii_case("en") {
             return "iPhone is currently busy with a Phone/FaceTime call, Camera, or Voice Memos (code 9022). End the call or close that app, then try again.".to_string();
         }
-        return "iPhone sedang digunakan oleh panggilan (Telepon/FaceTime), Kamera, atau Voice Memos (kode 9022). Akhiri panggilan/tutup aplikasi tersebut lalu coba lagi.".to_string();
+        return "iPhone 正在被通话（电话/FaceTime）、相机或语音备忘录占用（代码 9022）。请结束通话/关闭相应应用后重试。".to_string();
     }
     let clean = raw_msg.trim();
     if clean.is_empty() {
         if lang.eq_ignore_ascii_case("en") {
             "DisplayService startmediastream was rejected by the iPhone.".to_string()
         } else {
-            "DisplayService startmediastream ditolak perangkat.".to_string()
+            "设备拒绝了 DisplayService startmediastream。".to_string()
         }
     } else if let Some(c) = code {
         if clean.contains(&c.to_string()) {
@@ -4624,7 +4624,7 @@ async fn run_physical_usb_display_async_ex(
     }
     let dev = matched_dev.ok_or_else(|| {
         if last_err.is_empty() {
-            "iPhone USB tidak ditemukan di usbmuxd. Pastikan kabel terhubung dan layar iPhone terbuka.".to_string()
+            "usbmuxd 中未找到 USB iPhone。请确保数据线已连接且 iPhone 屏幕已解锁。".to_string()
         } else {
             crate::diag_log::sanitize_ui_no_raw_udid(&last_err)
         }
@@ -4638,8 +4638,8 @@ async fn run_physical_usb_display_async_ex(
         crate::mirror::update_stage_status(
             session_gen,
             2,
-            "Koneksi aman",
-            "Membuka terowongan CoreDeviceProxy TLS ke iPhone...",
+            "安全连接",
+            "正在建立到 iPhone 的 CoreDeviceProxy TLS 隧道...",
         );
     }
 
@@ -4650,18 +4650,18 @@ async fn run_physical_usb_display_async_ex(
     .await
     .map_err(|_| {
         crate::diag_log::record("usb_tunnel", "CoreDeviceProxy connect timeout (>10s)");
-        "Timeout membuka terowongan USB ke iPhone (>10 detik). Pastikan layar iPhone terbuka kuncinya, sudah mengetuk 'Percayai Komputer Ini' (Trust), dan layanan Apple Mobile Device Service (27015) aktif. / USB tunnel connection timed out (>10s). Ensure your iPhone is unlocked, 'Trust This Computer' is accepted, and Apple Mobile Device Service (27015) is running.".to_string()
+        "打开到 iPhone 的 USB 隧道超时（>10 秒）。请确保 iPhone 已解锁并轻点“信任此电脑”（Trust），且 Apple Mobile Device Service（27015）正在运行。 / USB tunnel connection timed out (>10s). Ensure your iPhone is unlocked, 'Trust This Computer' is accepted, and Apple Mobile Device Service (27015) is running.".to_string()
     })?
     .map_err(|e| {
         let es = format!("{e}");
         crate::diag_log::record("usb_tunnel", &format!("CoreDeviceProxy error: {es}"));
         let low = es.to_ascii_lowercase();
         if low.contains("pairing") || low.contains("trust") || low.contains("password") || low.contains("locked") {
-            format!("iPhone belum dipercaya (Trust) atau layar masih terkunci: {es} / iPhone is locked or not trusted yet: {es}")
+            format!("iPhone 尚未信任此电脑或屏幕仍处于锁定状态：{es} / iPhone is locked or not trusted yet: {es}")
         } else if low.contains("27015") || low.contains("connection refused") || low.contains("timed out") {
-            format!("Layanan Apple USB (port 27015) tidak merespons ({es}). Klik 'Perbaiki Driver' atau tutup 3uTools/iTunes bila sedang berjalan. / Apple USB Service (27015) did not respond ({es}).")
+            format!("Apple USB 服务（端口 27015）无响应（{es}）。请点击“修复驱动”，或关闭正在运行的 3uTools/iTunes。 / Apple USB Service (27015) did not respond ({es}).")
         } else {
-            format!("CoreDeviceProxy gagal: {es}")
+            format!("CoreDeviceProxy 失败：{es}")
         }
     })?;
     let info = proxy.tunnel_info().clone();
@@ -4702,14 +4702,14 @@ async fn run_physical_wifi_lockdown_proxy(
 ) -> Result<(Box<dyn idevice::ReadWrite>, Ipv6Addr, Ipv6Addr, u16, Option<usize>), String> {
     let addr: SocketAddr = format!("{ip}:62078")
         .parse()
-        .map_err(|e| format!("Alamat IP Wi-Fi tidak valid ({ip}): {e}"))?;
+        .map_err(|e| format!("Wi-Fi IP 地址无效（{ip}）：{e}"))?;
     let stream = tokio::time::timeout(
         Duration::from_millis(1500),
         tokio::net::TcpStream::connect(addr),
     )
     .await
     .map_err(|_| format!("Timeout lockdown Wi-Fi ke {ip}:62078"))?
-    .map_err(|e| format!("Gagal konek lockdown Wi-Fi {ip}:62078: {e}"))?;
+    .map_err(|e| format!("连接 Wi-Fi lockdown {ip}:62078 失败：{e}"))?;
     let _ = stream.set_nodelay(true);
     crate::wifi::configure_low_latency_tokio_tcp(&stream);
 
@@ -4719,7 +4719,7 @@ async fn run_physical_wifi_lockdown_proxy(
         lockdown
             .start_session(pf)
             .await
-            .map_err(|e| format!("Lockdown TLS session Wi-Fi gagal: {e}"))?;
+            .map_err(|e| format!("Wi-Fi Lockdown TLS 会话失败：{e}"))?;
     }
     let (svc_port, ssl) = lockdown
         .start_service("com.apple.internal.devicecompute.CoreDeviceProxy")
@@ -4735,7 +4735,7 @@ async fn run_physical_wifi_lockdown_proxy(
     )
     .await
     .map_err(|_| format!("Timeout konek CoreDeviceProxy Wi-Fi {svc_addr}"))?
-    .map_err(|e| format!("Gagal konek CoreDeviceProxy Wi-Fi {svc_addr}: {e}"))?;
+    .map_err(|e| format!("连接 Wi-Fi CoreDeviceProxy {svc_addr} 失败：{e}"))?;
     let _ = svc_tcp.set_nodelay(true);
     crate::wifi::configure_low_latency_tokio_tcp(&svc_tcp);
     #[cfg(windows)]
@@ -4748,18 +4748,18 @@ async fn run_physical_wifi_lockdown_proxy(
 
     let svc_rw: Box<dyn idevice::ReadWrite> = if ssl {
         let pf = pairing_opt.ok_or_else(|| {
-            "PairingFile Lockdown untuk iPhone tidak ditemukan. Hubungkan USB sekali lalu ketuk Trust.".to_string()
+            "未找到 iPhone 的 Lockdown PairingFile。请用 USB 连接一次并轻点“信任”。".to_string()
         })?;
         idevice::tls::upgrade_client_tls(Box::new(svc_tcp), &pf)
             .await
-            .map_err(|e| format!("TLS CoreDeviceProxy Wi-Fi gagal: {e}"))?
+            .map_err(|e| format!("Wi-Fi CoreDeviceProxy TLS 失败：{e}"))?
     } else {
         Box::new(svc_tcp)
     };
 
     let proxy = CoreDeviceProxy::new(Idevice::new(svc_rw, "iphone-link"))
         .await
-        .map_err(|e| format!("CoreDeviceProxy handshake Wi-Fi gagal: {e}"))?;
+        .map_err(|e| format!("Wi-Fi CoreDeviceProxy 握手失败：{e}"))?;
     let info = proxy.tunnel_info().clone();
     let src_ip: Ipv6Addr = info
         .client_address
@@ -4794,7 +4794,7 @@ pub fn format_wifi_remote_pairing_error(ip: &str, detail: Option<&str>, lang_en:
         return if lang_en {
             "Wi-Fi is not set up for this iPhone yet (Wi-Fi IP is empty). Connect via USB cable once and click 'Set up Wi-Fi'.".to_string()
         } else {
-            "Wi-Fi belum diatur untuk iPhone ini (IP Wi-Fi kosong). Hubungkan kabel USB sekali lalu klik 'Atur Wi-Fi'.".to_string()
+            "此 iPhone 尚未设置 Wi-Fi（Wi-Fi IP 为空）。请用 USB 数据线连接一次并点击“设置 Wi-Fi”。".to_string()
         };
     }
     let d_part = detail
@@ -4808,7 +4808,7 @@ pub fn format_wifi_remote_pairing_error(ip: &str, detail: Option<&str>, lang_en:
         )
     } else {
         format!(
-            "Koneksi RemotePairing Wi-Fi ke {trimmed_ip} gagal{d_part}. Pastikan iPhone berada di Wi-Fi yang sama dan sudah pernah klik 'Atur Wi-Fi' sekali via USB."
+            "到 {trimmed_ip} 的 Wi-Fi RemotePairing 连接失败{d_part}。请确保 iPhone 连接同一 Wi-Fi，并已通过 USB 执行过一次“设置 Wi-Fi”。"
         )
     }
 }
@@ -4824,7 +4824,7 @@ async fn run_physical_wifi_display_async_ex(
         crate::diag_log::record("wifi_err", "missing_remote_plist");
         return Err(format_wifi_remote_pairing_error(
             &ip,
-            Some("record RemotePairing (remote_<udid>.plist) belum tersedia"),
+            Some("RemotePairing 记录（remote_<udid>.plist）尚不可用"),
             false,
         ));
     }
@@ -4837,8 +4837,8 @@ async fn run_physical_wifi_display_async_ex(
         crate::mirror::update_stage_status(
             session_gen,
             2,
-            "Koneksi aman",
-            &format!("Membuka terowongan RemotePairing TLS-PSK Wi-Fi ke {stage_target}..."),
+            "安全连接",
+            &format!("正在建立到 {stage_target} 的 RemotePairing TLS-PSK Wi-Fi 隧道..."),
         );
     }
 
@@ -4850,9 +4850,9 @@ async fn run_physical_wifi_display_async_ex(
                 crate::mirror::update_stage_status(
                     session_gen,
                     3,
-                    "Siapkan perangkat",
+                    "准备设备",
                     &format!(
-                        "Terowongan Wi-Fi RemotePairing TLS-PSK aktif ({}:{}) - memulai DisplayService...",
+                        "Wi-Fi RemotePairing TLS-PSK 隧道已启用（{}:{}）- 正在启动 DisplayService...",
                         raw_rp.resolved_ip, raw_rp.resolved_port
                     ),
                 );
@@ -4915,7 +4915,7 @@ async fn run_physical_wifi_display_async_ex(
         }
     } else {
         crate::diag_log::record("wifi_lockdown_fallback", "skipped empty last_ip");
-        "IP Wi-Fi belum terresolusi via mDNS".to_string()
+        "尚未通过 mDNS 解析 Wi-Fi IP".to_string()
     };
 
     let merged_err = format!("{path_a_err} | {path_b_err}");
@@ -5052,7 +5052,7 @@ async fn run_physical_tunnel_display_async(
                         session_gen,
                         stage.as_str(),
                         pct,
-                        "Menyiapkan iPhone",
+                        "正在准备 iPhone",
                         detail,
                     );
                 }
@@ -5073,9 +5073,9 @@ async fn run_physical_tunnel_display_async(
                     session_gen,
                     "reconnecting_rsd",
                     90u8.saturating_add(attempt * 3),
-                    "Menyambung ulang layanan iPhone",
+                    "正在重新连接 iPhone 服务",
                     &format!(
-                        "Menyambungkan ulang layanan tampilan iPhone ({}/3)...",
+                        "正在重新连接 iPhone 显示服务（{}/3）...",
                         attempt + 1
                     ),
                 );
@@ -5116,7 +5116,7 @@ async fn run_physical_tunnel_display_async(
                 return Err(crate::link::WIFI_DDI_POST_REBOOT_BILINGUAL.into());
             }
             return Err(
-                "Developer Disk Image sudah terpasang, tetapi layanan DisplayService belum aktif. Buka kunci layar iPhone lalu coba lagi. / Developer Disk Image mounted, but DisplayService is not active yet. Unlock your iPhone and retry."
+                "Developer Disk Image 已挂载，但 DisplayService 尚未激活。请解锁 iPhone 屏幕后重试。 / Developer Disk Image mounted, but DisplayService is not active yet. Unlock your iPhone and retry."
                     .into(),
             );
         }
@@ -5131,8 +5131,8 @@ async fn run_physical_tunnel_display_async(
         crate::mirror::update_stage_status(
             session_gen,
             3,
-            "Siapkan perangkat",
-            "Memulai layanan layar DisplayService iPhone...",
+            "准备设备",
+            "正在启动 iPhone DisplayService 屏幕服务...",
         );
     }
 
@@ -5220,7 +5220,7 @@ async fn run_physical_tunnel_display_async(
             .dict_get("userInfo")
             .and_then(|u| u.dict_get("NSLocalizedDescription"))
             .and_then(XpcVal::as_str)
-            .unwrap_or("DisplayService startmediastream ditolak perangkat");
+            .unwrap_or("设备拒绝了 DisplayService startmediastream");
         return Err(translate_coredevice_display_error(code, msg));
     }
 
@@ -5355,9 +5355,9 @@ async fn run_physical_tunnel_display_async(
         crate::mirror::update_stage_status(
             session_gen,
             4,
-            "Mulai stream",
+            "开始推流",
             &format!(
-                "Menerima stream video H.265/HEVC (RTCP port={rtcp_port}, ours=0x{ours_ssrc:08x}, theirs=0x{theirs_ssrc:08x})..."
+                "正在接收 H.265/HEVC 视频流（RTCP port={rtcp_port}, ours=0x{ours_ssrc:08x}, theirs=0x{theirs_ssrc:08x}）..."
             ),
         );
     }
@@ -5801,7 +5801,7 @@ async fn run_physical_tunnel_display_async(
             let reason = if let Some(cause) = router.exit_reason() {
                 format!("Tunnel RX silence 12s ({cause})")
             } else {
-                "Koneksi tunnel iPhone terhenti selama 12 detik (tidak ada RTP/RTCP).".to_string()
+                "iPhone 隧道连接已中断 12 秒（无 RTP/RTCP）。".to_string()
             };
             let disc_cat = if is_wifi_transport { "wifi_stream" } else { "usb_stream" };
             crate::diag_log::record(
@@ -5892,7 +5892,7 @@ pub fn compose_preserved_stream_disconnect_error(
         if let Some(init) = initial_err.map(str::trim).filter(|s| !s.is_empty()) {
             let clean_init = crate::diag_log::sanitize_ui_no_raw_udid(init);
             if !clean_init.is_empty() && clean_init != clean_last {
-                return format!("{clean_init} (Sambung ulang gagal: {clean_last})");
+                return format!("{clean_init}（重连失败：{clean_last}）");
             }
             if !clean_init.is_empty() {
                 return clean_init;
@@ -6062,8 +6062,8 @@ pub fn spawn_physical_wifi_display_worker(
                                 crate::mirror::update_stage_status(
                                     session_gen,
                                     2,
-                                    "Menyambungkan Wi-Fi",
-                                    "Mencoba ulang koneksi DisplayService Wi-Fi...",
+                                    "正在连接 Wi-Fi",
+                                    "正在重试 Wi-Fi DisplayService 连接...",
                                 );
                             }
                             if !sleep_interruptible(&stop, session_gen, 300) {

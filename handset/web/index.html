@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-lang="id">
+<html lang="zh" data-lang="zh">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -317,11 +317,11 @@
       <div class="app-title-area brand">
         <img src="/logo.svg" class="app-logo" width="20" height="20" alt="iPhone Link">
         <span class="brand-title">iPhone Link</span>
-        <span class="pill pill-muted" id="status-pill">Menunggu iPhone</span>
+        <span class="pill pill-muted" id="status-pill">等待 iPhone</span>
         <span class="pill pill-muted" id="pill-device" hidden></span>
       </div>
       <div class="app-actions">
-        <button type="button" class="bar-btn" id="restart-screen" title="Restart screen stream">
+        <button type="button" class="bar-btn" id="restart-screen" title="重新启动画面串流">
           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="23 4 23 10 17 10"></polyline>
             <polyline points="1 20 1 14 7 14"></polyline>
@@ -329,13 +329,13 @@
           </svg>
           <span class="btn-label">Restart</span>
         </button>
-        <button type="button" class="bar-btn bar-btn-danger is-hidden" id="stop-screen" title="Stop / Disconnect mirroring" hidden style="display: none !important;">
+        <button type="button" class="bar-btn bar-btn-danger is-hidden" id="stop-screen" title="停止 / 断开镜像" hidden style="display: none !important;">
           <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true">
             <rect x="5" y="5" width="14" height="14" rx="2.5"/>
           </svg>
           <span class="btn-label">Stop</span>
         </button>
-        <button type="button" class="icon-btn is-active" id="btn-audio-top" title="Mute / Unmute PC Audio (Alt+M)" aria-label="PC Audio Mute Toggle">
+        <button type="button" class="icon-btn is-active" id="btn-audio-top" title="电脑音频静音 / 取消静音 (Alt+M)" aria-label="电脑音频静音开关">
           <svg class="audio-icon-on" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -346,13 +346,13 @@
             <line x1="17" y1="9" x2="23" y2="15"></line>
           </svg>
         </button>
-        <button type="button" class="icon-btn" id="btn-settings" title="Toggle Settings Side-Drawer" aria-label="Settings">
+        <button type="button" class="icon-btn" id="btn-settings" title="打开/关闭设置侧栏" aria-label="设置">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
-        <button type="button" class="icon-btn bar-btn" id="btn-rotate-landscape" title="Toggle Horizontal / Landscape Mode (Alt+H)" aria-label="Toggle Landscape">
+        <button type="button" class="icon-btn bar-btn" id="btn-rotate-landscape" title="切换横屏模式 (Alt+H)" aria-label="切换横屏">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
             <path d="M3 3v5h5"></path>
@@ -361,7 +361,7 @@
           </svg>
           <span id="rotate-mode-badge" class="rotate-mode-badge"></span>
         </button>
-        <button type="button" class="icon-btn" id="win-max" title="Toggle Full Size / Scaling" aria-label="Full Size">
+        <button type="button" class="icon-btn" id="win-max" title="切换原始尺寸 / 缩放" aria-label="原始尺寸">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 3 21 3 21 9"></polyline>
             <polyline points="9 21 3 21 3 15"></polyline>
@@ -374,12 +374,12 @@
 
         <!-- Native Window Controls -->
         <div class="window-controls">
-          <button type="button" class="win-btn" id="win-min" title="Minimize (Klik Kiri) · Hide to System Tray (Klik Kanan)" aria-label="Minimize">
+          <button type="button" class="win-btn" id="win-min" title="最小化（左键）· 隐藏到系统托盘（右键）" aria-label="最小化">
             <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor">
               <rect y="5" width="10" height="1.2" rx="0.5"/>
             </svg>
           </button>
-          <button type="button" class="win-btn win-close" id="win-close" title="Close" aria-label="Close">
+          <button type="button" class="win-btn win-close" id="win-close" title="关闭" aria-label="关闭">
             <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.3">
               <line x1="1" y1="1" x2="11" y2="11"/>
               <line x1="11" y1="1" x2="1" y2="11"/>
@@ -404,8 +404,8 @@
                       <div class="launchpad-hero-icon">
                         <img src="/logo.svg" alt="iPhone Link" class="launchpad-logo-img" width="56" height="56" />
                       </div>
-                      <h2 class="launchpad-title" id="launchpad-title" data-i18n="launchpad.connect_title">Hubungkan iPhone Anda</h2>
-                      <p class="launchpad-subtitle" id="launchpad-subtitle" data-i18n="launchpad.connect_subtitle">Colokkan iPhone via kabel USB untuk memulai.</p>
+                      <h2 class="launchpad-title" id="launchpad-title" data-i18n="launchpad.connect_title">连接你的 iPhone</h2>
+                      <p class="launchpad-subtitle" id="launchpad-subtitle" data-i18n="launchpad.connect_subtitle">通过 USB 数据线连接 iPhone 即可开始。</p>
                       <p id="placeholder-hint" hidden></p>
                     </div>
 
@@ -413,10 +413,10 @@
                     <div class="launchpad-device-card" id="launchpad-device-card">
                       <span class="launchpad-status-dot device-dot warn" id="launchpad-status-dot"></span>
                       <div class="launchpad-card-text">
-                        <div class="launchpad-card-title" id="launchpad-device-name" data-i18n="launchpad.no_device_title">Belum ada iPhone terdeteksi</div>
-                        <div class="launchpad-card-sub" id="launchpad-device-sub" data-i18n="launchpad.no_device_sub">Menunggu koneksi USB atau Wi-Fi</div>
+                        <div class="launchpad-card-title" id="launchpad-device-name" data-i18n="launchpad.no_device_title">未检测到 iPhone</div>
+                        <div class="launchpad-card-sub" id="launchpad-device-sub" data-i18n="launchpad.no_device_sub">正在等待 USB 或 Wi-Fi 连接</div>
                       </div>
-                      <button type="button" class="launchpad-icon-btn" id="launchpad-scan-btn" title="Pindai ulang perangkat" aria-label="Refresh">
+                      <button type="button" class="launchpad-icon-btn" id="launchpad-scan-btn" title="重新扫描设备" aria-label="刷新">
                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M21 2v6h-6"></path>
                           <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
@@ -429,15 +429,15 @@
                     <!-- Smart Multi-iPhone Device Picker (Tahap 247: hidden when 0 or 1 device) -->
                     <div class="launchpad-device-picker" id="launchpad-device-picker" hidden>
                       <div class="launchpad-picker-header">
-                        <span class="launchpad-picker-title" id="launchpad-picker-title" data-i18n="launchpad.choose_iphone">Pilih iPhone</span>
+                        <span class="launchpad-picker-title" id="launchpad-picker-title" data-i18n="launchpad.choose_iphone">选择 iPhone</span>
                         <span class="launchpad-picker-count" id="launchpad-picker-count">0</span>
                       </div>
-                      <div class="launchpad-picker-list" id="launchpad-picker-list" role="listbox" aria-label="Pilih iPhone"></div>
+                      <div class="launchpad-picker-list" id="launchpad-picker-list" role="listbox" aria-label="选择 iPhone"></div>
                     </div>
 
                     <!-- 1-Click Quick Switch to Wi-Fi when Cable tab has 0 USB but selected iPhone is Wi-Fi Online -->
                     <button type="button" class="launchpad-switch-wifi-btn" id="launchpad-switch-wifi-btn" hidden>
-                      <span class="btn-label" data-i18n="launchpad.use_wifi">Gunakan Wi-Fi</span>
+                      <span class="btn-label" data-i18n="launchpad.use_wifi">使用 Wi-Fi</span>
                     </button>
 
                     <!-- Transport Pills Row -->
@@ -450,7 +450,7 @@
                             <path d="M12 18v4"></path>
                           </svg>
                         </span>
-                        <span class="pill-label" data-i18n="launchpad.tab_usb">Kabel (USB)</span>
+                        <span class="pill-label" data-i18n="launchpad.tab_usb">数据线（USB）</span>
                       </button>
                       <button type="button" class="launchpad-pill" id="launchpad-transport-wifi" data-transport="wifi" aria-checked="false">
                         <span class="launchpad-pill-icon" aria-hidden="true">
@@ -471,7 +471,7 @@
                           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                         </svg>
                       </span>
-                      <span class="btn-label" data-i18n="launchpad.setup_wifi">Atur Wi-Fi Sekarang</span>
+                      <span class="btn-label" data-i18n="launchpad.setup_wifi">立即设置 Wi-Fi</span>
                     </button>
                     <div class="launchpad-wifi-feedback" id="launchpad-wifi-feedback" hidden></div>
 
@@ -482,7 +482,7 @@
                           <polygon points="6 4 20 12 6 20 6 4"></polygon>
                         </svg>
                       </span>
-                      <span class="btn-label" data-i18n="launchpad.start_mirror">Mulai mirroring</span>
+                      <span class="btn-label" data-i18n="launchpad.start_mirror">开始镜像</span>
                     </button>
                     <div class="launchpad-error" id="launchpad-error" hidden></div>
                   </div>
@@ -495,7 +495,7 @@
                     <div class="activity-header">
                       <div class="activity-title-wrap">
                         <span class="activity-pulse-dot"></span>
-                        <h2 class="activity-title" id="launchpad-activity-title" data-i18n="launchpad.activity_title">Menyambungkan ke iPhone...</h2>
+                        <h2 class="activity-title" id="launchpad-activity-title" data-i18n="launchpad.activity_title">正在连接 iPhone...</h2>
                       </div>
                       <span class="activity-badge" id="launchpad-activity-badge">USB</span>
                     </div>
@@ -508,8 +508,8 @@
                           <span class="step-line"></span>
                         </div>
                         <div class="step-content">
-                          <div class="step-title" data-i18n="launchpad.step1_title">1. Deteksi perangkat</div>
-                          <div class="step-desc" data-i18n="launchpad.step1_desc">Memastikan driver Apple Mobile Device terlihat.</div>
+                          <div class="step-title" data-i18n="launchpad.step1_title">1. 检测设备</div>
+                          <div class="step-desc" data-i18n="launchpad.step1_desc">检查 Apple Mobile Device 驱动是否可见。</div>
                         </div>
                       </div>
 
@@ -520,8 +520,8 @@
                           <span class="step-line"></span>
                         </div>
                         <div class="step-content">
-                          <div class="step-title" data-i18n="launchpad.step2_title">2. Koneksi aman</div>
-                          <div class="step-desc" data-i18n="launchpad.step2_desc">Membuka jalur terenkripsi CoreDevice ke perangkat.</div>
+                          <div class="step-title" data-i18n="launchpad.step2_title">2. 安全握手</div>
+                          <div class="step-desc" data-i18n="launchpad.step2_desc">建立到设备的 CoreDevice 加密隧道。</div>
                         </div>
                       </div>
 
@@ -532,8 +532,8 @@
                           <span class="step-line"></span>
                         </div>
                         <div class="step-content">
-                          <div class="step-title" data-i18n="launchpad.step3_title">3. Siapkan perangkat</div>
-                          <div class="step-desc" data-i18n="launchpad.step3_desc">Cek Developer Mode, kunci layar, & kanal audio.</div>
+                          <div class="step-title" data-i18n="launchpad.step3_title">3. 准备设备</div>
+                          <div class="step-desc" data-i18n="launchpad.step3_desc">检查开发者模式、屏幕锁定与音频通道。</div>
                         </div>
                       </div>
 
@@ -543,55 +543,53 @@
                           <span class="step-dot"></span>
                         </div>
                         <div class="step-content">
-                          <div class="step-title" data-i18n="launchpad.step4_title">4. Mulai stream</div>
-                          <div class="step-desc" data-i18n="launchpad.step4_desc">Menerima frame H.265/HEVC 60fps.</div>
+                          <div class="step-title" data-i18n="launchpad.step4_title">4. 开始串流</div>
+                          <div class="step-desc" data-i18n="launchpad.step4_desc">接收 H.265/HEVC 60fps 画面。</div>
                         </div>
                       </div>
                     </div>
 
-                    <p id="launchpad-stage-text" class="launchpad-stage-text" data-i18n="launchpad.stage1">Tahap 1/4 · Mendeteksi perangkat...</p>
+                    <p id="launchpad-stage-text" class="launchpad-stage-text" data-i18n="launchpad.stage1">阶段 1/4 · 正在检测设备...</p>
 
-                    <button type="button" class="launchpad-cancel-btn" id="launchpad-cancel-btn" data-i18n="launchpad.cancel">
-                      Batal
-                    </button>
+                    <button type="button" class="launchpad-cancel-btn" id="launchpad-cancel-btn" data-i18n="launchpad.cancel">取消</button>
                   </div>
                 </div>
               </div>
-              <iframe id="screen-view" name="mirror-frame" class="screen-frame mirror-frame" title="iPhone screen" hidden src="about:blank"></iframe>
+              <iframe id="screen-view" name="mirror-frame" class="screen-frame mirror-frame" title="iPhone 屏幕" hidden src="about:blank"></iframe>
               <div id="sequoia-connect-overlay" class="sequoia-connect-overlay" hidden aria-hidden="true">
                 <div class="sequoia-connect-backdrop" id="sequoia-connect-backdrop"></div>
                 <div class="sequoia-connect-content" id="sequoia-connect-content">
-                  <span class="sequoia-connect-kicker" id="sequoia-connect-kicker" data-i18n="connectingTo">Menyambungkan ke</span>
+                  <span class="sequoia-connect-kicker" id="sequoia-connect-kicker" data-i18n="connectingTo">正在连接到</span>
                   <strong class="sequoia-connect-device" id="sequoia-connect-device">iPhone</strong>
                 </div>
               </div>
-              <button type="button" class="fs-exit" id="fs-exit" title="Exit full screen (Esc)">Exit full screen</button>
+              <button type="button" class="fs-exit" id="fs-exit" title="退出全屏 (Esc)">Exit full screen</button>
             </div>
           </div>
           <p class="stage-note" id="screen-note" role="status" hidden style="display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important;"></p>
         </main>
 
         <!-- Bottom Navigation Bar WinUI 3 [ ◀ Swipe · ● Home · ▢ Recent · Swipe ▶ ] -->
-        <nav class="quick-nav" id="quick-nav" aria-label="Quick Navigation">
-          <button type="button" class="nav-btn" data-swipe="left" id="nav-swipe-left" title="Swipe Left (←)">
+        <nav class="quick-nav" id="quick-nav" aria-label="快速导航">
+          <button type="button" class="nav-btn" data-swipe="left" id="nav-swipe-left" title="向左滑动（←）">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
             <span>Swipe</span>
           </button>
-          <button type="button" class="nav-btn" data-gesture="home" id="nav-home" title="Go to Home Screen">
+          <button type="button" class="nav-btn" data-gesture="home" id="nav-home" title="返回主屏幕">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
               <circle cx="12" cy="12" r="5"/>
             </svg>
             <span>Home</span>
           </button>
-          <button type="button" class="nav-btn" data-gesture="switcher" id="nav-recent" title="Recent Apps (App Switcher)">
+          <button type="button" class="nav-btn" data-gesture="switcher" id="nav-recent" title="多任务（应用切换器）">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="5" y="5" width="14" height="14" rx="2.5"/>
             </svg>
             <span>Recent</span>
           </button>
-          <button type="button" class="nav-btn" data-swipe="right" id="nav-swipe-right" title="Swipe Right (→)">
+          <button type="button" class="nav-btn" data-swipe="right" id="nav-swipe-right" title="向右滑动（→）">
             <span>Swipe</span>
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="9 18 15 12 9 6"></polyline>
@@ -601,10 +599,10 @@
       </div>
 
       <!-- Settings Side-Drawer (Sebelah Kanan, Tidak Menutupi Layar Video) -->
-      <aside class="side-drawer" id="control-pane" aria-label="Settings and controls" hidden>
+      <aside class="side-drawer" id="control-pane" aria-label="设置与控制" hidden>
         <div class="drawer-header">
-          <h2 class="drawer-title" data-i18n="drawer.title">Pengaturan & Kontrol</h2>
-          <button type="button" class="icon-btn-close" id="close-settings" title="Close settings" aria-label="Close">
+          <h2 class="drawer-title" data-i18n="drawer.title">设置与控制</h2>
+          <button type="button" class="icon-btn-close" id="close-settings" title="关闭设置" aria-label="关闭">
             <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -614,38 +612,38 @@
 
         <div class="drawer-content drawer-scroll">
           <section class="card glass-card panel-theme">
-            <span class="drawer-section-label" data-i18n="section.appearance">Appearance</span>
-            <div class="segmented segmented-theme" role="radiogroup" aria-label="Theme">
+            <span class="drawer-section-label" data-i18n="section.appearance">外观与语言</span>
+            <div class="segmented segmented-theme" role="radiogroup" aria-label="主题">
               <button type="button" class="seg is-active" data-theme-choice="dark" role="radio" aria-checked="true">
                 <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
-                <span class="btn-label" data-i18n="theme.dark">Dark</span>
+                <span class="btn-label" data-i18n="theme.dark">深色</span>
               </button>
               <button type="button" class="seg" data-theme-choice="light" role="radio" aria-checked="false">
                 <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="4"></circle>
                   <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
                 </svg>
-                <span class="btn-label" data-i18n="theme.light">Light</span>
+                <span class="btn-label" data-i18n="theme.light">浅色</span>
               </button>
             </div>
 
             <div class="lang-control-row">
-              <span class="control-label" data-i18n="label.language">Bahasa</span>
-              <div class="segmented segmented-lang" id="language-toggle-group" role="group" aria-label="Language">
-                <button type="button" class="seg-btn is-active" id="btn-lang-id" data-lang="id" aria-pressed="true"><span class="lang-badge">ID</span><span>Indonesia</span></button>
+              <span class="control-label" data-i18n="label.language">语言</span>
+              <div class="segmented segmented-lang" id="language-toggle-group" role="group" aria-label="语言">
+                <button type="button" class="seg-btn is-active" id="btn-lang-zh" data-lang="zh" aria-pressed="true"><span class="lang-badge">ZH</span><span>简体中文</span></button>
                 <button type="button" class="seg-btn" id="btn-lang-en" data-lang="en" aria-pressed="false"><span class="lang-badge">EN</span><span>English</span></button>
               </div>
             </div>
           </section>
 
           <section class="card glass-card panel-display-fit">
-            <span class="drawer-section-label" data-i18n="section.display_fit">Display Fit & Aspect</span>
-            <div class="segmented segmented-fit" role="radiogroup" aria-label="Display Fit">
-              <button type="button" class="seg is-active active" data-fit-choice="autofit" role="radio" aria-checked="true"><span class="btn-label" data-i18n="fit.autofit">Auto-Fit</span></button>
-              <button type="button" class="seg" data-fit-choice="fill" role="radio" aria-checked="false"><span class="btn-label" data-i18n="fit.fill">Edge-to-Edge</span></button>
-              <button type="button" class="seg" data-fit-choice="contain" role="radio" aria-checked="false"><span class="btn-label" data-i18n="fit.contain">Original Ratio</span></button>
+            <span class="drawer-section-label" data-i18n="section.display_fit">画面比例与窗口尺寸</span>
+            <div class="segmented segmented-fit" role="radiogroup" aria-label="显示适配">
+              <button type="button" class="seg is-active active" data-fit-choice="autofit" role="radio" aria-checked="true"><span class="btn-label" data-i18n="fit.autofit">自动</span></button>
+              <button type="button" class="seg" data-fit-choice="fill" role="radio" aria-checked="false"><span class="btn-label" data-i18n="fit.fill">填充</span></button>
+              <button type="button" class="seg" data-fit-choice="contain" role="radio" aria-checked="false"><span class="btn-label" data-i18n="fit.contain">原始比例</span></button>
             </div>
 
             <div class="setting-toggle-item" style="margin-top: 8px; margin-bottom: 8px;">
@@ -655,11 +653,11 @@
                     <rect x="3" y="4" width="12" height="16" rx="2"></rect>
                     <rect x="13" y="8" width="8" height="12" rx="1.5"></rect>
                   </svg>
-                  <span class="btn-label" data-i18n="device_aspect.label">Perangkat (Aspect)</span>
+                  <span class="btn-label" data-i18n="device_aspect.label">设备（宽高比）</span>
                 </span>
                 <span class="setting-hint" id="device-profile-hint">Auto (iPhone)</span>
               </div>
-              <div class="segmented segmented-device-profile" id="segmented-device-profile" role="radiogroup" aria-label="Device Profile Aspect">
+              <div class="segmented segmented-device-profile" id="segmented-device-profile" role="radiogroup" aria-label="设备宽高比">
                 <button type="button" class="seg is-active" data-device-profile="auto" role="radio" aria-checked="true"><span class="btn-label">Auto</span></button>
                 <button type="button" class="seg" data-device-profile="iphone" role="radio" aria-checked="false"><span class="btn-label">iPhone</span></button>
                 <button type="button" class="seg" data-device-profile="ipad" role="radio" aria-checked="false"><span class="btn-label">iPad (4:3)</span></button>
@@ -667,11 +665,11 @@
             </div>
 
             <div class="window-size-row" style="margin-top: 6px; margin-bottom: 8px;">
-              <button type="button" class="ctl ctl-sm btn-action-block" id="btn-reset-window-size" title="Kembalikan ukuran jendela ke rasio default 1:1 perangkat aktif">
+              <button type="button" class="ctl ctl-sm btn-action-block" id="btn-reset-window-size" title="将窗口恢复为当前设备的默认 1:1 比例">
                 <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
                 </svg>
-                <span class="btn-label" data-i18n="btn.reset_window_size">Reset Ukuran Default (1:1)</span>
+                <span class="btn-label" data-i18n="btn.reset_window_size">重置默认窗口尺寸（1:1）</span>
               </button>
             </div>
 
@@ -682,11 +680,11 @@
                     <rect x="2" y="6" width="20" height="12" rx="4"></rect>
                     <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
                   </svg>
-                  <span class="btn-label" data-i18n="toggle.auto_rotate">Auto-Rotate Game</span>
+                  <span class="btn-label" data-i18n="toggle.auto_rotate">游戏自动旋转</span>
                 </span>
                 <span class="setting-hint">eFootball / Genshin</span>
               </div>
-              <div class="segmented segmented-toggle" role="radiogroup" aria-label="Auto-Rotate Game">
+              <div class="segmented segmented-toggle" role="radiogroup" aria-label="游戏自动旋转">
                 <button type="button" class="seg is-active" data-auto-rotate-choice="off" role="radio" aria-checked="true">OFF</button>
                 <button type="button" class="seg" data-auto-rotate-choice="on" role="radio" aria-checked="false">ON</button>
               </div>
@@ -700,24 +698,24 @@
                     <rect x="2" y="4" width="20" height="14" rx="2"></rect>
                     <path d="M8 21h8M12 18v3"></path>
                   </svg>
-                  <span class="btn-label" data-i18n="stream.mode_label">Mode Video Stream</span>
+                  <span class="btn-label" data-i18n="stream.mode_label">视频串流模式</span>
                 </span>
                 <span class="setting-hint" id="stream-mode-hint">Auto</span>
               </div>
-              <div class="segmented segmented-toggle" id="segmented-stream-mode" role="radiogroup" aria-label="Mode Video Stream">
-                <button type="button" class="seg is-active" data-stream-mode="auto" role="radio" aria-checked="true" data-i18n="stream.mode_auto">Auto (Disarankan)</button>
+              <div class="segmented segmented-toggle" id="segmented-stream-mode" role="radiogroup" aria-label="视频串流模式">
+                <button type="button" class="seg is-active" data-stream-mode="auto" role="radio" aria-checked="true" data-i18n="stream.mode_auto">自动（推荐）</button>
                 <button type="button" class="seg" data-stream-mode="airplay" role="radio" aria-checked="false" data-i18n="stream.mode_airplay">AirPlay H.264</button>
               </div>
-              <div class="setting-desc" id="stream-mode-desc">iOS 27+: HEVC 60 FPS + kontrol penuh · iOS 17.4–26: Hybrid kontrol (eksperimental) · iOS ≤17.3: AirPlay H.264</div>
+              <div class="setting-desc" id="stream-mode-desc">iOS 27+：HEVC 60 FPS + 完整控制 · iOS 17.4–26：混合控制（实验性）· iOS ≤17.3：AirPlay H.264</div>
             </div>
             
             <div class="crop-grid">
-              <span class="drawer-section-label" data-i18n="section.edge_crop" style="margin-bottom: 2px;">Edge Crop (Fine Tuning)</span>
+              <span class="drawer-section-label" data-i18n="section.edge_crop" style="margin-bottom: 2px;">边缘裁剪（0-24 px 精确）</span>
               
               <!-- Crop Atas (Top) -->
               <div class="crop-item">
                 <div class="crop-label-row">
-                  <span data-i18n="crop.top">Atas (Top)</span>
+                  <span data-i18n="crop.top">上（Top）</span>
                   <div class="crop-input-wrap">
                     <input type="number" id="crop-top-num" min="0" max="120" step="1" value="0">
                     <span class="unit">px</span>
@@ -729,7 +727,7 @@
               <!-- Crop Bawah (Bottom) -->
               <div class="crop-item">
                 <div class="crop-label-row">
-                  <span data-i18n="crop.bottom">Bawah (Bottom)</span>
+                  <span data-i18n="crop.bottom">下（Bottom）</span>
                   <div class="crop-input-wrap">
                     <input type="number" id="crop-bottom-num" min="0" max="120" step="1" value="0">
                     <span class="unit">px</span>
@@ -741,7 +739,7 @@
               <!-- Crop Kiri (Left) -->
               <div class="crop-item">
                 <div class="crop-label-row">
-                  <span data-i18n="crop.left">Kiri (Left)</span>
+                  <span data-i18n="crop.left">左（Left）</span>
                   <div class="crop-input-wrap">
                     <input type="number" id="crop-left-num" min="0" max="120" step="1" value="0">
                     <span class="unit">px</span>
@@ -753,7 +751,7 @@
               <!-- Crop Kanan (Right) -->
               <div class="crop-item">
                 <div class="crop-label-row">
-                  <span data-i18n="crop.right">Kanan (Right)</span>
+                  <span data-i18n="crop.right">右（Right）</span>
                   <div class="crop-input-wrap">
                     <input type="number" id="crop-right-num" min="0" max="120" step="1" value="0">
                     <span class="unit">px</span>
@@ -763,14 +761,14 @@
               </div>
 
               <div class="crop-btn-row">
-                <button type="button" class="ctl ctl-sm" id="btn-reset-crop"><span class="btn-label" data-i18n="crop.reset">Reset (0 px)</span></button>
+                <button type="button" class="ctl ctl-sm" id="btn-reset-crop"><span class="btn-label" data-i18n="crop.reset">重置（0 px）</span></button>
                 <button type="button" class="ctl ctl-sm ctl-accent btn-save-crop" id="btn-save-crop">
                   <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
                     <polyline points="17 21 17 13 7 13 7 21"></polyline>
                     <polyline points="7 3 7 8 15 8"></polyline>
                   </svg>
-                  <span class="btn-label" data-i18n="crop.save">Save Crop</span>
+                  <span class="btn-label" data-i18n="crop.save">保存裁剪</span>
                 </button>
               </div>
             </div>
@@ -779,39 +777,39 @@
           <!-- Zero-Bluetooth USB Audio Pipe (Tahap 123: CoreDevice AAC-ELD + WASAPI + Jitter Buffer) -->
           <section class="card glass-card panel-audio" id="panel-audio">
             <div class="card-header-row">
-              <span class="drawer-section-label" data-i18n="section.audio">Audio (iPhone -&gt; PC)</span>
+              <span class="drawer-section-label" data-i18n="section.audio">音频（iPhone -&gt; PC）</span>
               <span class="audio-badge active" id="audio-status-badge">
                 <svg class="fluent-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
-                <span class="btn-label" data-i18n="audio.badge_usb">Audio USB Tanpa Bluetooth (48 kHz WASAPI · ~40 ms)</span>
+                <span class="btn-label" data-i18n="audio.badge_usb">USB 音频免蓝牙（48 kHz WASAPI · ~40 ms）</span>
               </span>
             </div>
 
-            <div class="segmented segmented-audio-out" id="segmented-audio-out" role="radiogroup" aria-label="Audio Output Target">
+            <div class="segmented segmented-audio-out" id="segmented-audio-out" role="radiogroup" aria-label="音频输出目标">
               <button type="button" class="seg is-active" data-audio-out="pc" id="btn-audio-out-pc" role="radio" aria-checked="true">
                 <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="3" width="20" height="14" rx="2"></rect>
                   <line x1="8" y1="21" x2="16" y2="21"></line>
                   <line x1="12" y1="17" x2="12" y2="21"></line>
                 </svg>
-                <span class="btn-label" data-i18n="audio.out_pc">Di PC ini (USB)</span>
+                <span class="btn-label" data-i18n="audio.out_pc">此电脑</span>
               </button>
               <button type="button" class="seg" data-audio-out="device" id="btn-audio-out-device" role="radio" aria-checked="false">
                 <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="6" y="2" width="12" height="20" rx="2"></rect>
                   <line x1="12" y1="18" x2="12.01" y2="18"></line>
                 </svg>
-                <span class="btn-label" data-i18n="audio.out_device">Hanya perangkat</span>
+                <span class="btn-label" data-i18n="audio.out_device">仅设备</span>
               </button>
             </div>
 
             <div class="audio-vol-wrap" style="margin-top: 8px;">
               <div class="crop-label-row">
-                <span data-i18n="audio.vol_pc">Volume PC</span>
+                <span data-i18n="audio.vol_pc">电脑音量</span>
                 <div style="display: inline-flex; align-items: center; gap: 6px;">
                   <span class="unit" id="audio-vol-val">100%</span>
-                  <button type="button" class="ctl ctl-sm audio-mute-inline-btn" id="btn-audio-drawer" title="Mute / Unmute PC Audio (Alt+M)">
+                  <button type="button" class="ctl ctl-sm audio-mute-inline-btn" id="btn-audio-drawer" title="电脑音频静音 / 取消静音 (Alt+M)">
                     <span id="audio-toggle-icon">
                       <svg class="fluent-icon svg-state-on" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -836,14 +834,14 @@
                   <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                   </svg>
-                  <span class="btn-label" data-i18n="audio.buffer">Buffer Audio</span>
+                  <span class="btn-label" data-i18n="audio.buffer">音频缓冲</span>
                 </span>
                 <span class="setting-hint" id="audio-buffer-hint">Normal · ~40 ms</span>
               </div>
-              <div class="segmented segmented-audio-buffer" id="segmented-audio-buffer" role="radiogroup" aria-label="Buffer Audio Preset">
-                <button type="button" class="seg" data-audio-buffer="low" role="radio" aria-checked="false" data-i18n="audio.buf_low">Rendah</button>
-                <button type="button" class="seg is-active" data-audio-buffer="normal" role="radio" aria-checked="true" data-i18n="audio.buf_normal">Normal</button>
-                <button type="button" class="seg" data-audio-buffer="high" role="radio" aria-checked="false" data-i18n="audio.buf_high">Tinggi</button>
+              <div class="segmented segmented-audio-buffer" id="segmented-audio-buffer" role="radiogroup" aria-label="音频缓冲预设">
+                <button type="button" class="seg" data-audio-buffer="low" role="radio" aria-checked="false" data-i18n="audio.buf_low">低</button>
+                <button type="button" class="seg is-active" data-audio-buffer="normal" role="radio" aria-checked="true" data-i18n="audio.buf_normal">正常</button>
+                <button type="button" class="seg" data-audio-buffer="high" role="radio" aria-checked="false" data-i18n="audio.buf_high">高</button>
               </div>
             </div>
 
@@ -854,31 +852,31 @@
                     <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                     <path d="M7 4v16M17 4v16M2 12h20"></path>
                   </svg>
-                  <span class="btn-label" data-i18n="audio.lipsync">Sinkron Bibir (Lip Sync)</span>
+                  <span class="btn-label" data-i18n="audio.lipsync">音画同步（Lip Sync）</span>
                 </span>
                 <span class="setting-hint" id="lip-sync-hint">ON</span>
               </div>
-              <div class="segmented segmented-toggle" id="segmented-lip-sync" role="radiogroup" aria-label="Lip Sync">
+              <div class="segmented segmented-toggle" id="segmented-lip-sync" role="radiogroup" aria-label="音画同步">
                 <button type="button" class="seg" data-lip-sync="false" role="radio" aria-checked="false">OFF</button>
                 <button type="button" class="seg is-active" data-lip-sync="true" role="radio" aria-checked="true">ON</button>
               </div>
             </div>
 
             <details class="audio-bt-fallback" style="margin-top: 8px;">
-              <summary data-i18n="audio.bt_fallback_summary" style="font-size: 11px; color: var(--muted); cursor: pointer; user-select: none;">Opsi Fallback Bluetooth A2DP</summary>
+              <summary data-i18n="audio.bt_fallback_summary" style="font-size: 11px; color: var(--muted); cursor: pointer; user-select: none;">蓝牙 A2DP 备用选项</summary>
               <div style="display: flex; gap: 6px; margin-top: 6px;">
                 <button type="button" class="ctl ctl-sm" id="btn-audio-out-bt" data-audio-out="bluetooth" style="flex: 1;">
                   <svg class="fluent-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline>
                   </svg>
-                  <span class="btn-label" data-i18n="audio.use_bt">Gunakan Bluetooth</span>
+                  <span class="btn-label" data-i18n="audio.use_bt">使用蓝牙</span>
                 </button>
                 <button type="button" class="ctl ctl-sm audio-pair-btn" id="btn-audio-pair" style="flex: 1;">
                   <svg class="fluent-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
                   </svg>
-                  <span class="btn-label" data-i18n="audio.pair_bt">Pasangkan BT</span>
+                  <span class="btn-label" data-i18n="audio.pair_bt">配对蓝牙</span>
                 </button>
               </div>
             </details>
@@ -886,16 +884,16 @@
 
           <!-- Trackpad Gesture Speed Card (3 Presets + Slider + Number Input + Persistent Save) -->
           <section class="card glass-card panel-trackpad-speed" id="panel-trackpad-speed">
-            <span class="drawer-section-label" data-i18n="section.trackpad_speed">Trackpad Gesture Speed</span>
-            <div class="segmented segmented-speed" role="radiogroup" aria-label="Trackpad Gesture Speed Preset">
-              <button type="button" class="seg" data-speed-choice="65" role="radio" aria-checked="false" data-i18n="speed.slow">Slow (65%)</button>
-              <button type="button" class="seg is-active" data-speed-choice="100" role="radio" aria-checked="true" data-i18n="speed.default">Default (100%)</button>
-              <button type="button" class="seg" data-speed-choice="140" role="radio" aria-checked="false" data-i18n="speed.fast">Fast (140%)</button>
+            <span class="drawer-section-label" data-i18n="section.trackpad_speed">触控板手势速度</span>
+            <div class="segmented segmented-speed" role="radiogroup" aria-label="触控板手势速度预设">
+              <button type="button" class="seg" data-speed-choice="65" role="radio" aria-checked="false" data-i18n="speed.slow">慢（65%）</button>
+              <button type="button" class="seg is-active" data-speed-choice="100" role="radio" aria-checked="true" data-i18n="speed.default">标准（100%）</button>
+              <button type="button" class="seg" data-speed-choice="140" role="radio" aria-checked="false" data-i18n="speed.fast">快（140%）</button>
             </div>
 
             <div class="speed-slider-wrap">
               <div class="crop-label-row">
-                <span data-i18n="speed.sensitivity">Speed Sensitivity</span>
+                <span data-i18n="speed.sensitivity">速度灵敏度</span>
                 <div class="crop-input-wrap">
                   <input type="number" id="trackpad-speed-num" min="30" max="200" step="5" value="100">
                   <span class="unit">%</span>
@@ -911,14 +909,14 @@
                   <polyline points="17 21 17 13 7 13 7 21"></polyline>
                   <polyline points="7 3 7 8 15 8"></polyline>
                 </svg>
-                <span class="btn-label" data-i18n="speed.save">Save Speed</span>
+                <span class="btn-label" data-i18n="speed.save">保存速度</span>
               </button>
             </div>
           </section>
 
           <!-- Keyboard & Cross-Platform Shortcuts Card -->
           <section class="card glass-card panel-keyboard-shortcuts" id="panel-keyboard-shortcuts">
-            <span class="drawer-section-label" data-i18n="section.keyboard">Keyboard & Shortcuts</span>
+            <span class="drawer-section-label" data-i18n="section.keyboard">键盘与快捷键</span>
 
             <!-- Toggle 1: Cross-Platform Shortcuts -->
             <div class="setting-toggle-item">
@@ -927,11 +925,11 @@
                   <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                   </svg>
-                  <span class="btn-label" data-i18n="kb.cross_platform">Cross-Platform Shortcuts</span>
+                  <span class="btn-label" data-i18n="kb.cross_platform">跨平台快捷键</span>
                 </span>
                 <span class="setting-hint">Ctrl -&gt; Cmd</span>
               </div>
-              <div class="segmented segmented-toggle" role="radiogroup" aria-label="Cross-Platform Shortcuts">
+              <div class="segmented segmented-toggle" role="radiogroup" aria-label="跨平台快捷键">
                 <button type="button" class="seg is-active" data-shortcut-choice="true" role="radio" aria-checked="true">ON</button>
                 <button type="button" class="seg" data-shortcut-choice="false" role="radio" aria-checked="false">OFF</button>
               </div>
@@ -945,11 +943,11 @@
                     <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
                     <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
                   </svg>
-                  <span class="btn-label" data-i18n="kb.paste_pc">Ctrl+V Pastes PC Clipboard</span>
+                  <span class="btn-label" data-i18n="kb.paste_pc">Ctrl+V 粘贴电脑剪贴板</span>
                 </span>
                 <span class="setting-hint">PC -&gt; iPhone</span>
               </div>
-              <div class="segmented segmented-toggle" role="radiogroup" aria-label="Paste PC Clipboard">
+              <div class="segmented segmented-toggle" role="radiogroup" aria-label="粘贴电脑剪贴板">
                 <button type="button" class="seg is-active" data-paste-pc-choice="true" role="radio" aria-checked="true">ON</button>
                 <button type="button" class="seg" data-paste-pc-choice="false" role="radio" aria-checked="false">OFF</button>
               </div>
@@ -960,7 +958,7 @@
                     <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
                     <path d="M12 11v6M9 14l3 3 3-3"></path>
                   </svg>
-                  <span class="btn-label" data-i18n="kb.btn_paste_now">Paste PC Text (Alt+V)</span>
+                  <span class="btn-label" data-i18n="kb.btn_paste_now">粘贴电脑文本 (Alt+V)</span>
                 </button>
                 <button type="button" class="ctl ctl-sm btn-action-block" id="btn-copy-iphone-now" style="flex: 1; margin-top: 0;">
                   <svg class="fluent-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -968,39 +966,39 @@
                     <polyline points="7 10 12 15 17 10"></polyline>
                     <line x1="12" y1="15" x2="12" y2="3"></line>
                   </svg>
-                  <span class="btn-label" data-i18n="kb.btn_copy_now">Copy iPhone Text (Alt+C)</span>
+                  <span class="btn-label" data-i18n="kb.btn_copy_now">复制 iPhone 文本 (Alt+C)</span>
                 </button>
               </div>
-              <button type="button" class="ctl ctl-sm btn-secondary btn-action-block" id="btn-clear-copy-cache" title="Bersihkan memori penyambung teks panjang" style="margin-top: 6px; width: 100%;">
+              <button type="button" class="ctl ctl-sm btn-secondary btn-action-block" id="btn-clear-copy-cache" title="清除长文本拼接缓存" style="margin-top: 6px; width: 100%;">
                 <svg class="fluent-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8l10-10c.8-.8 2-.8 2.8 0l5.7 5.7c.8.8.8 2 0 2.8L13 20"></path>
                 </svg>
-                <span class="btn-label" data-i18n="kb.btn_clear_cache">Clear Copy Cache (Alt+R)</span>
+                <span class="btn-label" data-i18n="kb.btn_clear_cache">清除复制缓存 (Alt+R)</span>
               </button>
               <div class="qr-bridge-row" style="margin-top: 6px;">
-                <button type="button" class="ctl ctl-sm ctl-accent btn-action-block" id="btn-scan-qr-link" title="Salin tautan share Instagram / Threads / TikTok dari iPhone langsung ke PC Windows (Alt+B)" style="width: 100%; margin-top: 0;">
+                <button type="button" class="ctl ctl-sm ctl-accent btn-action-block" id="btn-scan-qr-link" title="将 iPhone 上的 Instagram / Threads / TikTok 分享链接直接复制到 Windows 电脑 (Alt+B)" style="width: 100%; margin-top: 0;">
                   <svg class="fluent-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
                   </svg>
-                  <span class="btn-label" data-i18n="kb.btn_grab_link">Grab Link (Alt+B)</span>
+                  <span class="btn-label" data-i18n="kb.btn_grab_link">抓取链接 (Alt+B)</span>
                 </button>
               </div>
               <div id="shortcut-url-box" class="shortcut-url-card" style="margin-top: 8px; padding: 8px 10px; border-radius: 10px; font-size: 11px; line-height: 1.45;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px;">
-                  <strong id="shortcut-box-title" class="shortcut-box-title" data-i18n="kb.shortcut_box_title" style="font-size: 11px;">iOS 27 Shortcut — URL Server PC (100% Akurat, &lt;5ms)</strong>
-                  <a href="https://support.apple.com/guide/shortcuts/welcome/ios" target="_blank" rel="noopener noreferrer" id="link-shortcut-guide-hint" class="shortcut-setup-link" data-i18n="kb.shortcut_setup_guide" style="font-size: 10px; text-decoration: underline;" title="Lihat panduan instalasi iOS Shortcut">Panduan Setup</a>
+                  <strong id="shortcut-box-title" class="shortcut-box-title" data-i18n="kb.shortcut_box_title" style="font-size: 11px;">iOS 27 快捷指令 — 电脑服务器 URL（100% 精准，&lt;5ms）</strong>
+                  <a href="https://support.apple.com/guide/shortcuts/welcome/ios" target="_blank" rel="noopener noreferrer" id="link-shortcut-guide-hint" class="shortcut-setup-link" data-i18n="kb.shortcut_setup_guide" style="font-size: 10px; text-decoration: underline;" title="查看 iOS 快捷指令安装指南">设置指南</a>
                 </div>
                 <div style="display: flex; align-items: center; gap: 6px;">
                   <code id="shortcut-url-preview" class="shortcut-url-code" style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, Consolas, monospace; font-size: 10px; padding: 3px 6px; border-radius: 6px;">http://&lt;PC-IP&gt;:8765/c?u=</code>
-                  <button type="button" class="ctl ctl-sm shortcut-action-btn" id="btn-copy-shortcut-url" style="padding: 3px 8px; font-size: 10px; white-space: nowrap;"><span class="btn-label" data-i18n="kb.btn_copy_url">Salin URL</span></button>
+                  <button type="button" class="ctl ctl-sm shortcut-action-btn" id="btn-copy-shortcut-url" style="padding: 3px 8px; font-size: 10px; white-space: nowrap;"><span class="btn-label" data-i18n="kb.btn_copy_url">复制 URL</span></button>
                 </div>
-                <div id="shortcut-ip-comparison" class="shortcut-ip-hint" data-alias="shortcut-ip-hint" style="margin-top: 4px; font-size: 10px; line-height: 1.35;">[GUNAKAN IP PC] — Pastikan memakai IP PC di atas (bukan IP iPhone).</div>
+                <div id="shortcut-ip-comparison" class="shortcut-ip-hint" data-alias="shortcut-ip-hint" style="margin-top: 4px; font-size: 10px; line-height: 1.35;">[请使用电脑 IP] — 请务必填写上面的电脑 IP（不是 iPhone IP）。</div>
                 <div style="margin-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
-                  <span id="shortcut-ocr-note" class="shortcut-ocr-note" data-i18n="kb.shortcut_ocr_note" style="font-size: 10px;">Auto 100% akurat tanpa OCR</span>
+                  <span id="shortcut-ocr-note" class="shortcut-ocr-note" data-i18n="kb.shortcut_ocr_note" style="font-size: 10px;">自动 100% 精准，无需 OCR</span>
                   <div style="display: flex; align-items: center; gap: 4px;">
-                    <button type="button" class="ctl ctl-sm shortcut-action-btn" id="btn-open-icloud-shortcut" data-alias="btn-get-icloud-shortcut" style="padding: 3px 8px; font-size: 10px; white-space: nowrap;" title="Buka link resmi 1-Klik iCloud Shortcut (Dual-Mode)"><span class="btn-label" data-i18n="kb.btn_get_icloud_shortcut">Ambil iCloud Shortcut</span></button>
-                    <button type="button" class="ctl ctl-sm shortcut-action-btn" id="btn-copy-siri-prompt" data-alias="btn-copy-shortcut-prompt" style="padding: 3px 8px; font-size: 10px; white-space: nowrap;"><span class="btn-label" data-i18n="kb.btn_copy_siri_prompt">Salin Prompt Shortcut</span></button>
+                    <button type="button" class="ctl ctl-sm shortcut-action-btn" id="btn-open-icloud-shortcut" data-alias="btn-get-icloud-shortcut" style="padding: 3px 8px; font-size: 10px; white-space: nowrap;" title="打开官方一键 iCloud 快捷指令链接（双模式）"><span class="btn-label" data-i18n="kb.btn_get_icloud_shortcut">获取 iCloud 快捷指令</span></button>
+                    <button type="button" class="ctl ctl-sm shortcut-action-btn" id="btn-copy-siri-prompt" data-alias="btn-copy-shortcut-prompt" style="padding: 3px 8px; font-size: 10px; white-space: nowrap;"><span class="btn-label" data-i18n="kb.btn_copy_siri_prompt">复制提示词快捷指令</span></button>
                   </div>
                 </div>
               </div>
@@ -1012,7 +1010,7 @@
                 <rect x="2" y="5" width="20" height="14" rx="2"></rect>
                 <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"></path>
               </svg>
-              <span class="btn-label" data-i18n="kb.btn_toggle_kb">Toggle iPhone On-Screen Keyboard (Ctrl+K)</span>
+              <span class="btn-label" data-i18n="kb.btn_toggle_kb">显示 iPhone 屏幕键盘 (Ctrl+K)</span>
             </button>
 
             <!-- Badge / Shortcut List -->
@@ -1037,22 +1035,22 @@
 
           <!-- iPhone Screen & Stealth Control (Tahap 47) -->
           <section class="card glass-card panel-screen-stealth" id="panel-screen-stealth">
-            <span class="drawer-section-label" data-i18n="section.screen_stealth">iPhone Screen & Stealth Control</span>
+            <span class="drawer-section-label" data-i18n="section.screen_stealth">iPhone 屏幕与隐身模式</span>
             
             <div class="stealth-btn-row" style="display: flex; gap: 8px; margin-bottom: 8px;">
-              <button type="button" class="ctl ctl-accent btn-action-block" id="btn-wake-unlock" title="Wake screen & unlock iPhone (Alt+U)" style="flex: 1; margin-top: 0;">
+              <button type="button" class="ctl ctl-accent btn-action-block" id="btn-wake-unlock" title="唤醒屏幕并解锁 iPhone (Alt+U)" style="flex: 1; margin-top: 0;">
                 <svg class="fluent-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                   <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
                 </svg>
-                <span class="btn-label" data-i18n="btn.wake_unlock">Wake / Unlock (Alt+U)</span>
+                <span class="btn-label" data-i18n="btn.wake_unlock">唤醒 / 解锁 (Alt+U)</span>
               </button>
-              <button type="button" class="ctl btn-action-block" id="btn-lock-iphone" title="Lock & sleep iPhone screen (Alt+L)" style="flex: 1; margin-top: 0;">
+              <button type="button" class="ctl btn-action-block" id="btn-lock-iphone" title="锁定并休眠 iPhone 屏幕 (Alt+L)" style="flex: 1; margin-top: 0;">
                 <svg class="fluent-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                <span class="btn-label" data-i18n="btn.lock_iphone">Lock iPhone (Alt+L)</span>
+                <span class="btn-label" data-i18n="btn.lock_iphone">锁定 iPhone (Alt+L)</span>
               </button>
             </div>
 
@@ -1063,7 +1061,7 @@
                     <circle cx="12" cy="12" r="9"></circle>
                     <path d="M12 3v18"></path>
                   </svg>
-                  <span class="btn-label" data-i18n="stealth.header_label">Mode Redup Siluman (Alt+D)</span>
+                  <span class="btn-label" data-i18n="stealth.header_label">隐身变暗模式 (Alt+D)</span>
                 </span>
                 <span class="setting-hint" id="stealth-mode-hint">OFF</span>
               </div>
@@ -1071,20 +1069,16 @@
                 <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
-                <span class="btn-label" data-i18n="btn.stealth_dim">Stealth Dim Mode: OFF</span>
+                <span class="btn-label" data-i18n="btn.stealth_dim">隐身变暗模式 (Alt+D)：关</span>
               </button>
-              <p class="stealth-subhint" data-i18n="stealth.subhint" style="font-size: 11px; opacity: 0.7; margin-top: 4px; line-height: 1.35;">
-                Redupkan layar fisik iPhone ke 0% saat dikontrol via USB (tampilan di PC tetap terang).
-              </p>
+              <p class="stealth-subhint" data-i18n="stealth.subhint" style="font-size: 11px; opacity: 0.7; margin-top: 4px; line-height: 1.35;">通过 USB 控制时将 iPhone 物理屏幕亮度降至 0%（电脑上的画面保持明亮）。</p>
             </div>
 
             <div class="pin-unlock-item" style="margin-top: 10px;">
-              <label for="input-unlock-pin" class="setting-label" data-i18n="label.pin" style="display: block; font-size: 12px; margin-bottom: 4px;">
-                Auto-Unlock PIN (Opsional):
-              </label>
+              <label for="input-unlock-pin" class="setting-label" data-i18n="label.pin" style="display: block; font-size: 12px; margin-bottom: 4px;">自动解锁 PIN（可选）：</label>
               <div class="pin-input-wrap">
-                <input type="password" id="input-unlock-pin" autocomplete="new-password" value="" placeholder="4 atau 6 digit PIN" maxlength="6" inputmode="numeric" data-i18n-placeholder="pin.placeholder">
-                <button type="button" class="ctl ctl-sm" id="btn-toggle-pin-visibility" title="Show/Hide PIN">
+                <input type="password" id="input-unlock-pin" autocomplete="new-password" value="" placeholder="4 或 6 位 PIN 码" maxlength="6" inputmode="numeric" data-i18n-placeholder="pin.placeholder">
+                <button type="button" class="ctl ctl-sm" id="btn-toggle-pin-visibility" title="显示/隐藏 PIN">
                   <svg class="fluent-icon svg-state-off pin-eye-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z"></path>
                     <circle cx="12" cy="12" r="3"></circle>
@@ -1095,54 +1089,52 @@
                   </svg>
                 </button>
               </div>
-              <p style="font-size: 10px; opacity: 0.6; margin-top: 3px;" data-i18n="pin.subhint">
-                Tersimpan di browser lokal saja. Kosongkan jika ingin mengetik PIN manual.
-              </p>
-              <button type="button" class="ctl ctl-sm btn-wipe-privacy" id="btn-wipe-privacy" style="width: 100%; margin-top: 6px;" title="Wipe saved PIN, local cache, and history data">
+              <p style="font-size: 10px; opacity: 0.6; margin-top: 3px;" data-i18n="pin.subhint">仅保存在本地浏览器中。留空则手动输入 PIN 码。</p>
+              <button type="button" class="ctl ctl-sm btn-wipe-privacy" id="btn-wipe-privacy" style="width: 100%; margin-top: 6px;" title="清除已保存的 PIN、本地缓存与历史数据">
                 <svg class="fluent-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="3 6 5 6 21 6"></polyline>
                   <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
                   <path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
                 </svg>
-                <span class="btn-label" data-i18n="btn.wipe_privacy">Clear Saved PIN &amp; Privacy Data</span>
+                <span class="btn-label" data-i18n="btn.wipe_privacy">清除 PIN 与隐私数据</span>
               </button>
-              <button type="button" class="ctl ctl-sm" id="btn-hide-to-tray" style="width: 100%; margin-top: 6px;" title="Sembunyikan jendela ke Windows 11 System Tray (Mirroring &amp; Audio tetap aktif)">
+              <button type="button" class="ctl ctl-sm" id="btn-hide-to-tray" style="width: 100%; margin-top: 6px;" title="将窗口隐藏到 Windows 11 系统托盘（镜像与音频保持运行）">
                 <svg class="fluent-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"></path>
                 </svg>
-                <span class="btn-label" data-i18n="btn.hide_to_tray">Hide Window to System Tray</span>
+                <span class="btn-label" data-i18n="btn.hide_to_tray">隐藏到系统托盘</span>
               </button>
             </div>
           </section>
 
           <section class="card glass-card panel-start">
-            <div class="segmented" role="radiogroup" aria-label="Connection">
-              <button type="button" class="seg is-active" data-transport="usb" role="radio" aria-checked="true" data-i18n="conn.cable">Cable</button>
+            <div class="segmented" role="radiogroup" aria-label="连接">
+              <button type="button" class="seg is-active" data-transport="usb" role="radio" aria-checked="true" data-i18n="conn.cable">数据线</button>
               <button type="button" class="seg" data-transport="wifi" role="radio" aria-checked="false" data-i18n="conn.wifi">Wi-Fi</button>
             </div>
             <div class="wifi-row" id="wifi-row">
               <span class="wifi-state wifi-status-text wifi-summary" id="wifi-state" data-alias="wifi-summary">Wi-Fi not set up</span>
               <div class="wifi-actions" id="wifi-actions">
-                <button type="button" class="ctl ctl-sm" id="wifi-scan" title="Scan IP iPhone di jaringan lokal">
+                <button type="button" class="ctl ctl-sm" id="wifi-scan" title="扫描局域网中的 iPhone IP">
                   <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                   </svg>
-                  <span class="btn-label" data-i18n="conn.scan">Scan</span>
+                  <span class="btn-label" data-i18n="conn.scan">扫描</span>
                 </button>
-                <button type="button" class="ctl ctl-sm" id="wifi-pair" title="Set up Wi-Fi over USB">
+                <button type="button" class="ctl ctl-sm" id="wifi-pair" title="通过 USB 设置 Wi-Fi">
                   <svg class="fluent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
                     <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
                     <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
                     <line x1="12" y1="20" x2="12.01" y2="20"></line>
                   </svg>
-                  <span class="btn-label" data-i18n="conn.setup_wifi">Set up Wi-Fi</span>
+                  <span class="btn-label" data-i18n="conn.setup_wifi">设置 Wi-Fi</span>
                 </button>
               </div>
             </div>
             <button type="button" class="primary primary-block" id="show-screen">
-              <span class="btn-label" data-i18n="conn.start_mirror">Start mirroring</span>
+              <span class="btn-label" data-i18n="conn.start_mirror">开始镜像</span>
             </button>
             <div id="screen-error-banner" class="screen-error-banner" style="display:none; margin-top:8px; padding:8px 12px; border-radius:6px; font-size:12px; line-height:1.4; background:rgba(239, 68, 68, 0.15); border:1px solid rgba(239, 68, 68, 0.35); color:#fca5a5;"></div>
             <button type="button" class="ghost ghost-block kb-toggle" id="kb-toggle" aria-pressed="true" hidden>
@@ -1152,7 +1144,7 @@
               </svg>
               <span class="btn-label">Keyboard -&gt; iPhone: On</span>
             </button>
-            <p class="control-hint" id="control-hint" data-i18n="conn.hint">Typing routes straight to iPhone. Swipe up from bottom edge for Home.</p>
+            <p class="control-hint" id="control-hint" data-i18n="conn.hint">直接向 iPhone 输入文字。从底部边缘上滑可返回主屏幕。</p>
           </section>
 
           <!-- Card Pembaruan (OTA Auto-Updater - Tahap 144) -->
@@ -1164,17 +1156,17 @@
                     <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
                   </svg>
                 </div>
-                <span class="update-card-title" data-i18n="updater.title">Pembaruan</span>
+                <span class="update-card-title" data-i18n="updater.title">软件更新</span>
               </div>
               <div class="update-header-actions">
-                <button type="button" class="update-icon-btn" id="btn-update-info" title="Penjelasan pembaruan" aria-label="Penjelasan pembaruan" aria-expanded="false">
+                <button type="button" class="update-icon-btn" id="btn-update-info" title="更新说明" aria-label="更新说明" aria-expanded="false">
                   <svg class="fluent-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
                     <line x1="12" y1="16" x2="12" y2="12"></line>
                     <line x1="12" y1="8" x2="12.01" y2="8"></line>
                   </svg>
                 </button>
-                <button type="button" class="update-icon-btn" id="btn-update-collapse" title="Lipat/buka kartu" aria-label="Lipat/buka kartu" aria-expanded="true">
+                <button type="button" class="update-icon-btn" id="btn-update-collapse" title="折叠/展开卡片" aria-label="折叠/展开卡片" aria-expanded="true">
                   <svg class="fluent-icon icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="18 15 12 9 6 15"></polyline>
                   </svg>
@@ -1184,7 +1176,7 @@
 
             <!-- Kotak Penjelasan (i) -->
             <div class="update-info-box" id="update-info-box" hidden>
-              <p data-i18n="updater.info">Cek versi baru di GitHub, unduh berkas instalasi, verifikasi integritas berkas, lalu jalankan pembaruan otomatis tanpa menghentikan kerja Anda. Pengaturan Anda tetap aman. Kanal Beta menerima rilis percobaan lebih awal.</p>
+              <p data-i18n="updater.info">检查 GitHub 上的新版本，下载安装包并校验文件完整性，然后自动更新，不中断你的工作。你的设置会保留。Beta 通道可提前获取测试版本。</p>
             </div>
 
             <div class="update-card-body" id="update-card-body">
@@ -1192,24 +1184,24 @@
 
               <!-- Baris 1: Cek otomatis saat mulai -->
               <div class="update-row">
-                <span class="update-row-label" data-i18n="updater.auto_check">Cek otomatis saat mulai</span>
-                <button type="button" class="toggle-switch is-active" id="toggle-auto-update-check" role="switch" aria-checked="true" aria-label="Cek otomatis saat mulai">
+                <span class="update-row-label" data-i18n="updater.auto_check">启动时自动检查更新</span>
+                <button type="button" class="toggle-switch is-active" id="toggle-auto-update-check" role="switch" aria-checked="true" aria-label="启动时自动检查更新">
                   <span class="toggle-switch-thumb"></span>
                 </button>
               </div>
 
               <!-- Baris 2: Kanal -->
               <div class="update-row">
-                <span class="update-row-label" data-i18n="updater.channel">Kanal</span>
-                <div class="segmented segmented-channel" id="update-channel-group" role="radiogroup" aria-label="Kanal Pembaruan">
-                  <button type="button" class="seg is-active" id="btn-channel-stable" data-channel="stable" role="radio" aria-checked="true"><span class="btn-label" data-i18n="updater.stable">Stabil</span></button>
+                <span class="update-row-label" data-i18n="updater.channel">更新通道</span>
+                <div class="segmented segmented-channel" id="update-channel-group" role="radiogroup" aria-label="更新通道">
+                  <button type="button" class="seg is-active" id="btn-channel-stable" data-channel="stable" role="radio" aria-checked="true"><span class="btn-label" data-i18n="updater.stable">稳定版</span></button>
                   <button type="button" class="seg" id="btn-channel-beta" data-channel="beta" role="radio" aria-checked="false"><span class="btn-label" data-i18n="updater.beta">Beta</span></button>
                 </div>
               </div>
 
               <!-- Baris Status Pembaruan -->
               <div class="update-status-row">
-                <p class="update-status-text" id="update-status-text" data-i18n="updater.status_up_to_date">iPhone Link sudah versi terbaru.</p>
+                <p class="update-status-text" id="update-status-text" data-i18n="updater.status_up_to_date">iPhone Link 已是最新版本。</p>
               </div>
 
               <!-- Progress Bar Unduhan -->
@@ -1223,7 +1215,7 @@
               <!-- Tombol Aksi Utama Penuh -->
               <div class="update-action-row">
                 <button type="button" class="ctl ctl-accent update-action-btn" id="btn-check-update">
-                  <span class="btn-label" data-i18n="updater.check_btn">Cek update</span>
+                  <span class="btn-label" data-i18n="updater.check_btn">检查更新</span>
                 </button>
               </div>
             </div>
@@ -1231,18 +1223,18 @@
 
           <!-- Remote Gestures & Keys (Collapsible Accordion) -->
           <details class="card card-details" id="remote-panel" open>
-            <summary data-i18n="remote.summary">Gestures &amp; Hardware Keys</summary>
+            <summary data-i18n="remote.summary">手势与物理按键</summary>
             <div class="details-body">
               <div class="hw-quick-grid">
-                <button type="button" class="hw-quick-btn" data-gesture="notifications" id="hw-btn-notifications" title="Tarik Pusat Notifikasi iPhone">
+                <button type="button" class="hw-quick-btn" data-gesture="notifications" id="hw-btn-notifications" title="打开 iPhone 通知中心">
                   <svg class="fluent-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                     <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                   </svg>
-                  <span data-i18n="remote.notifications">Notifications</span>
+                  <span data-i18n="remote.notifications">通知</span>
                 </button>
 
-                <button type="button" class="hw-quick-btn" data-gesture="control" id="hw-btn-control-center" title="Buka Control Center iPhone">
+                <button type="button" class="hw-quick-btn" data-gesture="control" id="hw-btn-control-center" title="打开 iPhone 控制中心">
                   <svg class="fluent-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="4" y1="21" x2="4" y2="14"></line>
                     <line x1="4" y1="10" x2="4" y2="3"></line>
@@ -1254,10 +1246,10 @@
                     <line x1="9" y1="8" x2="15" y2="8"></line>
                     <line x1="17" y1="16" x2="23" y2="16"></line>
                   </svg>
-                  <span data-i18n="remote.control_center">Control Center</span>
+                  <span data-i18n="remote.control_center">控制中心</span>
                 </button>
 
-                <button type="button" class="hw-quick-btn" id="hw-btn-smart-lock" title="Lock iPhone (Alt+L)">
+                <button type="button" class="hw-quick-btn" id="hw-btn-smart-lock" title="锁定 iPhone (Alt+L)">
                   <svg class="fluent-icon hw-icon-lock" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -1266,19 +1258,19 @@
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                     <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
                   </svg>
-                  <span id="hw-smart-lock-label" data-i18n="remote.lock">Lock</span>
+                  <span id="hw-smart-lock-label" data-i18n="remote.lock">锁定</span>
                 </button>
 
-                <button type="button" class="hw-quick-btn" data-button="mute" data-btn="mute" id="hw-btn-mute" title="Mute iPhone (Bisukan Suara HP)">
+                <button type="button" class="hw-quick-btn" data-button="mute" data-btn="mute" id="hw-btn-mute" title="静音 iPhone（扬声器静音）">
                   <svg class="fluent-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                     <line x1="23" y1="9" x2="17" y2="15"></line>
                     <line x1="17" y1="9" x2="23" y2="15"></line>
                   </svg>
-                  <span data-i18n="remote.mute">Mute</span>
+                  <span data-i18n="remote.mute">静音</span>
                 </button>
 
-                <button type="button" class="hw-quick-btn" data-button="volume-up" data-btn="volume-up" id="hw-btn-vol-up" title="Naikkan Volume iPhone">
+                <button type="button" class="hw-quick-btn" data-button="volume-up" data-btn="volume-up" id="hw-btn-vol-up" title="调高 iPhone 音量">
                   <svg class="fluent-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                     <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -1287,7 +1279,7 @@
                   <span>Vol +</span>
                 </button>
 
-                <button type="button" class="hw-quick-btn" data-button="volume-down" data-btn="volume-down" id="hw-btn-vol-down" title="Turunkan Volume iPhone">
+                <button type="button" class="hw-quick-btn" data-button="volume-down" data-btn="volume-down" id="hw-btn-vol-down" title="调低 iPhone 音量">
                   <svg class="fluent-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                     <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -1299,26 +1291,26 @@
           </details>
 
           <details class="card card-details" id="device-card">
-            <summary data-i18n="device.summary">Device & Connection Details</summary>
+            <summary data-i18n="device.summary">设备详情与连接</summary>
             <div class="details-body">
               <button type="button" class="ctl ctl-sm" id="refresh" style="width: 100%; margin-bottom: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
                 <svg class="fluent-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
                 </svg>
-                <span class="btn-label" data-i18n="device.refresh">Refresh Devices</span>
+                <span class="btn-label" data-i18n="device.refresh">刷新设备</span>
               </button>
               <ul class="device-list" id="devices"></ul>
               <div class="device-detail" id="detail" hidden></div>
               <dl class="kv" id="status" style="margin-top: 10px;">
-                <dt data-i18n="device.diag_driver">Apple USB Driver</dt>
+                <dt data-i18n="device.diag_driver">Apple USB 驱动</dt>
                 <dd id="diag-apple-driver" class="ok">Checking...</dd>
-                <dt data-i18n="device.diag_service">Apple Mobile Device Service</dt>
+                <dt data-i18n="device.diag_service">Apple 移动设备服务</dt>
                 <dd id="status-service" class="ok">Checking...</dd>
-                <dt data-i18n="device.diag_port">TCP Port 27015 (usbmuxd)</dt>
+                <dt data-i18n="device.diag_port">TCP 端口 27015 (usbmuxd)</dt>
                 <dd id="diag-tcp-port" class="ok">Checking...</dd>
-                <dt data-i18n="device.diag_devmode">Developer Mode (iOS)</dt>
+                <dt data-i18n="device.diag_devmode">开发者模式（iOS）</dt>
                 <dd id="status-devmode">Checking...</dd>
-                <dt data-i18n="device.diag_hevc">HEVC Video Extension</dt>
+                <dt data-i18n="device.diag_hevc">HEVC 视频扩展</dt>
                 <dd id="diag-hevc-codec" class="ok">Checking...</dd>
               </dl>
               <div class="device-diag-actions" style="display:flex;flex-direction:column;gap:6px;margin-top:10px;">
@@ -1327,13 +1319,13 @@
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                     <path d="m9 12 2 2 4-4"/>
                   </svg>
-                  <span class="btn-label" data-i18n="device.unlock_devmode">Munculkan Menu Developer Mode (1-Klik)</span>
+                  <span class="btn-label" data-i18n="device.unlock_devmode">显示开发者模式菜单（一键）</span>
                 </button>
                 <button type="button" class="ctl ctl-sm" id="btn-repair-driver" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;">
                   <svg class="fluent-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
                   </svg>
-                  <span class="btn-label" data-i18n="device.repair_driver">Perbaiki / Instal Driver Apple</span>
+                  <span class="btn-label" data-i18n="device.repair_driver">修复 / 安装 Apple 驱动</span>
                 </button>
                 <p class="fine" id="devmode-action-status" hidden style="margin:4px 0 0;padding:6px 8px;border-radius:8px;background:rgba(0,120,212,0.12);border:1px solid rgba(56,189,248,0.28);font-size:11.5px;line-height:1.45;"></p>
               </div>
@@ -1342,9 +1334,9 @@
           </details>
 
           <details class="card card-details">
-            <summary data-i18n="guide.summary">How to run &amp; Troubleshooting</summary>
+            <summary data-i18n="guide.summary">指南与故障排除</summary>
             <div style="font-size: 12px; line-height: 1.6; color: var(--muted); padding-top: 6px;">
-              <p style="margin: 0 0 6px;" data-i18n="guide.step1">1. Plug in iPhone via USB and unlock it.</p>
+              <p style="margin: 0 0 6px;" data-i18n="guide.step1">1. 通过 USB 连接 iPhone 并解锁屏幕。</p>
               <p style="margin: 0 0 6px;" data-i18n="guide.step2">2. Tap <strong>Trust</strong> on the iPhone.</p>
               <p style="margin: 0 0 6px;" data-i18n="guide.step3">3. Ensure <strong>Developer Mode</strong> is enabled in Settings &gt; Privacy &amp; Security.</p>
               <p style="margin: 0;" data-i18n="guide.step4">4. Click <strong>Start mirroring</strong>.</p>

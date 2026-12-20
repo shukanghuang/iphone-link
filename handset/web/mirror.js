@@ -2854,7 +2854,7 @@ function setStatus(text, tone) {
   // Sembunyikan pill jika device dalam mode Standby / Locked
   try {
     const parentNote = window.parent?.document?.getElementById("screen-note");
-    if (parentNote && (parentNote.classList.contains("calm-standby") || (parentNote.textContent && parentNote.textContent.includes("Terkunci")))) {
+    if (parentNote && (parentNote.classList.contains("calm-standby") || (parentNote.textContent && (parentNote.textContent.includes("已锁定") || parentNote.textContent.includes("Terkunci"))))) {
       statusEl.textContent = "";
       statusEl.style.display = "none";
       statusEl.hidden = true;
@@ -4780,7 +4780,7 @@ function _isMirrorDiagEn() {
       localStorage.getItem("iphone_link_language") ||
       localStorage.getItem("iphone_link_lang") ||
       document.documentElement.getAttribute("lang") ||
-      "id"
+      "zh"
     ).toLowerCase();
     return lang.startsWith("en");
   } catch (_) {
@@ -4944,49 +4944,49 @@ function showMirrorDiagOverlay(reason, extra = {}) {
 
   if (badgeEl) {
     badgeEl.textContent = isMfp
-      ? (isEn ? "Windows N / KN" : "Windows Edisi N / KN")
-      : (isHevc ? "HEVC / H.265" : (isEn ? "Video Decoder" : "Dekoder Video"));
+      ? (isEn ? "Windows N / KN" : "Windows N/KN 版")
+      : (isHevc ? "HEVC / H.265" : (isEn ? "Video Decoder" : "视频解码器"));
   }
   if (titleEl) {
     if (isMfp) {
-      titleEl.textContent = isEn ? "Media Feature Pack Required" : "Media Feature Pack Belum Terpasang";
+      titleEl.textContent = isEn ? "Media Feature Pack Required" : "尚未安装 Media Feature Pack";
     } else if (isHevc) {
-      titleEl.textContent = isEn ? "HEVC Video Extension Missing" : "Codec Video HEVC Belum Terpasang";
+      titleEl.textContent = isEn ? "HEVC Video Extension Missing" : "尚未安装 HEVC 视频扩展";
     } else if (effectiveReason === "no-frame-timeout") {
-      titleEl.textContent = isEn ? "No Video Frame Received Yet" : "Belum Ada Frame Video Masuk";
+      titleEl.textContent = isEn ? "No Video Frame Received Yet" : "尚未收到视频画面";
     } else {
-      titleEl.textContent = isEn ? "GPU Video Decoder Fallback Needed" : "Dekoder GPU Perlu Mode Software";
+      titleEl.textContent = isEn ? "GPU Video Decoder Fallback Needed" : "GPU 解码器需要切换为软件解码";
     }
   }
   if (descEl) {
     if (isMfp) {
       descEl.textContent = isEn
         ? "Windows N/KN is missing Media Foundation codecs (H.264/HEVC). Install Media Feature Pack in Optional Features, then restart Windows."
-        : "Windows Edisi N/KN belum memiliki Media Feature Pack (H.264/HEVC). Pasang lewat Optional Features lalu restart Windows.";
+        : "Windows N/KN 版缺少 Media Foundation 编解码器（H.264/HEVC）。请在“可选功能”中安装 Media Feature Pack，然后重启 Windows。";
     } else if (isHevc) {
       descEl.textContent = isEn
         ? "Your PC needs Microsoft HEVC Video Extensions (Free OEM) to decode the iPhone H.265 stream without a blank screen."
-        : "PC Anda membutuhkan Microsoft HEVC Video Extensions (OEM Gratis) agar layar mirroring H.265 tampil normal (tidak blank putih).";
+        : "你的电脑需要 Microsoft HEVC 视频扩展（免费 OEM 版）才能正常解码 iPhone 的 H.265 视频流，避免白屏。";
     } else if (effectiveReason === "no-frame-timeout") {
       descEl.textContent = isEn
         ? "Control is connected, but no decoded frame rendered yet. Try Software Decode or install Free HEVC Extensions."
-        : "Kontrol terhubung, tetapi belum ada frame video ter-decode. Coba Software Decode atau pasang HEVC Gratis.";
+        : "控制连接已建立，但尚未渲染出任何视频画面。请尝试“软件解码”或安装免费 HEVC 扩展。";
     } else {
       descEl.textContent = isEn
         ? "Hardware HEVC decoding failed repeatedly on this GPU driver. Switch to Software Decode or reinstall Free HEVC Extensions."
-        : "Dekoder hardware HEVC gagal berulang pada driver GPU ini. Gunakan Software Decode atau pasang ulang HEVC Gratis.";
+        : "当前 GPU 驱动上的硬件 HEVC 解码反复失败。请切换到软件解码，或重新安装免费 HEVC 扩展。";
     }
   }
 
   if (btnInstall) {
     btnInstall.disabled = false;
     btnInstall.textContent = isMfp
-      ? (isEn ? "Open Optional Features (Media Feature Pack)" : "Buka Optional Features (Media Feature Pack)")
-      : (isEn ? "Install Free HEVC" : "Install HEVC Gratis");
+      ? (isEn ? "Open Optional Features (Media Feature Pack)" : "打开“可选功能”（Media Feature Pack）")
+      : (isEn ? "Install Free HEVC" : "免费安装 HEVC");
     btnInstall.onclick = async (ev) => {
       ev.stopPropagation();
       btnInstall.disabled = true;
-      btnInstall.textContent = isEn ? "Opening installer..." : "Membuka installer...";
+      btnInstall.textContent = isEn ? "Opening installer..." : "正在打开安装程序...";
       try {
         if (isMfp) {
           await fetch("/api/system/open_hevc_store", {
@@ -4996,9 +4996,9 @@ function showMirrorDiagOverlay(reason, extra = {}) {
           });
           showFb(isEn
             ? "Optional Features opened. Install 'Media Feature Pack' and restart Windows."
-            : "Optional Features dibuka. Pasang 'Media Feature Pack' lalu restart Windows.");
+            : "已打开“可选功能”。请安装“Media Feature Pack”，然后重启 Windows。");
           btnInstall.disabled = false;
-          btnInstall.textContent = isEn ? "Open Optional Features Again" : "Buka Optional Features Lagi";
+          btnInstall.textContent = isEn ? "Open Optional Features Again" : "再次打开“可选功能”";
           return;
         }
         const r = await fetch("/api/system/install_hevc", {
@@ -5008,14 +5008,14 @@ function showMirrorDiagOverlay(reason, extra = {}) {
         });
         const res = await r.json();
         if (res && res.installed) {
-          showFb(isEn ? "HEVC installed! Reloading stream..." : "HEVC terpasang! Memuat ulang stream...");
+          showFb(isEn ? "HEVC installed! Reloading stream..." : "HEVC 已安装！正在重新加载视频流...");
           setTimeout(() => window.location.reload(), 600);
           return;
         }
         if (res && res.launchedInstaller) {
           showFb(isEn
             ? "HEVC App Installer launched. Finish install, then click 'Try Software Decode' or reload."
-            : "Installer HEVC dibuka. Selesaikan pemasangan, lalu klik Muat Ulang.");
+            : "已打开 HEVC 安装程序。请完成安装，然后点击“重新加载视频流”。");
         } else {
           const target = (res && res.mediaFeaturePackMissing) ? "media_feature_pack" : "hevc_oem";
           await fetch("/api/system/open_hevc_store", {
@@ -5025,13 +5025,13 @@ function showMirrorDiagOverlay(reason, extra = {}) {
           });
           showFb(isEn
             ? "Microsoft Store (Free OEM HEVC) opened. Install it, then restart mirroring."
-            : "Microsoft Store (HEVC OEM Gratis) dibuka. Setelah terpasang, mulai ulang mirroring.");
+            : "已打开 Microsoft Store（免费 OEM HEVC）。安装完成后，请重新开始镜像。");
         }
       } catch (_) {
-        showFb(isEn ? "Could not reach installer endpoint." : "Gagal memanggil installer HEVC.");
+        showFb(isEn ? "Could not reach installer endpoint." : "无法调用 HEVC 安装程序。");
       }
       btnInstall.disabled = false;
-      btnInstall.textContent = isEn ? "Reload Stream After Install" : "Muat Ulang Stream";
+      btnInstall.textContent = isEn ? "Reload Stream After Install" : "安装后重新加载视频流";
       btnInstall.onclick = (e2) => {
         e2.stopPropagation();
         window.location.reload();
@@ -5043,13 +5043,13 @@ function showMirrorDiagOverlay(reason, extra = {}) {
     btnSwitchAirplay.disabled = false;
     btnSwitchAirplay.textContent = isEn
       ? "Switch to H.264 Mode (AirPlay)"
-      : "Pindah ke Mode H.264 (AirPlay)";
+      : "切换到 H.264 模式（AirPlay）";
     btnSwitchAirplay.onclick = (ev) => {
       ev.stopPropagation();
       btnSwitchAirplay.disabled = true;
       showFb(isEn
         ? "Switching to AirPlay H.264 mode..."
-        : "Beralih ke Mode H.264 (AirPlay)...");
+        : "正在切换到 H.264（AirPlay）模式...");
       hideMirrorDiagOverlay();
       try {
         window.parent.postMessage({ type: "switch-to-airplay-h264" }, "*");
@@ -5059,7 +5059,7 @@ function showMirrorDiagOverlay(reason, extra = {}) {
 
   if (btnSoft) {
     btnSoft.disabled = false;
-    btnSoft.textContent = isEn ? "Try Software Decode" : "Coba Software Decode";
+    btnSoft.textContent = isEn ? "Try Software Decode" : "尝试软件解码";
     btnSoft.onclick = (ev) => {
       ev.stopPropagation();
       _forceSoftwareDecodeNext = true;
@@ -5073,7 +5073,7 @@ function showMirrorDiagOverlay(reason, extra = {}) {
 
   if (btnCopy) {
     btnCopy.disabled = false;
-    btnCopy.textContent = isEn ? "Copy Diagnostic Info" : "Salin Info Diagnostik";
+    btnCopy.textContent = isEn ? "Copy Diagnostic Info" : "复制诊断信息";
     btnCopy.onclick = async (ev) => {
       ev.stopPropagation();
       await Promise.all([
@@ -5102,8 +5102,8 @@ function showMirrorDiagOverlay(reason, extra = {}) {
         } catch (_) {}
       }
       showFb(ok
-        ? (isEn ? "Technical diagnostics copied (zero personal data)." : "Info diagnostik teknis tersalin (0 data pribadi).")
-        : (isEn ? "Failed to copy diagnostics." : "Gagal menyalin diagnostik."));
+        ? (isEn ? "Technical diagnostics copied (zero personal data)." : "已复制技术诊断信息（不含任何个人数据）。")
+        : (isEn ? "Failed to copy diagnostics." : "复制诊断信息失败。"));
     };
   }
 

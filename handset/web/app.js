@@ -104,185 +104,185 @@ const sequoiaConnectKicker = document.querySelector("#sequoia-connect-kicker");
 const sequoiaConnectDevice = document.querySelector("#sequoia-connect-device");
 
 // Tahap 148: Bilingual Language Dictionary (ID / EN)
-let currentLang = "id";
+let currentLang = "zh";
 
 const I18N_DICT = {
-  id: {
+  zh: {
     // Drawer Header
-    "drawer.title": "Pengaturan & Kontrol",
+    "drawer.title": "设置与控制",
 
     // Launchpad
-    "launchpad.tab_usb": "Kabel (USB)",
+    "launchpad.tab_usb": "数据线（USB）",
     "launchpad.tab_wifi": "Wi-Fi",
-    "launchpad.connect_title": "Hubungkan iPhone Anda",
-    "launchpad.connect_subtitle": "Colokkan iPhone via kabel USB untuk memulai.",
-    "launchpad.no_device_title": "Belum ada iPhone terdeteksi",
-    "launchpad.no_device_sub": "Menunggu koneksi USB atau Wi-Fi",
-    "launchpad.waiting_pill": "Menunggu iPhone",
-    "launchpad.choose_iphone": "Pilih iPhone",
-    "launchpad.use_wifi": "Gunakan Wi-Fi",
-    "launchpad.usb_connected": "USB Terhubung",
-    "launchpad.device_ready": "{model} siap",
-    "launchpad.device_disconnected": "{model} · USB terputus",
-    "launchpad.device_connected": "{model} · USB siap",
-    "launchpad.wifi_ready": "{model} · Wi-Fi siap",
-    "launchpad.wifi_scan_hint": "{model} · Wi-Fi (Klik Scan)",
-    "launchpad.subtitle": "Buka kunci, lalu tekan Mulai mirroring.",
-    "launchpad.setup_wifi": "Atur Wi-Fi Sekarang",
-    "launchpad.start_mirror": "Mulai mirroring",
-    "launchpad.stop_mirror": "Hentikan mirroring",
-    "connectingTo": "Menyambungkan ke",
-    "launchpad.activity_title": "Menyambungkan ke iPhone...",
-    "launchpad.cancel": "Batal",
-    "launchpad.step1_title": "1. Deteksi perangkat",
-    "launchpad.step1_desc": "Memastikan driver Apple Mobile Device terlihat.",
-    "launchpad.step2_title": "2. Koneksi aman",
-    "launchpad.step2_desc": "Membuka jalur terenkripsi CoreDevice ke perangkat.",
-    "launchpad.step3_title": "3. Siapkan perangkat",
-    "launchpad.step3_desc": "Cek Developer Mode, kunci layar, & kanal audio.",
-    "launchpad.step4_title": "4. Mulai stream",
-    "launchpad.step4_desc": "Menerima frame H.265/HEVC 60fps.",
-    "launchpad.stage1": "Tahap 1/4 · Mendeteksi perangkat...",
-    "launchpad.stage2": "Tahap 2/4 · Membuka jalur aman...",
-    "launchpad.stage3": "Tahap 3/4 · Menyiapkan perangkat...",
-    "launchpad.stage4": "Tahap 4/4 · Memulai stream video...",
+    "launchpad.connect_title": "连接你的 iPhone",
+    "launchpad.connect_subtitle": "通过 USB 数据线连接 iPhone 即可开始。",
+    "launchpad.no_device_title": "未检测到 iPhone",
+    "launchpad.no_device_sub": "正在等待 USB 或 Wi-Fi 连接",
+    "launchpad.waiting_pill": "等待 iPhone",
+    "launchpad.choose_iphone": "选择 iPhone",
+    "launchpad.use_wifi": "使用 Wi-Fi",
+    "launchpad.usb_connected": "USB 已连接",
+    "launchpad.device_ready": "{model} 已就绪",
+    "launchpad.device_disconnected": "{model} · USB 已断开",
+    "launchpad.device_connected": "{model} · USB 已就绪",
+    "launchpad.wifi_ready": "{model} · Wi-Fi 已就绪",
+    "launchpad.wifi_scan_hint": "{model} · Wi-Fi（点击扫描）",
+    "launchpad.subtitle": "解锁设备，然后点击“开始镜像”。",
+    "launchpad.setup_wifi": "立即设置 Wi-Fi",
+    "launchpad.start_mirror": "开始镜像",
+    "launchpad.stop_mirror": "停止镜像",
+    "connectingTo": "正在连接到",
+    "launchpad.activity_title": "正在连接 iPhone...",
+    "launchpad.cancel": "取消",
+    "launchpad.step1_title": "1. 检测设备",
+    "launchpad.step1_desc": "检查 Apple Mobile Device 驱动是否可见。",
+    "launchpad.step2_title": "2. 安全握手",
+    "launchpad.step2_desc": "建立到设备的 CoreDevice 加密隧道。",
+    "launchpad.step3_title": "3. 准备设备",
+    "launchpad.step3_desc": "检查开发者模式、屏幕锁定与音频通道。",
+    "launchpad.step4_title": "4. 开始串流",
+    "launchpad.step4_desc": "接收 H.265/HEVC 60fps 画面。",
+    "launchpad.stage1": "阶段 1/4 · 正在检测设备...",
+    "launchpad.stage2": "阶段 2/4 · 正在建立安全通道...",
+    "launchpad.stage3": "阶段 3/4 · 正在准备设备...",
+    "launchpad.stage4": "阶段 4/4 · 正在启动视频串流...",
 
     // Card 1: Appearance & Language
-    "section.appearance": "TAMPILAN & BAHASA",
-    "theme.dark": "Gelap",
-    "theme.light": "Terang",
-    "label.language": "Bahasa",
+    "section.appearance": "外观与语言",
+    "theme.dark": "深色",
+    "theme.light": "浅色",
+    "label.language": "语言",
 
     // Card 2: Display Fit & Aspect
-    "section.display_fit": "RASIO & UKURAN LAYAR",
-    "fit.autofit": "Otomatis",
-    "fit.fill": "Penuh",
-    "fit.contain": "Rasio Asli",
-    "device_aspect.label": "Perangkat (Aspect)",
-    "btn.reset_window_size": "Reset Ukuran Default (1:1)",
-    "toggle.auto_rotate": "Putar Otomatis Game",
+    "section.display_fit": "画面比例与窗口尺寸",
+    "fit.autofit": "自动",
+    "fit.fill": "填充",
+    "fit.contain": "原始比例",
+    "device_aspect.label": "设备（宽高比）",
+    "btn.reset_window_size": "重置默认窗口尺寸（1:1）",
+    "toggle.auto_rotate": "游戏自动旋转",
 
     // Card 3: Edge Crop
-    "section.edge_crop": "POTONG TEPI (0-24 PX PRESISI)",
-    "crop.top": "Atas (Top)",
-    "crop.bottom": "Bawah (Bottom)",
-    "crop.left": "Kiri (Left)",
-    "crop.right": "Kanan (Right)",
-    "crop.reset": "Reset (0 px)",
-    "crop.save": "Simpan Crop",
-    "stream.mode_label": "Mode Video Stream",
-    "stream.mode_auto": "Auto (Disarankan)",
+    "section.edge_crop": "边缘裁剪（0-24 px 精确）",
+    "crop.top": "上（Top）",
+    "crop.bottom": "下（Bottom）",
+    "crop.left": "左（Left）",
+    "crop.right": "右（Right）",
+    "crop.reset": "重置（0 px）",
+    "crop.save": "保存裁剪",
+    "stream.mode_label": "视频串流模式",
+    "stream.mode_auto": "自动（推荐）",
     "stream.mode_airplay": "AirPlay H.264",
 
     // Card 4: Audio
-    "section.audio": "Audio (iPhone -> PC)",
-    "audio.subtitle": "Tanpa Bluetooth (USB/Wi-Fi langsung ke PC)",
-    "audio.out_pc": "Di PC ini",
-    "audio.out_device": "Hanya perangkat",
-    "audio.vol_pc": "Volume PC",
-    "audio.buffer": "Buffer Audio",
-    "audio.buf_low": "Rendah",
-    "audio.buf_normal": "Normal",
-    "audio.buf_high": "Tinggi",
-    "audio.lipsync": "Sinkron Bibir (Lip Sync)",
-    "audio.badge_usb": "Audio USB Tanpa Bluetooth (48 kHz WASAPI · ~40 ms)",
-    "audio.bt_fallback_summary": "Opsi Fallback Bluetooth A2DP",
-    "audio.use_bt": "Gunakan Bluetooth",
-    "audio.pair_bt": "Pasangkan BT",
+    "section.audio": "音频（iPhone -> PC）",
+    "audio.subtitle": "无需蓝牙（USB/Wi-Fi 直连电脑）",
+    "audio.out_pc": "此电脑",
+    "audio.out_device": "仅设备",
+    "audio.vol_pc": "电脑音量",
+    "audio.buffer": "音频缓冲",
+    "audio.buf_low": "低",
+    "audio.buf_normal": "正常",
+    "audio.buf_high": "高",
+    "audio.lipsync": "音画同步（Lip Sync）",
+    "audio.badge_usb": "USB 音频免蓝牙（48 kHz WASAPI · ~40 ms）",
+    "audio.bt_fallback_summary": "蓝牙 A2DP 备用选项",
+    "audio.use_bt": "使用蓝牙",
+    "audio.pair_bt": "配对蓝牙",
 
     // Card 5: Trackpad Gesture Speed
-    "section.trackpad_speed": "KECEPATAN GESTUR TRACKPAD",
-    "speed.slow": "Lambat (65%)",
-    "speed.default": "Standar (100%)",
-    "speed.fast": "Cepat (140%)",
-    "speed.sensitivity": "Sensitivitas Kecepatan",
-    "speed.save": "Simpan Kecepatan",
+    "section.trackpad_speed": "触控板手势速度",
+    "speed.slow": "慢（65%）",
+    "speed.default": "标准（100%）",
+    "speed.fast": "快（140%）",
+    "speed.sensitivity": "速度灵敏度",
+    "speed.save": "保存速度",
 
     // Card 6: Keyboard & Shortcuts
-    "section.keyboard": "KEYBOARD & PINTASAN",
-    "kb.cross_platform": "Pintasan Lintas Platform",
-    "kb.paste_pc": "Ctrl+V Tempel Clipboard PC",
-    "kb.btn_paste_now": "Tempel Teks PC (Alt+V)",
-    "kb.btn_copy_now": "Salin Teks iPhone (Alt+C)",
-    "kb.btn_clear_cache": "Bersihkan Cache Salin (Alt+R)",
-    "kb.btn_grab_link": "Grab Link (Alt+B)",
-    "kb.btn_toggle_kb": "Tampilkan Keyboard Layar iPhone (Ctrl+K)",
-    "kb.shortcut_box_title": "iOS 27 Shortcut — URL Server PC (100% Akurat, <5ms)",
-    "kb.shortcut_setup_guide": "Panduan Setup",
-    "kb.btn_copy_url": "Salin URL",
-    "kb.shortcut_ocr_note": "Auto 100% akurat tanpa OCR",
-    "kb.btn_get_icloud_shortcut": "Ambil iCloud Shortcut",
-    "kb.btn_copy_siri_prompt": "Salin Prompt Shortcut",
-    "kb.note": "Pintasan: Alt+V Tempel, Alt+C Salin, Alt+R Reset Cache, Alt+B Ambil Link, Ctrl+K Keyboard, Alt+D Mode Redup, Alt+U Bangun, Alt+L Kunci.",
+    "section.keyboard": "键盘与快捷键",
+    "kb.cross_platform": "跨平台快捷键",
+    "kb.paste_pc": "Ctrl+V 粘贴电脑剪贴板",
+    "kb.btn_paste_now": "粘贴电脑文本 (Alt+V)",
+    "kb.btn_copy_now": "复制 iPhone 文本 (Alt+C)",
+    "kb.btn_clear_cache": "清除复制缓存 (Alt+R)",
+    "kb.btn_grab_link": "抓取链接 (Alt+B)",
+    "kb.btn_toggle_kb": "显示 iPhone 屏幕键盘 (Ctrl+K)",
+    "kb.shortcut_box_title": "iOS 27 快捷指令 — 电脑服务器 URL（100% 精准，<5ms）",
+    "kb.shortcut_setup_guide": "设置指南",
+    "kb.btn_copy_url": "复制 URL",
+    "kb.shortcut_ocr_note": "自动 100% 精准，无需 OCR",
+    "kb.btn_get_icloud_shortcut": "获取 iCloud 快捷指令",
+    "kb.btn_copy_siri_prompt": "复制提示词快捷指令",
+    "kb.note": "快捷键：Alt+V 粘贴，Alt+C 复制，Alt+R 重置缓存，Alt+B 获取链接，Ctrl+K 键盘，Alt+D 隐身变暗，Alt+U 唤醒，Alt+L 锁定。",
 
     // Card 7: Screen & Stealth
-    "section.screen_stealth": "LAYAR IPHONE & MODE SILUMAN",
-    "stealth.header_label": "Mode Redup Siluman (Alt+D)",
-    "btn.wake_unlock": "Bangun / Buka (Alt+U)",
-    "btn.lock_iphone": "Kunci iPhone (Alt+L)",
-    "btn.stealth_dim": "Mode Redup Siluman (Alt+D): OFF",
-    "btn.stealth_dim_on": "Mode Redup Siluman (Alt+D): ON",
-    "stealth.subhint": "Redupkan layar fisik iPhone ke 0% saat dikontrol via USB (tampilan di PC tetap terang).",
-    "label.pin": "Auto-Unlock PIN (Opsional):",
-    "pin.placeholder": "4 atau 6 digit PIN",
-    "pin.subhint": "Tersimpan di browser lokal saja. Kosongkan jika ingin mengetik PIN manual.",
-    "btn.wipe_privacy": "Hapus PIN & Data Privasi",
-    "btn.hide_to_tray": "Sembunyikan ke System Tray",
+    "section.screen_stealth": "iPhone 屏幕与隐身模式",
+    "stealth.header_label": "隐身变暗模式 (Alt+D)",
+    "btn.wake_unlock": "唤醒 / 解锁 (Alt+U)",
+    "btn.lock_iphone": "锁定 iPhone (Alt+L)",
+    "btn.stealth_dim": "隐身变暗模式 (Alt+D)：关",
+    "btn.stealth_dim_on": "隐身变暗模式 (Alt+D)：开",
+    "stealth.subhint": "通过 USB 控制时将 iPhone 物理屏幕亮度降至 0%（电脑上的画面保持明亮）。",
+    "label.pin": "自动解锁 PIN（可选）：",
+    "pin.placeholder": "4 或 6 位 PIN 码",
+    "pin.subhint": "仅保存在本地浏览器中。留空则手动输入 PIN 码。",
+    "btn.wipe_privacy": "清除 PIN 与隐私数据",
+    "btn.hide_to_tray": "隐藏到系统托盘",
 
     // Card 8: Connection
-    "conn.cable": "Kabel",
+    "conn.cable": "数据线",
     "conn.wifi": "Wi-Fi",
-    "conn.scan": "Pindai",
-    "conn.setup_wifi": "Atur Wi-Fi",
-    "conn.start_mirror": "Mulai mirroring",
-    "conn.stop_mirror": "Putuskan Mirroring",
-    "conn.hint": "Mengetik langsung ke iPhone. Geser dari tepi bawah untuk Home.",
+    "conn.scan": "扫描",
+    "conn.setup_wifi": "设置 Wi-Fi",
+    "conn.start_mirror": "开始镜像",
+    "conn.stop_mirror": "断开镜像",
+    "conn.hint": "直接向 iPhone 输入文字。从底部边缘上滑可返回主屏幕。",
 
     // Card 9: Software Update
-    "updater.title": "Pembaruan",
-    "updater.info": "Cek versi baru di GitHub, unduh berkas instalasi, verifikasi integritas berkas, lalu jalankan pembaruan otomatis tanpa menghentikan kerja Anda. Pengaturan Anda tetap aman. Kanal Beta menerima rilis percobaan lebih awal.",
-    "updater.current_version": "Versi saat ini:",
-    "updater.auto_check": "Cek otomatis saat mulai",
-    "updater.channel": "Kanal",
-    "updater.stable": "Stabil",
+    "updater.title": "软件更新",
+    "updater.info": "检查 GitHub 上的新版本，下载安装包并校验文件完整性，然后自动更新，不中断你的工作。你的设置会保留。Beta 通道可提前获取测试版本。",
+    "updater.current_version": "当前版本：",
+    "updater.auto_check": "启动时自动检查更新",
+    "updater.channel": "更新通道",
+    "updater.stable": "稳定版",
     "updater.beta": "Beta",
-    "updater.status_up_to_date": "iPhone Link sudah versi terbaru.",
-    "updater.status_checking": "Memeriksa pembaruan...",
-    "updater.status_failed": "Gagal memeriksa pembaruan (koneksi offline).",
-    "updater.check_btn": "Cek update",
+    "updater.status_up_to_date": "iPhone Link 已是最新版本。",
+    "updater.status_checking": "正在检查更新...",
+    "updater.status_failed": "检查更新失败（网络离线）。",
+    "updater.check_btn": "检查更新",
 
     // Card 10: Remote Gestures & Keys
-    "remote.summary": "Gestur & Tombol Fisik",
-    "remote.notifications": "Notifikasi",
-    "remote.control_center": "Pusat Kontrol",
-    "remote.lock": "Kunci",
-    "remote.wake": "Bangun",
-    "remote.mute": "Bisukan",
-    "remote.vol_up": "Vol +",
-    "remote.vol_down": "Vol -",
+    "remote.summary": "手势与物理按键",
+    "remote.notifications": "通知",
+    "remote.control_center": "控制中心",
+    "remote.lock": "锁定",
+    "remote.wake": "唤醒",
+    "remote.mute": "静音",
+    "remote.vol_up": "音量 +",
+    "remote.vol_down": "音量 -",
 
     // Card 11 & 12
-    "device.summary": "Detail Perangkat & Koneksi",
-    "device.refresh": "Segarkan Perangkat",
-    "device.unlock_devmode": "Munculkan Menu Developer Mode (1-Klik)",
-    "device.repair_driver": "Perbaiki / Instal Driver Apple",
-    "device.diag_driver": "Apple USB Driver",
-    "device.diag_service": "Apple Mobile Device Service",
-    "device.diag_port": "TCP Port 27015 (usbmuxd)",
-    "device.diag_devmode": "Developer Mode (iOS)",
-    "device.diag_hevc": "HEVC Video Extension",
-    "guide.summary": "Panduan & Pemecahan Masalah",
-    "guide.step1": "1. Sambungkan iPhone via USB dan buka kuncinya.",
-    "guide.step2": "2. Ketuk Percayai pada layar iPhone.",
-    "guide.step3": "3. Pastikan Mode Pengembang aktif di Pengaturan > Privasi & Keamanan.",
-    "guide.step4": "4. Klik Mulai mirroring.",
-    "saweria.btn": "Dukung Kreator di Saweria",
+    "device.summary": "设备详情与连接",
+    "device.refresh": "刷新设备",
+    "device.unlock_devmode": "显示开发者模式菜单（一键）",
+    "device.repair_driver": "修复 / 安装 Apple 驱动",
+    "device.diag_driver": "Apple USB 驱动",
+    "device.diag_service": "Apple 移动设备服务",
+    "device.diag_port": "TCP 端口 27015 (usbmuxd)",
+    "device.diag_devmode": "开发者模式（iOS）",
+    "device.diag_hevc": "HEVC 视频扩展",
+    "guide.summary": "指南与故障排除",
+    "guide.step1": "1. 通过 USB 连接 iPhone 并解锁屏幕。",
+    "guide.step2": "2. 在 iPhone 屏幕上点击“信任”。",
+    "guide.step3": "3. 确保“设置 > 隐私与安全性”中的开发者模式已开启。",
+    "guide.step4": "4. 点击“开始镜像”。",
+    "saweria.btn": "在 Saweria 上支持作者",
 
     // Nav Tooltips
-    "nav.swipe_left": "Geser Kiri (←)",
-    "nav.home": "Layar Utama",
-    "nav.recent": "Aplikasi Terbaru",
-    "nav.swipe_right": "Geser Kanan (→)"
+    "nav.swipe_left": "向左滑动（←）",
+    "nav.home": "主屏幕",
+    "nav.recent": "多任务",
+    "nav.swipe_right": "向右滑动（→）"
   },
   en: {
     // Drawer Header
@@ -465,71 +465,67 @@ const I18N_DICT = {
 
 function translateDynamicStatusText(rawText, lang) {
   if (!rawText || typeof rawText !== "string") return rawText || "";
-  const targetLang = (lang === "en" || (!lang && currentLang === "en")) ? "en" : "id";
+  const targetLang = (lang === "en" || (!lang && currentLang === "en")) ? "en" : "zh";
   let t = rawText;
   if (targetLang === "en") {
-    t = t.replace(/(✓\s*)?Wi[-‑]Fi\s*(?:Ready|Siap)\s*\((?:Connected on LAN|iPhone LAN IP|IP iPhone di LAN)\s*:\s*([^)]+)\)/gi, (m, check, ip) => (check ? "✓ " : "") + `Wi-Fi Ready (iPhone LAN IP: ${ip.trim()})`);
-    t = t.replace(/(✓\s*)?Wi[-‑]Fi\s*siap\s*\(Terhubung di LAN\)/gi, (m, check) => (check ? "✓ " : "") + "Wi-Fi Ready (Connected to LAN)");
-    t = t.replace(/(🔌\s*)?Colok kabel USB 1x untuk aktifkan mode Wi[-‑]Fi/gi, "🔌 Plug USB cable 1x to enable Wi-Fi mode");
-    t = t.replace(/Wi[-‑]Fi\s*siap/gi, "Wi-Fi ready");
-    t = t.replace(/USB\s*terputus/gi, "USB disconnected");
-    t = t.replace(/USB\s*siap/gi, "USB ready");
-    t = t.replace(/Buka kunci perangkat,\s*lalu klik Mulai mirroring\.?/gi, "Unlock device, then click Start mirroring.");
-    t = t.replace(/Buka kunci,\s*lalu tekan Mulai mirroring\.?/gi, "Unlock device, then click Start mirroring.");
-    t = t.replace(/Wi[-‑]Fi\s*belum diatur/gi, "Wi-Fi not configured");
-    t = t.replace(/Memindai\.\.\./gi, "Scanning...");
-    t = t.replace(/Menyiapkan\.\.\./gi, "Setting up...");
-    t = t.replace(/Menghubungkan\.\.\./gi, "Connecting...");
-    t = t.replace(/Mulai mirroring/gi, "Start mirroring");
-    t = t.replace(/Hentikan mirroring/gi, "Stop mirroring");
-    t = t.replace(/Putuskan Mirroring/gi, "Disconnect Mirroring");
-    t = t.replace(/Di PC ini/gi, "On this PC");
-    t = t.replace(/Hanya perangkat/gi, "Device only");
-    t = t.replace(/Cek update/gi, "Check for updates");
-    t = t.replace(/iPhone Link sudah versi terbaru\.?/gi, "iPhone Link is up to date.");
-    t = t.replace(/Memeriksa pembaruan\.\.\./gi, "Checking for updates...");
-    t = t.replace(/Gagal memeriksa pembaruan \(koneksi offline\)\.?/gi, "Failed to check for updates (offline).");
-    t = t.replace(/Bahasa \/ Language/gi, "Language");
-    t = t.replace(/4 atau 6 digit PIN/gi, "4 or 6 digit PIN");
-    t = t.replace(/Tersimpan di browser lokal saja\. Kosongkan jika ingin mengetik PIN manual\.?/gi, "Stored in local browser only. Leave blank to enter PIN manually.");
-    t = t.replace(/Tersimpan di browser/gi, "Stored in local browser");
-    t = t.replace(/Kosongkan jika/gi, "Leave blank if");
-    t = t.replace(/(\s+)siap$/i, "$1ready");
+    t = t.replace(/(✓\s*)?Wi[-‑]Fi\s*(?:Ready|Siap|就绪|已就绪)\s*\((?:Connected on LAN|iPhone LAN IP|IP iPhone di LAN|iPhone 局域网 IP|已连接局域网)\s*[:：]\s*([^)]+)\)/gi, (m, check, ip) => (check ? "✓ " : "") + `Wi-Fi Ready (iPhone LAN IP: ${ip.trim()})`);
+    t = t.replace(/(✓\s*)?Wi[-‑]Fi\s*(?:Ready|Siap|就绪|已就绪)\s*\((?:Connected to LAN|已连接局域网|Terhubung di LAN)\)/gi, (m, check) => (check ? "✓ " : "") + "Wi-Fi Ready (Connected to LAN)");
+    t = t.replace(/(🔌\s*)?(?:Colok kabel USB 1x untuk aktifkan mode Wi[-‑]Fi|Plug USB cable 1x to enable Wi[-‑]Fi mode|请先插入 USB 数据线一次以启用 Wi[-‑]Fi 模式)/gi, "🔌 Plug USB cable 1x to enable Wi-Fi mode");
+    t = t.replace(/Wi[-‑]Fi\s*(?:siap|就绪|已就绪)/gi, "Wi-Fi ready");
+    t = t.replace(/USB\s*(?:terputus|已断开)/gi, "USB disconnected");
+    t = t.replace(/USB\s*(?:siap|已就绪)/gi, "USB ready");
+    t = t.replace(/(?:Buka kunci perangkat,\s*lalu klik Mulai mirroring\.?|Buka kunci,\s*lalu tekan Mulai mirroring\.?|请解锁设备，然后点击[“"]开始镜像[”"]\.?)/gi, "Unlock device, then click Start mirroring.");
+    t = t.replace(/Wi[-‑]Fi\s*(?:belum diatur|未配置)/gi, "Wi-Fi not configured");
+    t = t.replace(/(?:Memindai|扫描中)(?:\.\.\.|…)?/gi, "Scanning...");
+    t = t.replace(/(?:Menyiapkan|设置中|正在设置)(?:\.\.\.|…)?/gi, "Setting up...");
+    t = t.replace(/(?:Menghubungkan|连接中|正在连接)(?:\.\.\.|…)?/gi, "Connecting...");
+    t = t.replace(/(?:Mulai mirroring|开始镜像)/gi, "Start mirroring");
+    t = t.replace(/(?:Hentikan mirroring|停止镜像)/gi, "Stop mirroring");
+    t = t.replace(/(?:Putuskan Mirroring|断开镜像)/gi, "Disconnect Mirroring");
+    t = t.replace(/(?:Di PC ini|此电脑)/gi, "On this PC");
+    t = t.replace(/(?:Hanya perangkat|仅设备)/gi, "Device only");
+    t = t.replace(/(?:Cek update|检查更新)/gi, "Check for updates");
+    t = t.replace(/(?:iPhone Link sudah versi terbaru\.?|iPhone Link 已是最新版本。?)/gi, "iPhone Link is up to date.");
+    t = t.replace(/(?:Memeriksa pembaruan\.\.\.|正在检查更新\.\.\.)/gi, "Checking for updates...");
+    t = t.replace(/(?:Gagal memeriksa pembaruan \(koneksi offline\)\.?|检查更新失败（网络离线）。?)/gi, "Failed to check for updates (offline).");
+    t = t.replace(/(?:Bahasa \/ Language|语言)/gi, "Language");
+    t = t.replace(/(?:4 atau 6 digit PIN|4 或 6 位 PIN 码)/gi, "4 or 6 digit PIN");
+    t = t.replace(/(?:Tersimpan di browser lokal saja\. Kosongkan jika ingin mengetik PIN manual\.?|仅保存在本地浏览器中。留空则手动输入 PIN 码。?)/gi, "Stored in local browser only. Leave blank to enter PIN manually.");
+    t = t.replace(/(\s+)(?:siap|已就绪)$/i, "$1ready");
     return t;
   } else {
-    t = t.replace(/(✓\s*)?Wi[-‑]Fi\s*(?:Ready|Siap)\s*\((?:Connected on LAN|iPhone LAN IP|IP iPhone di LAN)\s*:\s*([^)]+)\)/gi, (m, check, ip) => (check ? "✓ " : "") + `Wi-Fi Siap (IP iPhone di LAN: ${ip.trim()})`);
-    t = t.replace(/(✓\s*)?Wi[-‑]Fi\s*ready\s*\(Connected to LAN\)/gi, (m, check) => (check ? "✓ " : "") + "Wi-Fi Siap (Terhubung di LAN)");
-    t = t.replace(/(🔌\s*)?Plug USB cable 1x to enable Wi[-‑]Fi mode/gi, "🔌 Colok kabel USB 1x untuk aktifkan mode Wi-Fi");
-    t = t.replace(/Wi[-‑]Fi\s*ready/gi, "Wi-Fi siap");
-    t = t.replace(/USB\s*disconnected/gi, "USB terputus");
-    t = t.replace(/USB\s*ready/gi, "USB siap");
-    t = t.replace(/Unlock device,\s*then click Start mirroring\.?/gi, "Buka kunci, lalu tekan Mulai mirroring.");
-    t = t.replace(/Wi[-‑]Fi\s*not configured/gi, "Wi-Fi belum diatur");
-    t = t.replace(/Wi[-‑]Fi\s*not set up/gi, "Wi-Fi belum diatur");
-    t = t.replace(/Scanning\.\.\./gi, "Memindai...");
-    t = t.replace(/Setting up\.\.\./gi, "Menyiapkan...");
-    t = t.replace(/Connecting\.\.\./gi, "Menghubungkan...");
-    t = t.replace(/Start mirroring/gi, "Mulai mirroring");
-    t = t.replace(/Stop mirroring/gi, "Hentikan mirroring");
-    t = t.replace(/Disconnect Mirroring/gi, "Putuskan Mirroring");
-    t = t.replace(/On this PC/gi, "Di PC ini");
-    t = t.replace(/Device only/gi, "Hanya perangkat");
-    t = t.replace(/Check for updates/gi, "Cek update");
-    t = t.replace(/iPhone Link is up to date\.?/gi, "iPhone Link sudah versi terbaru.");
-    t = t.replace(/Checking for updates\.\.\./gi, "Memeriksa pembaruan...");
-    t = t.replace(/Failed to check for updates \(offline\)\.?/gi, "Gagal memeriksa pembaruan (koneksi offline).");
-    t = t.replace(/Language/gi, "Bahasa");
-    t = t.replace(/4 or 6 digit PIN/gi, "4 atau 6 digit PIN");
-    t = t.replace(/Stored in local browser only\. Leave blank to enter PIN manual\.?/gi, "Tersimpan di browser lokal saja. Kosongkan jika ingin mengetik PIN manual.");
-    t = t.replace(/(\s+)ready$/i, "$1siap");
+    t = t.replace(/(✓\s*)?Wi[-‑]Fi\s*(?:Ready|Siap)\s*\((?:Connected on LAN|iPhone LAN IP|IP iPhone di LAN)\s*:\s*([^)]+)\)/gi, (m, check, ip) => (check ? "✓ " : "") + `Wi-Fi 已就绪（iPhone 局域网 IP：${ip.trim()}）`);
+    t = t.replace(/(✓\s*)?Wi[-‑]Fi\s*(?:ready|Ready)\s*\((?:Connected to LAN|Terhubung di LAN)\)/gi, (m, check) => (check ? "✓ " : "") + "Wi-Fi 已就绪（已连接局域网）");
+    t = t.replace(/(🔌\s*)?(?:Plug USB cable 1x to enable Wi[-‑]Fi mode|Colok kabel USB 1x untuk aktifkan mode Wi[-‑]Fi)/gi, "🔌 请先插入 USB 数据线一次以启用 Wi-Fi 模式");
+    t = t.replace(/Wi[-‑]Fi\s*(?:ready|Ready|siap)\b/gi, "Wi-Fi 已就绪");
+    t = t.replace(/USB\s*(?:disconnected|terputus)/gi, "USB 已断开");
+    t = t.replace(/USB\s*(?:ready|siap)/gi, "USB 已就绪");
+    t = t.replace(/(?:Unlock device,\s*then click Start mirroring\.?|Buka kunci perangkat,\s*lalu klik Mulai mirroring\.?|Buka kunci,\s*lalu tekan Mulai mirroring\.?)/gi, "请解锁设备，然后点击“开始镜像”。");
+    t = t.replace(/Wi[-‑]Fi\s*(?:not configured|belum diatur|not set up)/gi, "Wi-Fi 未配置");
+    t = t.replace(/(?:Scanning|Memindai)\.\.\./gi, "扫描中...");
+    t = t.replace(/(?:Setting up|Menyiapkan)\.\.\./gi, "设置中...");
+    t = t.replace(/(?:Connecting|Menghubungkan)(?:\.\.\.|…)/gi, "连接中...");
+    t = t.replace(/(?:Start mirroring|Mulai mirroring)/gi, "开始镜像");
+    t = t.replace(/(?:Stop mirroring|Hentikan mirroring)/gi, "停止镜像");
+    t = t.replace(/(?:Disconnect Mirroring|Putuskan Mirroring)/gi, "断开镜像");
+    t = t.replace(/(?:On this PC|Di PC ini)/gi, "此电脑");
+    t = t.replace(/(?:Device only|Hanya perangkat)/gi, "仅设备");
+    t = t.replace(/(?:Check for updates|Cek update)/gi, "检查更新");
+    t = t.replace(/(?:iPhone Link is up to date\.?|iPhone Link sudah versi terbaru\.?)/gi, "iPhone Link 已是最新版本。");
+    t = t.replace(/(?:Checking for updates\.\.\.|Memeriksa pembaruan\.\.\.)/gi, "正在检查更新...");
+    t = t.replace(/(?:Failed to check for updates \(offline\)\.?|Gagal memeriksa pembaruan \(koneksi offline\)\.?)/gi, "检查更新失败（网络离线）。");
+    t = t.replace(/(?:Language|Bahasa)/gi, "语言");
+    t = t.replace(/(?:4 or 6 digit PIN|4 atau 6 digit PIN)/gi, "4 或 6 位 PIN 码");
+    t = t.replace(/(?:Stored in local browser only\. Leave blank to enter PIN manual\.?|Tersimpan di browser lokal saja\. Kosongkan jika ingin mengetik PIN manual\.?)/gi, "仅保存在本地浏览器中。留空则手动输入 PIN 码。");
+    t = t.replace(/(\s+)(?:ready|siap)$/i, "$1已就绪");
     return t;
   }
 }
 window.translateDynamicStatusText = translateDynamicStatusText;
 
 function t(key, params = {}) {
-  const dict = I18N_DICT[currentLang] || I18N_DICT["id"];
-  let str = dict[key] || (I18N_DICT["id"][key] || key);
+  const dict = I18N_DICT[currentLang] || I18N_DICT["zh"];
+  let str = dict[key] || (I18N_DICT["zh"][key] || key);
   for (const [k, v] of Object.entries(params)) {
     str = str.replace(`{${k}}`, v);
   }
@@ -537,7 +533,7 @@ function t(key, params = {}) {
 }
 
 function applyLanguage(lang, save = true) {
-  const targetLang = (lang === "en") ? "en" : "id";
+  const targetLang = (lang === "en") ? "en" : "zh";
   currentLang = targetLang;
   window._langSwitchLockUntil = Date.now() + 3000;
 
@@ -548,14 +544,14 @@ function applyLanguage(lang, save = true) {
   document.documentElement.lang = targetLang;
   document.documentElement.setAttribute("data-lang", targetLang);
 
-  const btnId = document.getElementById("btn-lang-id");
+  const btnId = document.getElementById("btn-lang-zh") || document.getElementById("btn-lang-id");
   const btnEn = document.getElementById("btn-lang-en");
   if (btnId && btnEn) {
-    const isId = (targetLang === "id");
-    btnId.classList.toggle("is-active", isId);
-    btnId.setAttribute("aria-pressed", String(isId));
-    btnEn.classList.toggle("is-active", !isId);
-    btnEn.setAttribute("aria-pressed", String(!isId));
+    const isZh = (targetLang === "zh");
+    btnId.classList.toggle("is-active", isZh);
+    btnId.setAttribute("aria-pressed", String(isZh));
+    btnEn.classList.toggle("is-active", !isZh);
+    btnEn.setAttribute("aria-pressed", String(!isZh));
   }
 
   // Update elements with data-i18n
@@ -606,27 +602,27 @@ function applyLanguage(lang, save = true) {
   if (notifBtn) {
     const s = notifBtn.querySelector("span");
     if (s) s.textContent = t("remote.notifications");
-    notifBtn.setAttribute("title", targetLang === "en" ? "Pull iPhone Notification Center" : "Tarik Pusat Notifikasi iPhone");
+    notifBtn.setAttribute("title", targetLang === "en" ? "Pull iPhone Notification Center" : "打开 iPhone 通知中心");
   }
   const ctrlBtn = document.getElementById("hw-btn-control-center");
   if (ctrlBtn) {
     const s = ctrlBtn.querySelector("span");
     if (s) s.textContent = t("remote.control_center");
-    ctrlBtn.setAttribute("title", targetLang === "en" ? "Open iPhone Control Center" : "Buka Control Center iPhone");
+    ctrlBtn.setAttribute("title", targetLang === "en" ? "Open iPhone Control Center" : "打开 iPhone 控制中心");
   }
   const muteBtn = document.getElementById("hw-btn-mute");
   if (muteBtn) {
     const s = muteBtn.querySelector("span");
     if (s) s.textContent = t("remote.mute");
-    muteBtn.setAttribute("title", targetLang === "en" ? "Mute iPhone speaker" : "Bisukan speaker iPhone");
+    muteBtn.setAttribute("title", targetLang === "en" ? "Mute iPhone speaker" : "将 iPhone 扬声器静音");
   }
   const volUpBtn = document.getElementById("hw-btn-vol-up");
   if (volUpBtn) {
-    volUpBtn.setAttribute("title", targetLang === "en" ? "Increase iPhone volume" : "Naikkan Volume iPhone");
+    volUpBtn.setAttribute("title", targetLang === "en" ? "Increase iPhone volume" : "调高 iPhone 音量");
   }
   const volDownBtn = document.getElementById("hw-btn-vol-down");
   if (volDownBtn) {
-    volDownBtn.setAttribute("title", targetLang === "en" ? "Decrease iPhone volume" : "Turunkan Volume iPhone");
+    volDownBtn.setAttribute("title", targetLang === "en" ? "Decrease iPhone volume" : "调低 iPhone 音量");
   }
 
   // Update hardware smart lock button label & title
@@ -640,12 +636,12 @@ function applyLanguage(lang, save = true) {
   const btnAudioPc = document.getElementById("btn-audio-out-pc");
   if (btnAudioPc) {
     const s = btnAudioPc.querySelector(".btn-label");
-    if (s) s.textContent = (targetLang === "en") ? "On this PC" : "Di PC ini";
+    if (s) s.textContent = (targetLang === "en") ? "On this PC" : "此电脑";
   }
   const btnAudioDev = document.getElementById("btn-audio-out-device");
   if (btnAudioDev) {
     const s = btnAudioDev.querySelector(".btn-label");
-    if (s) s.textContent = (targetLang === "en") ? "Device only" : "Hanya perangkat";
+    if (s) s.textContent = (targetLang === "en") ? "Device only" : "仅设备";
   }
 
   // Update updater status & check button if not in active check
@@ -662,7 +658,7 @@ function applyLanguage(lang, save = true) {
   // Update main start mirroring button in panel-start & launchpad
   if (showScreen && !showScreen.disabled) {
     if (showScreen.classList.contains("is-disconnect")) {
-      showScreen.textContent = (targetLang === "en") ? "⏹ Disconnect Mirroring" : "⏹ Putuskan Mirroring";
+      showScreen.textContent = (targetLang === "en") ? "⏹ Disconnect Mirroring" : "⏹ 断开镜像";
     } else {
       const s = showScreen.querySelector(".btn-label");
       if (s) {
@@ -683,23 +679,23 @@ function applyLanguage(lang, save = true) {
 
   // Update tooltips on controls
   const btnResetWin = document.getElementById("btn-reset-window-size");
-  if (btnResetWin) btnResetWin.title = (targetLang === "en") ? "Reset window size to default 1:1 active device aspect ratio" : "Kembalikan ukuran jendela ke rasio default 1:1 perangkat aktif";
+  if (btnResetWin) btnResetWin.title = (targetLang === "en") ? "Reset window size to default 1:1 active device aspect ratio" : "将窗口恢复为当前设备的默认 1:1 比例";
   const btnClearCache = document.getElementById("btn-clear-copy-cache");
-  if (btnClearCache) btnClearCache.title = (targetLang === "en") ? "Clear long text stitcher cache" : "Bersihkan memori penyambung teks panjang";
+  if (btnClearCache) btnClearCache.title = (targetLang === "en") ? "Clear long text stitcher cache" : "清除长文本拼接缓存";
   const btnScanQr = document.getElementById("btn-scan-qr-link");
-  if (btnScanQr) btnScanQr.title = (targetLang === "en") ? "Copy Instagram / Threads / TikTok share link directly to Windows PC (Alt+B)" : "Salin tautan share Instagram / Threads / TikTok dari iPhone langsung ke PC Windows (Alt+B)";
+  if (btnScanQr) btnScanQr.title = (targetLang === "en") ? "Copy Instagram / Threads / TikTok share link directly to Windows PC (Alt+B)" : "将 iPhone 上的 Instagram / Threads / TikTok 分享链接直接复制到 Windows 电脑 (Alt+B)";
   const btnHideTray = document.getElementById("btn-hide-to-tray");
-  if (btnHideTray) btnHideTray.title = (targetLang === "en") ? "Hide window to Windows 11 System Tray (Mirroring & Audio remain active)" : "Sembunyikan jendela ke Windows 11 System Tray (Mirroring & Audio tetap aktif)";
+  if (btnHideTray) btnHideTray.title = (targetLang === "en") ? "Hide window to Windows 11 System Tray (Mirroring & Audio remain active)" : "将窗口隐藏到 Windows 11 系统托盘（镜像与音频保持运行）";
   const wifiScanBtn = document.getElementById("wifi-scan");
-  if (wifiScanBtn) wifiScanBtn.title = (targetLang === "en") ? "Scan iPhone IP on local network" : "Scan IP iPhone di jaringan lokal";
+  if (wifiScanBtn) wifiScanBtn.title = (targetLang === "en") ? "Scan iPhone IP on local network" : "扫描局域网中的 iPhone IP";
   const winMinBtn = document.getElementById("win-min");
-  if (winMinBtn) winMinBtn.title = (targetLang === "en") ? "Minimize (Left Click) · Hide to System Tray (Right Click)" : "Minimize (Klik Kiri) · Hide to System Tray (Klik Kanan)";
+  if (winMinBtn) winMinBtn.title = (targetLang === "en") ? "Minimize (Left Click) · Hide to System Tray (Right Click)" : "最小化（左键）· 隐藏到系统托盘（右键）";
   const lpScanBtn = document.getElementById("launchpad-scan-btn");
-  if (lpScanBtn) lpScanBtn.title = (targetLang === "en") ? "Rescan devices" : "Pindai ulang perangkat";
+  if (lpScanBtn) lpScanBtn.title = (targetLang === "en") ? "Rescan devices" : "重新扫描设备";
   const btnUpdInfo = document.getElementById("btn-update-info");
-  if (btnUpdInfo) btnUpdInfo.title = (targetLang === "en") ? "Update information" : "Penjelasan pembaruan";
+  if (btnUpdInfo) btnUpdInfo.title = (targetLang === "en") ? "Update information" : "更新说明";
   const btnUpdColl = document.getElementById("btn-update-collapse");
-  if (btnUpdColl) btnUpdColl.title = (targetLang === "en") ? "Collapse/expand card" : "Lipat/buka kartu";
+  if (btnUpdColl) btnUpdColl.title = (targetLang === "en") ? "Collapse/expand card" : "折叠/展开卡片";
 
   // Dynamic elements refresh (0ms instant re-rendering without restart)
   const curWifiStateEl = document.querySelector("#wifi-state") || document.querySelector("#wifi-summary");
@@ -713,11 +709,11 @@ function applyLanguage(lang, save = true) {
   const linkShortcutGuideEl = document.getElementById("link-shortcut-guide-hint");
   if (linkShortcutGuideEl) {
     linkShortcutGuideEl.textContent = t("kb.shortcut_setup_guide");
-    linkShortcutGuideEl.setAttribute("title", targetLang === "en" ? "Open iOS 27 Shortcut setup guide on website" : "Lihat panduan instalasi iOS 27 Shortcut di website");
+    linkShortcutGuideEl.setAttribute("title", targetLang === "en" ? "Open iOS 27 Shortcut setup guide on website" : "在网站上查看 iOS 27 快捷指令安装指南");
   }
   const btnOpenIcloudEl = document.getElementById("btn-open-icloud-shortcut");
   if (btnOpenIcloudEl) {
-    btnOpenIcloudEl.setAttribute("title", targetLang === "en" ? "Open official 1-Click iCloud Shortcut (Dual-Mode)" : "Buka link resmi 1-Klik iCloud Shortcut (Dual-Mode)");
+    btnOpenIcloudEl.setAttribute("title", targetLang === "en" ? "Open official 1-Click iCloud Shortcut (Dual-Mode)" : "打开官方一键 iCloud 快捷指令链接（双模式）");
   }
   if (typeof renderShortcutIpComparison === "function") {
     try { renderShortcutIpComparison(); } catch (_) {}
@@ -1000,7 +996,7 @@ function syncLaunchpadSwitchWifiButton(selUsb, selWifiOnline, hasDevices, isEnLp
     launchpadSwitchWifiBtn.hidden = false;
     launchpadSwitchWifiBtn.style.display = "";
     const lbl = launchpadSwitchWifiBtn.querySelector(".btn-label");
-    if (lbl) lbl.textContent = isEnLp ? "Switch to Wi-Fi" : "Gunakan Wi-Fi";
+    if (lbl) lbl.textContent = isEnLp ? "Switch to Wi-Fi" : "使用 Wi-Fi";
   } else {
     launchpadSwitchWifiBtn.hidden = true;
     launchpadSwitchWifiBtn.style.display = "none";
@@ -1381,10 +1377,10 @@ function renderAudio(audio) {
     if (btnTop) {
       btnTop.classList.toggle("is-active", apAudible);
       btnTop.title = apMuted
-        ? (isEnAudio ? "AirPlay Audio Muted - Click or press Alt+M to Unmute" : "Audio AirPlay Dibisukan - Klik atau tekan Alt+M untuk Unmute")
+        ? (isEnAudio ? "AirPlay Audio Muted - Click or press Alt+M to Unmute" : "AirPlay 音频已静音 — 点击或按 Alt+M 取消静音")
         : apActive
-          ? (isEnAudio ? "AirPlay Audio Active (44.1 kHz) - Click / Alt+M to Mute" : "Audio AirPlay Aktif (44.1 kHz) - Klik / Alt+M untuk Mute")
-          : (isEnAudio ? "AirPlay Audio Ready (Auto on playback) - Click / Alt+M to Mute" : "Audio AirPlay Siap (Otomatis saat video diputar) - Klik / Alt+M untuk Mute");
+          ? (isEnAudio ? "AirPlay Audio Active (44.1 kHz) - Click / Alt+M to Mute" : "AirPlay 音频已启用 (44.1 kHz) — 点击 / Alt+M 静音")
+          : (isEnAudio ? "AirPlay Audio Ready (Auto on playback) - Click / Alt+M to Mute" : "AirPlay 音频已就绪（播放视频时自动启用）— 点击 / Alt+M 静音");
       if (iconOn && iconOff) {
         iconOn.hidden = !apAudible;
         iconOff.hidden = apAudible;
@@ -1399,11 +1395,11 @@ function renderAudio(audio) {
       if (apMuted) {
         badgeLbl.textContent = isEnAudio ? "AirPlay Audio Muted" : "Audio AirPlay Dibisukan";
       } else if (apActive) {
-        badgeLbl.textContent = isEnAudio ? "AirPlay Audio Active (44.1 kHz)" : "Audio AirPlay Aktif (44.1 kHz)";
+        badgeLbl.textContent = isEnAudio ? "AirPlay Audio Active (44.1 kHz)" : "AirPlay 音频已启用 (44.1 kHz)";
       } else {
         badgeLbl.textContent = isEnAudio
           ? "AirPlay Audio Ready (Auto on playback)"
-          : "Audio AirPlay Siap (Otomatis saat video diputar)";
+          : "AirPlay 音频已就绪（播放视频时自动启用）";
       }
     }
     const btnDrawer = document.querySelector("#btn-audio-drawer");
@@ -1451,7 +1447,7 @@ function renderAudio(audio) {
     if (apBufHint) {
       const labelMap = isEnAudio
         ? { low: "Low", normal: "Normal", high: "High" }
-        : { low: "Rendah", normal: "Normal", high: "Tinggi" };
+        : { low: "低", normal: "正常", high: "高" };
       apBufHint.textContent = `${labelMap[apPreset] || "Normal"} · ~${apTargetMs} ms`;
     }
     document.querySelectorAll("[data-lip-sync]").forEach((btn) => {
@@ -1477,10 +1473,10 @@ function renderAudio(audio) {
   if (btnTop) {
     btnTop.classList.toggle("is-active", isAudibleOnPc);
     btnTop.title = isMuted
-      ? (isEnAudio ? "PC Audio Muted - Click or press Alt+M to Unmute" : "PC Audio Muted - Klik atau tekan Alt+M untuk Unmute")
+      ? (isEnAudio ? "PC Audio Muted - Click or press Alt+M to Unmute" : "电脑音频已静音 — 点击或按 Alt+M 取消静音")
       : mode === "device"
-        ? (isEnAudio ? "Output: Device only (iPhone) - Click to route to PC" : "Output: Hanya perangkat (iPhone) - Klik untuk alihkan ke PC")
-        : (isEnAudio ? `Zero-Bluetooth USB Audio Active (~${shownMs} ms) - Click / Alt+M to Mute` : `Zero-Bluetooth USB Audio Aktif (~${shownMs} ms) - Klik / Alt+M untuk Mute`);
+        ? (isEnAudio ? "Output: Device only (iPhone) - Click to route to PC" : "输出：仅设备（iPhone）— 点击切换到电脑")
+        : (isEnAudio ? `Zero-Bluetooth USB Audio Active (~${shownMs} ms) - Click / Alt+M to Mute` : `免蓝牙 USB 音频已启用（~${shownMs} ms）— 点击 / Alt+M 静音`);
     if (iconOn && iconOff) {
       iconOn.hidden = !isAudibleOnPc;
       iconOff.hidden = isAudibleOnPc;
@@ -1498,40 +1494,40 @@ function renderAudio(audio) {
     badge.classList.toggle("active", (mode === "pc" || mode === "bluetooth") && !isMuted);
     if (mode === "pc") {
       if (isMuted) {
-        badgeLbl.textContent = isEnAudio ? "🔇 On this PC · Muted (Alt+M)" : "🔇 Di PC ini · Muted (Alt+M)";
+        badgeLbl.textContent = isEnAudio ? "🔇 On this PC · Muted (Alt+M)" : "🔇 此电脑 · 已静音 (Alt+M)";
       } else if (bridgeActive && bridgeDev) {
         badgeLbl.textContent = isEnAudio
           ? `A2DP Connected: ${bridgeDev} (48 kHz WASAPI)`
-          : `A2DP Terhubung: ${bridgeDev} (48 kHz WASAPI)`;
+          : `A2DP 已连接：${bridgeDev} (48 kHz WASAPI)`;
       } else if (bridgeActive) {
         badgeLbl.textContent = isEnAudio
           ? `✓ PC Audio Active (48 kHz WASAPI · ~${shownMs} ms)`
-          : `✓ Audio PC Aktif (48 kHz WASAPI · ~${shownMs} ms)`;
+          : `✓ 电脑音频已启用 (48 kHz WASAPI · ~${shownMs} ms)`;
       } else if (bridgeConnecting) {
         badgeLbl.textContent = isEnAudio
           ? "⟳ Connecting PC Audio (A2DP)..."
-          : "⟳ Menyambungkan Audio PC (A2DP)...";
+          : "⟳ 正在连接电脑音频（A2DP）...";
       } else {
         badgeLbl.textContent = isEnAudio
           ? `PC Audio Ready (48 kHz WASAPI · ~${shownMs} ms)`
-          : `Audio PC Siap (48 kHz WASAPI · ~${shownMs} ms)`;
+          : `电脑音频已就绪 (48 kHz WASAPI · ~${shownMs} ms)`;
       }
     } else if (mode === "bluetooth") {
       if (bridgeActive && bridgeDev) {
         badgeLbl.textContent = isEnAudio
           ? `A2DP Connected: ${bridgeDev} (48 kHz WASAPI)`
-          : `A2DP Terhubung: ${bridgeDev} (48 kHz WASAPI)`;
+          : `A2DP 已连接：${bridgeDev} (48 kHz WASAPI)`;
       } else if (bridgeConnecting) {
         badgeLbl.textContent = isEnAudio
           ? "⟳ Connecting Bluetooth A2DP..."
-          : "⟳ Menyambungkan Bluetooth A2DP...";
+          : "⟳ 正在连接蓝牙 A2DP...";
       } else {
         badgeLbl.textContent = currentAudioState.streaming
           ? `🔵 Bluetooth A2DP (${currentAudioState.device || "iPhone"})`
           : "○ Bluetooth A2DP (Disconnected)";
       }
     } else {
-      badgeLbl.textContent = isEnAudio ? "📱 Device only (iPhone Speaker)" : "📱 Hanya perangkat (Speaker iPhone)";
+      badgeLbl.textContent = isEnAudio ? "📱 Device only (iPhone Speaker)" : "📱 仅设备（iPhone 扬声器）";
     }
   }
 
@@ -1549,7 +1545,7 @@ function renderAudio(audio) {
 
   const bufHint = document.querySelector("#audio-buffer-hint");
   if (bufHint) {
-    const labelMap = { low: "Rendah", normal: "Normal", high: "Tinggi" };
+    const labelMap = { low: "低", normal: "正常", high: "高" };
     bufHint.textContent = `${labelMap[preset] || "Normal"} · ~${shownMs} ms`;
   }
 
@@ -2358,7 +2354,7 @@ function initKeyboardSettingsControls() {
       } else {
         if (btnScanQr) {
           btnScanQr.classList.remove("is-busy-shimmer", "is-saved");
-          btnScanQr.textContent = "⚠️ Link Belum Tersalin di iOS";
+          btnScanQr.textContent = "⚠️ 链接尚未从 iOS 复制";
         }
       }
       return res;
@@ -2465,9 +2461,9 @@ function syncSettingsToIframe() {
 
 
 function initThemeAndFitControls() {
-  const btnLangId = document.getElementById("btn-lang-id");
+  const btnLangId = document.getElementById("btn-lang-zh") || document.getElementById("btn-lang-id");
   if (btnLangId) {
-    btnLangId.onclick = () => applyLanguage("id", true);
+    btnLangId.onclick = () => applyLanguage("zh", true);
   }
   const btnLangEn = document.getElementById("btn-lang-en");
   if (btnLangEn) {
@@ -2757,12 +2753,12 @@ function initTransportControls() {
       try {
         const res = await setUpWifi();
         if (res && res.ok && launchpadWifiFeedback) {
-          launchpadWifiFeedback.textContent = "Wi-Fi siap. Sekarang bisa tanpa kabel.";
+          launchpadWifiFeedback.textContent = "Wi-Fi 已就绪，现在可以无线连接。";
           launchpadWifiFeedback.style.color = "#10b981";
         }
       } catch (err) {
         if (launchpadWifiFeedback) {
-          launchpadWifiFeedback.textContent = "Gagal atur Wi-Fi: " + (err.message || err);
+          launchpadWifiFeedback.textContent = "设置 Wi-Fi 失败：" + (err.message || err);
           launchpadWifiFeedback.style.color = "#ef4444";
         }
       } finally {
@@ -2879,16 +2875,16 @@ function updateHardwareSmartLockButton(isLocked) {
   const isEn = (currentLang === 'en');
   if (isLocked) {
     btn.classList.add('is-locked-state');
-    btn.setAttribute('title', isEn ? 'Wake / Unlock iPhone (Alt+U)' : 'Bangun / Buka iPhone (Alt+U)');
-    btn.setAttribute('aria-label', isEn ? 'Wake / Unlock iPhone (Alt+U)' : 'Bangun / Buka iPhone (Alt+U)');
-    if (label) label.textContent = isEn ? 'Wake' : 'Bangun';
+    btn.setAttribute('title', isEn ? 'Wake / Unlock iPhone (Alt+U)' : '唤醒 / 解锁 iPhone (Alt+U)');
+    btn.setAttribute('aria-label', isEn ? 'Wake / Unlock iPhone (Alt+U)' : '唤醒 / 解锁 iPhone (Alt+U)');
+    if (label) label.textContent = isEn ? 'Wake' : '唤醒';
     if (iconLock) iconLock.style.display = 'none';
     if (iconWake) iconWake.style.display = 'block';
   } else {
     btn.classList.remove('is-locked-state');
-    btn.setAttribute('title', isEn ? 'Lock iPhone (Alt+L)' : 'Kunci iPhone (Alt+L)');
-    btn.setAttribute('aria-label', isEn ? 'Lock iPhone (Alt+L)' : 'Kunci iPhone (Alt+L)');
-    if (label) label.textContent = isEn ? 'Lock' : 'Kunci';
+    btn.setAttribute('title', isEn ? 'Lock iPhone (Alt+L)' : '锁定 iPhone (Alt+L)');
+    btn.setAttribute('aria-label', isEn ? 'Lock iPhone (Alt+L)' : '锁定 iPhone (Alt+L)');
+    if (label) label.textContent = isEn ? 'Lock' : '锁定';
     if (iconLock) iconLock.style.display = 'block';
     if (iconWake) iconWake.style.display = 'none';
   }
@@ -2913,7 +2909,7 @@ async function triggerWakeUnlockIphone() {
 
     if (res?.ok) {
       if (screenNote) {
-        screenNote.textContent = pin ? "Layar iPhone dibangunkan & PIN diinjeksi." : "Layar iPhone telah dibangunkan.";
+        screenNote.textContent = pin ? "iPhone 屏幕已唤醒并已自动输入 PIN 码。" : "iPhone 屏幕已唤醒。";
         screenNote.className = "ok";
       }
       updateHardwareSmartLockButton(false);
@@ -2926,7 +2922,7 @@ async function triggerWakeUnlockIphone() {
   } catch (err) {
     console.error("Wake/unlock error:", err);
     if (screenNote) {
-      screenNote.textContent = "Gagal membangunkan iPhone: " + (err.message || err);
+      screenNote.textContent = "唤醒 iPhone 失败：" + (err.message || err);
       screenNote.className = "warn";
     }
   } finally {
@@ -2954,7 +2950,7 @@ async function triggerLockIphone() {
 
     if (res?.ok) {
       if (screenNote) {
-        screenNote.textContent = 'iPhone Terkunci (Standby) - Layar fisik dimatikan. Klik "Wake / Unlock (Alt+U)" untuk membuka kembali.';
+        screenNote.textContent = 'iPhone 已锁定（待机）— 物理屏幕已关闭。点击“唤醒 / 解锁 (Alt+U)”可重新点亮。';
         screenNote.className = "calm-standby";
       }
       updateHardwareSmartLockButton(true);
@@ -2967,7 +2963,7 @@ async function triggerLockIphone() {
   } catch (err) {
     console.error("Lock error:", err);
     if (screenNote) {
-      screenNote.textContent = "Gagal mengunci iPhone: " + (err.message || err);
+      screenNote.textContent = "锁定 iPhone 失败：" + (err.message || err);
       screenNote.className = "warn";
     }
   } finally {
@@ -2990,8 +2986,8 @@ async function triggerToggleStealthDim(explicitState = null) {
       updateStealthDimUI(res.stealth);
       if (screenNote) {
         screenNote.textContent = res.stealth
-          ? "🌑 Stealth Dim Mode ON: Layar fisik iPhone 0% (gelap), stream PC tetap terang."
-          : "☀️ Stealth Dim Mode OFF: Kecerahan fisik layar iPhone dikembalikan ke ~25% (4 bar).";
+          ? "🌑 隐身变暗模式已开启：iPhone 物理屏幕亮度 0%（全黑），电脑画面保持明亮。"
+          : "☀️ 隐身变暗模式已关闭：iPhone 物理屏幕亮度已恢复至约 25%（4 格）。";
         screenNote.className = "ok";
       }
     }
@@ -3028,10 +3024,10 @@ function renderWifi() {
   const isEn = (currentLang === "en");
   if (wifi.statusText) {
     let formattedStatus = translateDynamicStatusText(wifi.statusText, currentLang);
-    if (wifi.ip && /Terhubung di LAN\)|Connected to LAN\)/i.test(formattedStatus)) {
+    if (wifi.ip && /已连接局域网\)|Terhubung di LAN\)|Connected to LAN\)/i.test(formattedStatus)) {
       formattedStatus = isEn
         ? `✓ Wi-Fi Ready (iPhone LAN IP: ${wifi.ip})`
-        : `✓ Wi-Fi Siap (IP iPhone di LAN: ${wifi.ip})`;
+        : `✓ Wi-Fi 已就绪（iPhone 局域网 IP：${wifi.ip}）`;
     }
     wifiState.textContent = formattedStatus;
     wifiState.className = "wifi-state" + (wifi.statusTone ? ` ${wifi.statusTone}` : "");
@@ -3039,9 +3035,9 @@ function renderWifi() {
     const ready = wifi.reachable === true;
     wifiState.textContent = ready
       ? (wifi.ip
-          ? (isEn ? `✓ Wi-Fi Ready (iPhone LAN IP: ${wifi.ip})` : `✓ Wi-Fi Siap (IP iPhone di LAN: ${wifi.ip})`)
-          : (isEn ? "✓ Wi-Fi Ready" : "✓ Wi-Fi Siap"))
-      : (isEn ? "Wi-Fi not configured" : "Wi-Fi belum diatur");
+          ? (isEn ? `✓ Wi-Fi Ready (iPhone LAN IP: ${wifi.ip})` : `✓ Wi-Fi 已就绪（iPhone 局域网 IP：${wifi.ip}）`)
+          : (isEn ? "✓ Wi-Fi Ready" : "✓ Wi-Fi 已就绪"))
+      : (isEn ? "Wi-Fi not configured" : "Wi-Fi 未配置");
     wifiState.className = "wifi-state" + (ready ? " ok" : "");
   }
   if (typeof window.renderShortcutIpComparison === "function") {
@@ -3052,8 +3048,8 @@ function renderWifi() {
   wifiPair.hidden = Boolean((wifi.reachable || isPairedAndEnabled) && !hasUsb);
   wifiPair.disabled = !hasUsb;
   wifiPair.title = hasUsb
-    ? (isEn ? "Configure or update Wi-Fi via USB cable" : "Atur atau perbarui Wi-Fi melalui kabel USB")
-    : (isEn ? "Plug in the cable once to set up Wi-Fi" : "Colok kabel USB 1x untuk aktifkan mode Wi-Fi");
+    ? (isEn ? "Configure or update Wi-Fi via USB cable" : "通过 USB 数据线设置或更新 Wi-Fi")
+    : (isEn ? "Plug in the cable once to set up Wi-Fi" : "请先插入 USB 数据线一次以启用 Wi-Fi 模式");
 }
 window.renderWifi = renderWifi;
 
@@ -3521,13 +3517,13 @@ function renderPills(state) {
   } else if (scrPhase === "running") {
     setPill(pillConnection, state.screen.transport === "wifi" ? "Mirroring · Wi‑Fi" : "Mirroring", "ok");
   } else if (scrPhase === "starting") {
-    setPill(pillConnection, isEnPill ? "Connecting…" : "Menyambungkan…", "muted");
+    setPill(pillConnection, isEnPill ? "Connecting…" : "正在连接…", "muted");
   } else if (state.error) {
     setPill(pillConnection, "Error", "bad");
   } else if (!driverOk && !overWifi) {
     setPill(pillConnection, "Install Apple Devices", "warn");
   } else if (devices.length === 0 && pairedWifiCount === 0) {
-    setPill(pillConnection, isEnPill ? "Waiting for iPhone" : "Menunggu iPhone", "muted");
+    setPill(pillConnection, isEnPill ? "Waiting for iPhone" : "等待 iPhone", "muted");
   } else if (overWifi) {
     if (selWifiOnline) {
       const pillWifiIp = selIp
@@ -3546,9 +3542,9 @@ function renderPills(state) {
     } else if (selUsb) {
       setPill(pillConnection, "Ready", "ok");
     } else if (activeDev) {
-      setPill(pillConnection, isEnPill ? "USB Disconnected" : "USB Terputus", "muted");
+      setPill(pillConnection, isEnPill ? "USB Disconnected" : "USB 已断开", "muted");
     } else {
-      setPill(pillConnection, isEnPill ? "Waiting for iPhone" : "Menunggu iPhone", "muted");
+      setPill(pillConnection, isEnPill ? "Waiting for iPhone" : "等待 iPhone", "muted");
     }
   }
 
@@ -3585,10 +3581,10 @@ function formatPickerDeviceLabels(dev, isEn) {
   const ip = dev?.ip || null;
   let sub = "";
   if (isUsb) {
-    sub = isEn ? "USB Connected" : "USB Terhubung";
+    sub = isEn ? "USB Connected" : "USB 已连接";
     if (isWifiOn && ip) sub += ` · Wi-Fi ${ip}`;
   } else if (isWifiOn) {
-    sub = ip ? `Wi-Fi · ${ip}` : (isEn ? "Wi-Fi Online" : "Wi-Fi Aktif");
+    sub = ip ? `Wi-Fi · ${ip}` : (isEn ? "Wi-Fi Online" : "Wi-Fi 在线");
   } else {
     sub = ip ? `Offline (${ip})` : "Offline";
   }
@@ -3606,7 +3602,7 @@ function renderLaunchpadDevicePicker(devices, currentSelectedUdid, isEn) {
   launchpadDevicePicker.hidden = false;
   if (launchpadIdleView) launchpadIdleView.classList.add("has-multi-devices");
   if (launchpadPickerTitle) {
-    launchpadPickerTitle.textContent = isEn ? "Choose iPhone" : "Pilih iPhone";
+    launchpadPickerTitle.textContent = isEn ? "Choose iPhone" : "选择 iPhone";
   }
   if (launchpadPickerCount) {
     launchpadPickerCount.textContent = String(devices.length);
@@ -3689,20 +3685,20 @@ function updateLaunchpadState(passedState) {
   // Tahap 246/247 Kasus A: True Clean-Slate (0 USB devices & 0 paired Wi-Fi devices)
   if (!activeDev && devices.length === 0 && pairedWifi.length === 0) {
     if (launchpadTitle) {
-      launchpadTitle.textContent = isEnLp ? "Connect your iPhone" : "Hubungkan iPhone Anda";
+      launchpadTitle.textContent = isEnLp ? "Connect your iPhone" : "连接你的 iPhone";
     }
     if (launchpadSubtitle) {
       launchpadSubtitle.textContent = isEnLp
         ? "Connect your iPhone via USB cable to begin."
-        : "Colokkan iPhone via kabel USB untuk memulai.";
+        : "通过 USB 数据线连接 iPhone 即可开始。";
     }
     if (launchpadDeviceName) {
-      launchpadDeviceName.textContent = isEnLp ? "No iPhone detected" : "Belum ada iPhone terdeteksi";
+      launchpadDeviceName.textContent = isEnLp ? "No iPhone detected" : "未检测到 iPhone";
     }
     if (launchpadDeviceSub) {
       launchpadDeviceSub.textContent = isEnLp
         ? "Waiting for USB or Wi-Fi connection"
-        : "Menunggu koneksi USB atau Wi-Fi";
+        : "正在等待 USB 或 Wi-Fi 连接";
     }
     if (launchpadStatusDot) {
       launchpadStatusDot.className = "launchpad-status-dot device-dot warn";
@@ -3717,7 +3713,7 @@ function updateLaunchpadState(passedState) {
       launchpadSetupWifiBtn.disabled = true;
       launchpadSetupWifiBtn.title = isEnLp
         ? "Connect iPhone via USB cable to set up Wi-Fi"
-        : "Colokkan kabel USB ke iPhone untuk mengatur Wi-Fi";
+        : "请将 USB 数据线连接到 iPhone 以设置 Wi-Fi";
     }
     if (launchpadStartBtn && !isStreamingNow) {
       launchpadStartBtn.disabled = true;
@@ -3745,17 +3741,17 @@ function updateLaunchpadState(passedState) {
     syncLaunchpadSwitchWifiButton(selUsb, effectiveWifiReady, devices.length > 0, isEnLp);
     if (launchpadTitle) {
       launchpadTitle.textContent = wifiStarting
-        ? (isEnLp ? `Connecting to ${modelName}…` : `Menyambungkan ke ${modelName}…`)
+        ? (isEnLp ? `Connecting to ${modelName}…` : `正在连接 ${modelName}…`)
         : selWifiOnline
-          ? `${modelName} ${isEnLp ? "ready" : "siap"}`
-          : `${modelName} ${isEnLp ? "offline" : "terputus"}`;
+          ? `${modelName} ${isEnLp ? "ready" : "已就绪"}`
+          : `${modelName} ${isEnLp ? "offline" : "离线"}`;
     }
     if (launchpadSubtitle) {
       launchpadSubtitle.textContent = wifiStarting
-        ? (isEnLp ? "Opening encrypted CoreDevice Wi-Fi stream..." : "Membuka koneksi aman CoreDevice Wi-Fi...")
+        ? (isEnLp ? "Opening encrypted CoreDevice Wi-Fi stream..." : "正在建立 CoreDevice Wi-Fi 安全连接...")
         : selWifiOnline
-          ? (isEnLp ? "Unlock device, then click Start mirroring." : "Buka kunci, lalu tekan Mulai mirroring.")
-          : (isEnLp ? "Wake your iPhone on Wi-Fi or pick another iPhone below." : "Nyalakan layar iPhone di Wi-Fi atau pilih iPhone lain di bawah.");
+          ? (isEnLp ? "Unlock device, then click Start mirroring." : "解锁设备，然后点击“开始镜像”。")
+          : (isEnLp ? "Wake your iPhone on Wi-Fi or pick another iPhone below." : "请在 Wi-Fi 下点亮 iPhone 屏幕，或在下方选择其他 iPhone。");
     }
     if (launchpadDeviceName) {
       launchpadDeviceName.textContent = nickname;
@@ -3764,13 +3760,13 @@ function updateLaunchpadState(passedState) {
       if (effectiveWifiReady && selIp) {
         launchpadDeviceSub.textContent = `${modelName} · ${isEnLp ? "Wi-Fi · iPhone IP:" : "Wi-Fi · IP iPhone:"} ${selIp}`;
       } else if (effectiveWifiReady) {
-        launchpadDeviceSub.textContent = `${modelName} · ${isEnLp ? "Wi-Fi ready" : "Wi-Fi siap"}`;
+        launchpadDeviceSub.textContent = `${modelName} · ${isEnLp ? "Wi-Fi ready" : "Wi-Fi 已就绪"}`;
       } else if (selWifiPaired) {
         launchpadDeviceSub.textContent = selIp
           ? `${modelName} · Offline (${selIp})`
           : `${modelName} · Wi-Fi (Offline)`;
       } else {
-        launchpadDeviceSub.textContent = `${modelName} · ${isEnLp ? "Wi-Fi not configured" : "Wi-Fi belum diatur"}`;
+        launchpadDeviceSub.textContent = `${modelName} · ${isEnLp ? "Wi-Fi not configured" : "Wi-Fi 未配置"}`;
       }
     }
     if (launchpadStatusDot) {
@@ -3780,23 +3776,23 @@ function updateLaunchpadState(passedState) {
     // Cable (USB) tab — strictly honest: NEVER claim "Wi-Fi ready" or enable USB Start when selUsb === false!
     if (launchpadTitle) {
       launchpadTitle.textContent = selUsb
-        ? `${modelName} ${isEnLp ? "ready" : "siap"}`
-        : `${modelName} · ${isEnLp ? "USB disconnected" : "USB terputus"}`;
+        ? `${modelName} ${isEnLp ? "ready" : "已就绪"}`
+        : `${modelName} · ${isEnLp ? "USB disconnected" : "USB 已断开"}`;
     }
     if (launchpadSubtitle) {
       launchpadSubtitle.textContent = selUsb
-        ? (isEnLp ? "Unlock device, then click Start mirroring." : "Buka kunci, lalu tekan Mulai mirroring.")
+        ? (isEnLp ? "Unlock device, then click Start mirroring." : "解锁设备，然后点击“开始镜像”。")
         : (selWifiOnline
-            ? (isEnLp ? "USB cable unplugged. Plug in USB or switch to Wi-Fi." : "Kabel USB terputus. Colok kabel USB atau gunakan Wi-Fi.")
-            : (isEnLp ? "Connect iPhone via USB cable to begin." : "Colokkan kabel USB ke iPhone untuk memulai."));
+            ? (isEnLp ? "USB cable unplugged. Plug in USB or switch to Wi-Fi." : "USB 数据线已断开。请插入 USB 或切换到 Wi-Fi。")
+            : (isEnLp ? "Connect iPhone via USB cable to begin." : "请通过 USB 数据线连接 iPhone 以开始。"));
     }
     if (launchpadDeviceName) {
       launchpadDeviceName.textContent = nickname;
     }
     if (launchpadDeviceSub) {
       launchpadDeviceSub.textContent = selUsb
-        ? `${modelName} · ${isEnLp ? "USB ready" : "USB siap"}`
-        : `${modelName} · ${isEnLp ? "USB disconnected" : "USB terputus"}`;
+        ? `${modelName} · ${isEnLp ? "USB ready" : "USB 已就绪"}`
+        : `${modelName} · ${isEnLp ? "USB disconnected" : "USB 已断开"}`;
     }
     if (launchpadStatusDot) {
       launchpadStatusDot.className = selUsb ? "launchpad-status-dot device-dot" : "launchpad-status-dot device-dot warn";
@@ -3815,8 +3811,8 @@ function updateLaunchpadState(passedState) {
   if (launchpadSetupWifiBtn) {
     launchpadSetupWifiBtn.disabled = !hasAnyCableDevice;
     launchpadSetupWifiBtn.title = hasAnyCableDevice
-      ? (isEnLp ? "Set up or refresh Wi-Fi over USB cable" : "Atur atau perbarui Wi-Fi melalui kabel USB")
-      : (isEnLp ? "Connect iPhone via USB cable to set up Wi-Fi" : "Colokkan kabel USB ke iPhone untuk mengatur Wi-Fi");
+      ? (isEnLp ? "Set up or refresh Wi-Fi over USB cable" : "通过 USB 数据线设置或更新 Wi-Fi")
+      : (isEnLp ? "Connect iPhone via USB cable to set up Wi-Fi" : "请将 USB 数据线连接到 iPhone 以设置 Wi-Fi");
   }
   const canStart = isSelectedDeviceStartable(state);
   if (launchpadStartBtn && !isStreamingNow) {
@@ -3854,30 +3850,30 @@ function renderStatus(state) {
   let devModeOk = null;
   const diagDevStatus = String(diag.developer_mode_status || "").toLowerCase();
   if (diagDevStatus === "enabled" || state.developerMode === true) {
-    devModeLabel = isEn ? "Enabled (Active)" : "Aktif (Enabled)";
+    devModeLabel = isEn ? "Enabled (Active)" : "已开启";
     devModeOk = true;
   } else if (diagDevStatus === "disabled" || state.developerMode === false) {
-    devModeLabel = isEn ? "Disabled (Click Unlock)" : "Nonaktif (Klik Unlock)";
+    devModeLabel = isEn ? "Disabled (Click Unlock)" : "未开启（点击解锁）";
     devModeOk = false;
   } else if (hasUsbConnected || (state.devices || []).some((d) => !d.wifiOnly)) {
-    devModeLabel = isEn ? "Enabled (Active)" : "Aktif (Enabled)";
+    devModeLabel = isEn ? "Enabled (Active)" : "已开启";
     devModeOk = true;
   } else {
-    devModeLabel = isEn ? "Connect iPhone via USB" : "Hubungkan iPhone via USB";
+    devModeLabel = isEn ? "Connect iPhone via USB" : "请通过 USB 连接 iPhone";
     devModeOk = null;
   }
 
   statusList.replaceChildren(
     ...row(I18N_DICT[currentLang]?.["device.diag_driver"] || "Apple USB Driver",
-      appleDriverOk ? (isEn ? "Installed" : "Terpasang") : (isEn ? "Not Installed" : "Belum Terpasang"),
+      appleDriverOk ? (isEn ? "Installed" : "已安装") : (isEn ? "Not Installed" : "未安装"),
       appleDriverOk,
       "diag-apple-driver"),
     ...row(I18N_DICT[currentLang]?.["device.diag_service"] || "Apple Mobile Device Service",
-      appleServiceOk ? (isEn ? "Running (Started)" : "Berjalan (Started)") : (isEn ? "Stopped" : "Berhenti"),
+      appleServiceOk ? (isEn ? "Running (Started)" : "运行中（已启动）") : (isEn ? "Stopped" : "已停止"),
       appleServiceOk,
       "status-service"),
     ...row(I18N_DICT[currentLang]?.["device.diag_port"] || "TCP Port 27015 (usbmuxd)",
-      tcpPortOk ? "Normal" : (isEn ? "Unreachable" : "Tidak Terjangkau"),
+      tcpPortOk ? "Normal" : (isEn ? "Unreachable" : "无法访问"),
       tcpPortOk,
       "diag-tcp-port"),
     ...row(I18N_DICT[currentLang]?.["device.diag_devmode"] || "Developer Mode (iOS)",
@@ -3885,7 +3881,7 @@ function renderStatus(state) {
       devModeOk,
       "status-devmode"),
     ...row(I18N_DICT[currentLang]?.["device.diag_hevc"] || "HEVC Video Extension",
-      hevcOk ? (isEn ? "Installed (60fps)" : "Terpasang (60fps)") : (isEn ? "Missing" : "Belum Ada"),
+      hevcOk ? (isEn ? "Installed (60fps)" : "已安装（60fps）") : (isEn ? "Missing" : "未安装"),
       hevcOk,
       "diag-hevc-codec"),
   );
@@ -3893,30 +3889,30 @@ function renderStatus(state) {
   if (state.developerMode === false || diagDevStatus === "disabled") {
     statusNote.textContent = isEn
       ? "Developer Mode is off. Click 'Unlock Developer Mode Menu (1-Click)' below, then enable Developer Mode in iPhone Settings -> Privacy & Security and restart your iPhone."
-      : "Developer Mode nonaktif. Klik 'Munculkan Menu Developer Mode (1-Klik)' di bawah, lalu nyalakan Developer Mode di Settings -> Privacy & Security dan restart iPhone.";
+      : "开发者模式未开启。请点击下方的“显示开发者模式菜单（一键）”，然后在“设置 -> 隐私与安全性”中开启开发者模式并重启 iPhone。";
     statusNote.className = "warn";
     placeholderHint.textContent = isEn
       ? "Developer Mode must be on before mirroring works."
-      : "Developer Mode wajib aktif sebelum mirroring dapat dijalankan.";
+      : "必须先开启开发者模式才能开始镜像。";
     return;
   }
   statusNote.textContent =
     state.error ||
-    (connected ? (isEn ? "Device connected. Press Start mirroring." : "Perangkat terhubung. Klik Mulai mirroring.") : driver.detail) ||
+    (connected ? (isEn ? "Device connected. Press Start mirroring." : "设备已连接。请点击“开始镜像”。") : driver.detail) ||
     "";
   statusNote.className = state.error || !driver.ready ? "warn" : "";
   if (!connected && (state.wifi?.paired || []).length) {
     statusNote.textContent = isEn
       ? "No cable. Choose Wi‑Fi, keep the iPhone unlocked on the same network, and press Start mirroring."
-      : "Tanpa kabel. Pilih tab Wi‑Fi, pastikan iPhone terbuka di jaringan yang sama, lalu klik Mulai mirroring.";
+      : "未连接数据线。请选择 Wi‑Fi 标签页，确保 iPhone 已解锁并连接到同一网络，然后点击“开始镜像”。";
     statusNote.className = "";
     placeholderHint.textContent = isEn
       ? "No cable needed - choose Wi‑Fi and press Start mirroring."
-      : "Tanpa kabel - pilih Wi‑Fi lalu tekan Mulai mirroring.";
+      : "未连接数据线 — 请选择 Wi‑Fi，然后点击“开始镜像”。";
   } else if (!connected) {
     placeholderHint.textContent = isEn
       ? "Connect your iPhone with a data cable, unlock it, and tap Trust."
-      : "Sambungkan iPhone dengan kabel data USB, buka kunci layar, lalu ketuk Percayai.";
+      : "请使用 USB 数据线连接 iPhone，解锁屏幕，然后点击“信任”。";
   }
 
   // Tahap 246: Update Launchpad Clean-Slate / Connected Device State
@@ -4116,8 +4112,8 @@ function setLaunchpadStartConnecting(connecting) {
   if (!launchpadStartBtn) return;
   try {
     const lbl = launchpadStartBtn.querySelector(".btn-label");
-    const lang = (document.documentElement.getAttribute("lang") || localStorage.getItem("iphone_link_lang") || "id").toLowerCase();
-    const connectingText = lang.startsWith("en") ? "Connecting…" : "Menyambungkan…";
+    const lang = (document.documentElement.getAttribute("lang") || localStorage.getItem("iphone_link_lang") || "zh").toLowerCase();
+    const connectingText = lang.startsWith("en") ? "Connecting…" : "正在连接…";
     const labelText = connecting ? connectingText : t("launchpad.start_mirror");
     if (connecting) {
       launchpadStartBtn.disabled = true;
@@ -4163,7 +4159,7 @@ function getSequoiaDeviceLabel() {
       return resolved;
     }
     const badgeTxt = launchpadDeviceName?.textContent?.trim();
-    if (badgeTxt && !/^memindai/i.test(badgeTxt) && !/^scanning/i.test(badgeTxt)) {
+    if (badgeTxt && !/^(扫描中|正在扫描|memindai|scanning)/i.test(badgeTxt)) {
       return badgeTxt;
     }
   } catch (_) {}
@@ -4222,7 +4218,7 @@ window.resolveConnectingTimeoutMs = resolveConnectingTimeoutMs;
 
 function formatSequoiaConnectingStage(screen) {
   const st = String(screen?.stage || "").trim().toLowerCase();
-  const lang = (document.documentElement.getAttribute("lang") || localStorage.getItem("iphone_link_lang") || "id").toLowerCase();
+  const lang = (document.documentElement.getAttribute("lang") || localStorage.getItem("iphone_link_lang") || "zh").toLowerCase();
   const isEn = lang.startsWith("en");
   const detail = String(screen?.stageDetail || screen?.stage_detail || "").trim();
   if (isAirplayWaitingStage(st) || (screen?.airplayActive && st === "waiting_frame")) {
@@ -4230,12 +4226,12 @@ function formatSequoiaConnectingStage(screen) {
     if (st === "waiting_frame") {
       return isEn
         ? `Connected to '${apName}' · Starting H.264 stream...`
-        : (detail || `iPhone tersambung via AirPlay · Memulai video H.264...`);
+        : (detail || `iPhone 已通过 AirPlay 连接 · 正在启动 H.264 视频...`);
     }
     if (isEn) {
       return `Open Control Center on iPhone → Screen Mirroring → select '${apName}'`;
     }
-    return detail || `Buka Control Center di iPhone → Screen Mirroring → pilih '${apName}'`;
+    return detail || `请在 iPhone 上打开控制中心 → 屏幕镜像 → 选择“${apName}”`;
   }
   if (!isDdiActiveStage(st)) return "";
   const pct = Number(screen?.stageProgress || 0);
@@ -4253,13 +4249,13 @@ function formatSequoiaConnectingStage(screen) {
   if (detail) return detail;
   if (st === "downloading_ddi") {
     return pct > 0
-      ? `Menyiapkan iPhone (pertama kali) · Mengunduh DDI (${pct}%)...`
-      : "Menyiapkan iPhone (pertama kali) · Mengunduh Developer Disk Image...";
+      ? `正在准备 iPhone（首次）· 正在下载 DDI（${pct}%）...`
+      : "正在准备 iPhone（首次）· 正在下载 Developer Disk Image...";
   }
   if (st === "mounting_ddi") {
-    return "Menandatangani & memasang Developer Disk Image ke iPhone...";
+    return "正在签名并挂载 Developer Disk Image 到 iPhone...";
   }
-  return "Menyambungkan ulang layanan tampilan iPhone...";
+  return "正在重新连接 iPhone 显示服务...";
 }
 window.formatSequoiaConnectingStage = formatSequoiaConnectingStage;
 
@@ -4267,16 +4263,16 @@ function updateStreamModeDescription(mode) {
   const descEl = document.getElementById("stream-mode-desc");
   if (!descEl) return;
   const norm = String(mode || currentStreamMode || "auto").trim().toLowerCase() === "airplay" ? "airplay" : "auto";
-  const lang = (document.documentElement.getAttribute("lang") || localStorage.getItem("iphone_link_lang") || "id").toLowerCase();
+  const lang = (document.documentElement.getAttribute("lang") || localStorage.getItem("iphone_link_lang") || "zh").toLowerCase();
   const isEn = lang.startsWith("en");
   if (norm === "airplay") {
     descEl.textContent = isEn
       ? "AirPlay H.264 Full HD 60 FPS + PC Audio (no touch/keyboard) — works on all iOS versions & PCs without HEVC extension"
-      : "AirPlay H.264 Full HD 60 FPS + Audio PC (tanpa sentuh/keyboard) — kompatibel semua iOS & PC tanpa ekstensi HEVC";
+      : "AirPlay H.264 全高清 60 FPS + 电脑音频（不支持触控/键盘）— 兼容所有 iOS 版本与电脑，无需 HEVC 扩展";
   } else {
     descEl.textContent = isEn
       ? "iOS 27+: HEVC 60 FPS + full control · iOS 17.4–26: Hybrid control (experimental) · iOS ≤17.3: AirPlay H.264"
-      : "iOS 27+: HEVC 60 FPS + kontrol penuh · iOS 17.4–26: Hybrid kontrol (eksperimental) · iOS ≤17.3: AirPlay H.264";
+      : "iOS 27+：HEVC 60 FPS + 完整控制 · iOS 17.4–26：混合控制（实验性）· iOS ≤17.3：AirPlay H.264";
   }
 }
 window.updateStreamModeDescription = updateStreamModeDescription;
@@ -4317,7 +4313,7 @@ async function switchToAirplayH264Mode() {
   } catch (error) {
     closeSequoiaConnectOverlay(true);
     if (screenNote) {
-      screenNote.textContent = error.message || "Gagal beralih ke Mode AirPlay H.264.";
+      screenNote.textContent = error.message || "切换到 AirPlay H.264 模式失败。";
       screenNote.className = "warn";
     }
   }
@@ -4845,7 +4841,7 @@ async function showPhone() {
       const liveStatus = await getJson("/api/status");
       const hasCable = (liveStatus.devices || []).some(d => !d.wifiOnly && String(d.connection || "").toUpperCase() === "USB");
       if (!hasCable) {
-        const msg = "Hubungkan kabel USB iPhone terlebih dahulu, atau pilih tab Wi-Fi.";
+        const msg = "请先连接 iPhone 的 USB 数据线，或选择 Wi-Fi 标签页。";
         if (launchpadError) {
           launchpadError.hidden = false;
           launchpadError.classList.remove("is-hidden");
@@ -6015,8 +6011,8 @@ async function runCheckUpdate(isSilent = false) {
 
   if (!isSilent) {
     if (btnCheck) btnCheck.disabled = true;
-    if (btnLabel) btnLabel.textContent = (currentLang === "en") ? "... · Please wait" : "... · Mohon tunggu";
-    if (statusText) statusText.textContent = (currentLang === "en") ? "Checking for updates..." : "Memeriksa pembaruan...";
+    if (btnLabel) btnLabel.textContent = (currentLang === "en") ? "... · Please wait" : "... · 请稍候";
+    if (statusText) statusText.textContent = (currentLang === "en") ? "Checking for updates..." : "正在检查更新...";
   }
 
   try {
@@ -6031,13 +6027,13 @@ async function runCheckUpdate(isSilent = false) {
       activeDownloadUrl = res.downloadUrl || "";
       activeTargetVersion = res.latestVersion || "";
       if (statusText) {
-        statusText.textContent = res.message ? translateDynamicStatusText(res.message, currentLang) : ((currentLang === "en") ? `Update available: iPhone Link v${res.latestVersion}` : `Tersedia pembaruan: iPhone Link v${res.latestVersion}`);
+        statusText.textContent = res.message ? translateDynamicStatusText(res.message, currentLang) : ((currentLang === "en") ? `Update available: iPhone Link v${res.latestVersion}` : `有可用更新：iPhone Link v${res.latestVersion}`);
       }
       if (btnCheck) {
         btnCheck.classList.add("has-update");
       }
       if (btnLabel) {
-        btnLabel.textContent = (currentLang === "en") ? `Update to v${res.latestVersion}` : `Perbarui ke v${res.latestVersion}`;
+        btnLabel.textContent = (currentLang === "en") ? `Update to v${res.latestVersion}` : `更新到 v${res.latestVersion}`;
       }
     } else {
       activeUpdateAvailable = false;
@@ -6047,18 +6043,18 @@ async function runCheckUpdate(isSilent = false) {
         btnCheck.classList.remove("has-update");
       }
       if (btnLabel) {
-        btnLabel.textContent = (currentLang === "en") ? "Check for updates" : "Cek update";
+        btnLabel.textContent = (currentLang === "en") ? "Check for updates" : "检查更新";
       }
       if (statusText) {
-        statusText.textContent = res?.message ? translateDynamicStatusText(res.message, currentLang) : ((currentLang === "en") ? "iPhone Link is up to date." : "iPhone Link sudah versi terbaru.");
+        statusText.textContent = res?.message ? translateDynamicStatusText(res.message, currentLang) : ((currentLang === "en") ? "iPhone Link is up to date." : "iPhone Link 已是最新版本。");
       }
     }
   } catch (err) {
     console.warn("runCheckUpdate error:", err);
     if (btnCheck) btnCheck.disabled = false;
-    if (btnLabel) btnLabel.textContent = (currentLang === "en") ? "Check for updates" : "Cek update";
+    if (btnLabel) btnLabel.textContent = (currentLang === "en") ? "Check for updates" : "检查更新";
     if (statusText && !isSilent) {
-      statusText.textContent = (currentLang === "en") ? "Failed to check for updates (offline)." : "Gagal memeriksa pembaruan (koneksi offline).";
+      statusText.textContent = (currentLang === "en") ? "Failed to check for updates (offline)." : "检查更新失败（网络离线）。";
     }
   }
 }
@@ -6072,7 +6068,7 @@ async function runInstallUpdate() {
   const btnLabel = btnCheck ? (btnCheck.querySelector(".btn-label") || btnCheck) : null;
 
   if (btnCheck) btnCheck.disabled = true;
-  if (btnLabel) btnLabel.textContent = (currentLang === "en") ? "Downloading..." : "Mengunduh...";
+  if (btnLabel) btnLabel.textContent = (currentLang === "en") ? "Downloading..." : "正在下载...";
   if (progressWrap) progressWrap.hidden = false;
   if (progressFill) progressFill.style.width = "5%";
   if (progressLabel) progressLabel.textContent = "5%";
@@ -6101,15 +6097,15 @@ async function runInstallUpdate() {
           clearInterval(updatePollingTimer);
           updatePollingTimer = null;
           if (btnCheck) btnCheck.disabled = false;
-          if (btnLabel) btnLabel.textContent = st.status === "failed" ? ((currentLang === "en") ? "Try again" : "Coba lagi") : ((currentLang === "en") ? "Restarting..." : "Memulai ulang...");
+          if (btnLabel) btnLabel.textContent = st.status === "failed" ? ((currentLang === "en") ? "Try again" : "重试") : ((currentLang === "en") ? "Restarting..." : "正在重新启动...");
         }
       } catch (_) { }
     }, 500);
   } catch (err) {
     console.error("runInstallUpdate error:", err);
     if (btnCheck) btnCheck.disabled = false;
-    if (btnLabel) btnLabel.textContent = (currentLang === "en") ? "Try again" : "Coba lagi";
-    if (statusText) statusText.textContent = (currentLang === "en") ? "Failed to start update download." : "Gagal memulai unduhan pembaruan.";
+    if (btnLabel) btnLabel.textContent = (currentLang === "en") ? "Try again" : "重试";
+    if (statusText) statusText.textContent = (currentLang === "en") ? "Failed to start update download." : "启动更新下载失败。";
   }
 }
 
@@ -6206,7 +6202,7 @@ function bootstrapApp() {
   try { initDeviceProfileAndResizeControls(); } catch (e) { console.error("initDeviceProfileAndResizeControls error:", e); }
   try { initAudioControls(); } catch (e) { console.error("initAudioControls error:", e); }
   try { bindDisplayFitAndAutoRotateControls(); } catch (e) { console.error("bindDisplayFitAndAutoRotateControls error:", e); }
-  try { applyLanguage(localStorage.getItem("iphone_link_language") || localStorage.getItem("iphone_link_lang") || "id", false); } catch (e) { console.error("applyLanguage error:", e); }
+  try { applyLanguage(localStorage.getItem("iphone_link_language") || localStorage.getItem("iphone_link_lang") || "zh", false); } catch (e) { console.error("applyLanguage error:", e); }
   try { applyTheme(currentTheme); } catch (e) { console.error("applyTheme error:", e); }
   try { applyFitMode(currentFitMode); } catch (e) { console.error("applyFitMode error:", e); }
   try { applyCrop(currentCrop, true); } catch (e) { console.error("applyCrop error:", e); }
@@ -6248,7 +6244,7 @@ function initDriverAndDevModeControls() {
     btnUnlock.addEventListener("click", async () => {
       const origLabel = getButtonLabel(btnUnlock);
       btnUnlock.disabled = true;
-      setButtonLabel(btnUnlock, currentLang === "en" ? "Unlocking Developer Mode..." : "Membuka Menu Developer Mode...");
+      setButtonLabel(btnUnlock, currentLang === "en" ? "Unlocking Developer Mode..." : "正在显示开发者模式菜单...");
       try {
         const res = await postJson("/api/device/unlock-developer-mode", {
           udid: selectedUdid || null,
@@ -6261,7 +6257,7 @@ function initDriverAndDevModeControls() {
         showDiagFeedback(err && err.message ? err.message : String(err), false);
       } finally {
         btnUnlock.disabled = false;
-        setButtonLabel(btnUnlock, origLabel || (I18N_DICT[currentLang]?.["device.unlock_devmode"] || "Munculkan Menu Developer Mode (1-Klik)"));
+        setButtonLabel(btnUnlock, origLabel || (I18N_DICT[currentLang]?.["device.unlock_devmode"] || "显示开发者模式菜单（一键）"));
       }
     });
   }
@@ -6271,7 +6267,7 @@ function initDriverAndDevModeControls() {
     btnRepair.addEventListener("click", async () => {
       const origLabel = getButtonLabel(btnRepair);
       btnRepair.disabled = true;
-      setButtonLabel(btnRepair, currentLang === "en" ? "Checking & Repairing Driver..." : "Memeriksa & Memperbaiki Driver...");
+      setButtonLabel(btnRepair, currentLang === "en" ? "Checking & Repairing Driver..." : "正在检查并修复驱动...");
       try {
         const res = await postJson("/api/driver/repair", {});
         const msg = currentLang === "en" ? (res.message_en || res.message_id) : (res.message_id || res.message_en);
@@ -6281,7 +6277,7 @@ function initDriverAndDevModeControls() {
         showDiagFeedback(err && err.message ? err.message : String(err), false);
       } finally {
         btnRepair.disabled = false;
-        setButtonLabel(btnRepair, origLabel || (I18N_DICT[currentLang]?.["device.repair_driver"] || "Perbaiki / Instal Driver Apple"));
+        setButtonLabel(btnRepair, origLabel || (I18N_DICT[currentLang]?.["device.repair_driver"] || "修复 / 安装 Apple 驱动"));
       }
     });
   }
@@ -6300,7 +6296,7 @@ function renderShortcutIpComparison(infoOverride = null) {
   if (titleEl) {
     titleEl.textContent = isEn
       ? "iOS 27 Shortcut — PC Server URL (100% Accurate, <5ms)"
-      : "iOS 27 Shortcut — URL Server PC (100% Akurat, <5ms)";
+      : "iOS 27 快捷指令 — 电脑服务器 URL（100% 精准，<5ms）";
   }
   if (!compEl) return;
 
@@ -6316,16 +6312,16 @@ function renderShortcutIpComparison(infoOverride = null) {
     if (iphoneIp && iphoneIp !== pcIp) {
       compEl.textContent = isEn
         ? `[USE PC IP: ${pcIp}] — Do not use iPhone IP (${iphoneIp}) in Shortcut!`
-        : `[GUNAKAN IP PC: ${pcIp}] — Jangan gunakan IP iPhone (${iphoneIp}) di Shortcut!`;
+        : `[请使用电脑 IP：${pcIp}] — 快捷指令中不要填写 iPhone 的 IP（${iphoneIp}）！`;
     } else {
       compEl.textContent = isEn
         ? `[USE PC IP: ${pcIp}] — Make sure to use the PC IP above (not iPhone IP).`
-        : `[GUNAKAN IP PC: ${pcIp}] — Pastikan memakai IP PC di atas (bukan IP iPhone).`;
+        : `[请使用电脑 IP：${pcIp}] — 请务必填写上面的电脑 IP（不是 iPhone IP）。`;
     }
   } else {
     compEl.textContent = isEn
       ? "[USE PC IP] — Make sure to use the PC IP above (not iPhone IP)."
-      : "[GUNAKAN IP PC] — Pastikan memakai IP PC di atas (bukan IP iPhone).";
+      : "[请使用电脑 IP] — 请务必填写上面的电脑 IP（不是 iPhone IP）。";
   }
 }
 window.renderShortcutIpComparison = renderShortcutIpComparison;
@@ -6339,7 +6335,7 @@ async function initShortcutSetupBox() {
 
   let endpointTemplate = "http://127.0.0.1:8765/c?u=";
   let icloudShortcutUrl = "https://www.icloud.com/shortcuts/bbb096d97e174c1386f15e31aedef8ff";
-  let siriPromptId = "Buat Shortcut bernama 'Send to iPhone Link': Receive Any input from Share Sheet (with If there's no input: Get Clipboard), aksi 1 Get URLs from Shortcut Input, aksi 2 URL Encode, aksi 3 Get Contents of URL http://127.0.0.1:8765/c?u=[URL Encoded Text] dengan method GET.";
+  let siriPromptId = "创建一个名为“发送到 iPhone Link”的快捷指令：在分享表单中接收任意输入（若没有输入则获取剪贴板），操作 1 从快捷指令输入获取 URL，操作 2 对 URL 进行编码，操作 3 使用 GET 方法获取 http://127.0.0.1:8765/c?u=[URL 编码后的文本] 的内容。";
   let siriPromptEn = "Create an iOS Shortcut named 'Send to iPhone Link' that appears in the Share Sheet (with If there's no input: Get Clipboard). First action: Get URLs from Shortcut Input. Second action: URL Encode the URLs. Third action: Get Contents of URL http://127.0.0.1:8765/c?u=[URL Encoded Text] with method GET.";
 
   const copyTextSafe = async (txt, btn, i18nKey, fallbackLabel) => {
@@ -6365,8 +6361,8 @@ async function initShortcutSetupBox() {
       } catch (_) {}
     }
     if (btn) {
-      const copiedLbl = currentLang === "en" ? "Copied!" : "Tersalin!";
-      const failedLbl = currentLang === "en" ? "Failed" : "Gagal";
+      const copiedLbl = currentLang === "en" ? "Copied!" : "已复制！";
+      const failedLbl = currentLang === "en" ? "Failed" : "失败";
       setButtonLabel(btn, ok ? copiedLbl : failedLbl);
       window.setTimeout(() => {
         setButtonLabel(btn, (i18nKey && typeof t === "function") ? t(i18nKey) : fallbackLabel);
@@ -6404,7 +6400,7 @@ async function initShortcutSetupBox() {
   }
   if (btnCopyPrompt) {
     btnCopyPrompt.addEventListener("click", () => {
-      const lang = (currentLang || localStorage.getItem("iphone_link_language") || localStorage.getItem("iphone_link_lang") || "id").toLowerCase();
+      const lang = (currentLang || localStorage.getItem("iphone_link_language") || localStorage.getItem("iphone_link_lang") || "zh").toLowerCase();
       copyTextSafe(lang.startsWith("en") ? siriPromptEn : siriPromptId, btnCopyPrompt, "kb.btn_copy_siri_prompt", "Copy Prompt Shortcut");
     });
   }

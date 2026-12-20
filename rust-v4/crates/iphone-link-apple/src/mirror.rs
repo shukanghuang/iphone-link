@@ -63,7 +63,7 @@ pub const IN_CALL: &str =
 
 /// Clear bilingual diagnostics when iOS 27.0.1 terminates cable-free Wi-Fi CoreDevice mirroring.
 pub const WIFI_COREDEVICE_IOS27_DIAGNOSTIC_ID: &str =
-    "Koneksi CoreDevice Wi-Fi gagal: iOS 27.0.1 menutup sesi wireless tanpa kabel (ConnectionTerminated). Pastikan iPhone menyala, layar tidak terkunci, dan terhubung ke Wi-Fi yang sama dengan PC, atau hubungkan kabel USB.";
+    "CoreDevice Wi-Fi 连接失败：iOS 27.0.1 关闭了无线会话（ConnectionTerminated）。请确保 iPhone 已开机、未锁屏，并连接到与电脑相同的 Wi-Fi，或改用 USB 数据线连接。";
 pub const WIFI_COREDEVICE_IOS27_DIAGNOSTIC_EN: &str =
     "CoreDevice Wi-Fi connection failed: iOS 27.0.1 closed the cable-free wireless session (ConnectionTerminated). Ensure your iPhone is awake, unlocked, and on the same Wi-Fi network as your PC, or use USB Cable mode.";
 
@@ -2582,7 +2582,7 @@ pub fn global_on_physical_h264_avcc_frame(
         g.stage_progress = 100;
         g.stage_step = 4;
         g.stage_title = "Streaming AirPlay H.264".to_string();
-        g.stage_detail = "Menerima frame H.264 (AirPlay) 60fps.".to_string();
+        g.stage_detail = "正在接收 H.264 (AirPlay) 60fps 画面。".to_string();
         g.note = Some("Streaming AirPlay H.264 (60fps)".to_string());
         g.error = None;
         g.audio.screen_phase = "running".to_string();
@@ -2675,7 +2675,7 @@ pub fn set_hybrid_hid_available(session_gen: u64, available: bool) {
     g.hid_control_available = available;
     if !available && g.mirror_route == "hybrid_airplay_h264" {
         g.note = Some(
-            "Mode tampilan AirPlay H.264 aktif (kontrol sentuh tidak tersedia — aktifkan Developer Mode / hubungkan USB untuk kontrol)."
+            "已启用 AirPlay H.264 显示模式（不支持触控 — 如需控制请启用开发者模式 / 连接 USB）。"
                 .to_string(),
         );
     }
@@ -2775,8 +2775,8 @@ pub fn set_reconnecting_state(session_gen: u64, reconnecting: bool, attempt: u32
     g.reconnecting = reconnecting;
     if reconnecting {
         // Tahap 244 Pilar 2: Keep UI reconnect note strictly compact (1-line pill) — never dump raw IO errors.
-        g.note = Some(format!("Menyambung ulang ({attempt}/3)…"));
-        g.stage_title = "Menyambung ulang".to_string();
+        g.note = Some(format!("正在重新连接（{attempt}/3）…"));
+        g.stage_title = "正在重新连接".to_string();
         g.stage_detail = format!("Percobaan {attempt}/3...");
     } else {
         g.note = None;
@@ -2802,7 +2802,7 @@ pub fn global_on_physical_stream_error(session_gen: u64, err_msg: &str) {
         g.stage.clear();
         g.stage_progress = 0;
         g.stage_step = 0;
-        g.stage_title = "Koneksi stream terputus".to_string();
+        g.stage_title = "画面流连接已断开".to_string();
         g.stage_detail = clean_err;
         g.tunnel_active = false;
         g.audio.screen_phase = "error".to_string();
@@ -2925,9 +2925,9 @@ pub fn reset_airplay_to_waiting(session_gen: u64) {
             g.stage = "waiting_airplay".to_string();
             g.stage_progress = 20;
             g.stage_step = 2;
-            g.stage_title = "Menunggu Screen Mirroring iPhone".to_string();
+            g.stage_title = "等待 iPhone 屏幕镜像".to_string();
             g.stage_detail =
-                "Buka Control Center di iPhone → Screen Mirroring → pilih 'iPhone Link'"
+                "在 iPhone 上打开控制中心 → 屏幕镜像 → 选择“iPhone Link”"
                     .to_string();
             g.note = Some(g.stage_detail.clone());
             g.audio.screen_phase = "starting".to_string();
@@ -2975,8 +2975,8 @@ impl crate::airplay::AirPlaySink for MirrorAirPlaySink {
                         self.session_gen,
                         "waiting_frame",
                         75,
-                        "iPhone tersambung via AirPlay",
-                        "Menunggu frame pertama H.264 (AirPlay)...",
+                        "iPhone 已通过 AirPlay 连接",
+                        "正在等待首个 H.264 画面帧（AirPlay）...",
                     );
                 }
             }
@@ -3099,9 +3099,9 @@ pub fn start_airplay_mirror_session(
         g.stage = "waiting_airplay".to_string();
         g.stage_progress = 20;
         g.stage_step = 2;
-        g.stage_title = "Menunggu Screen Mirroring iPhone".to_string();
+        g.stage_title = "等待 iPhone 屏幕镜像".to_string();
         g.stage_detail =
-            "Buka Control Center di iPhone → Screen Mirroring → pilih 'iPhone Link'".to_string();
+            "在 iPhone 上打开控制中心 → 屏幕镜像 → 选择“iPhone Link”".to_string();
         g.note = Some(g.stage_detail.clone());
         g.audio.screen_transport = tr.to_string();
         g.audio.screen_phase = "starting".to_string();
@@ -3332,9 +3332,9 @@ fn global_start_screen_inner(
         g.stage = "connecting".to_string();
         g.stage_progress = 5;
         g.stage_step = 4;
-        g.stage_title = "Mulai stream".to_string();
-        g.stage_detail = "Menunggu frame pertama H.265/HEVC 60fps.".to_string();
-        g.note = Some("Menunggu frame video pertama...".to_string());
+        g.stage_title = "开始推流".to_string();
+        g.stage_detail = "正在等待首个 H.265/HEVC 60fps 画面帧。".to_string();
+        g.note = Some("正在等待首个视频帧...".to_string());
         g.audio.screen_phase = "starting".to_string();
         MIRROR_STREAM_ACTIVE.store(false, Ordering::SeqCst);
     } else {
@@ -3343,8 +3343,8 @@ fn global_start_screen_inner(
         g.stage = "streaming".to_string();
         g.stage_progress = 100;
         g.stage_step = 4;
-        g.stage_title = "Mulai stream".to_string();
-        g.stage_detail = "Menerima frame H.265/HEVC 60fps.".to_string();
+        g.stage_title = "开始推流".to_string();
+        g.stage_detail = "正在接收 H.265/HEVC 60fps 画面。".to_string();
         g.note = None;
         g.audio.screen_phase = "running".to_string();
         MIRROR_STREAM_ACTIVE.store(true, Ordering::SeqCst);
@@ -3373,7 +3373,7 @@ pub fn global_on_first_valid_frame(annex_b_nalu: Vec<u8>, is_keyframe: bool) -> 
         g.stage_progress = 100;
         g.stage_step = 4;
         g.stage_title = "Streaming live".to_string();
-        g.stage_detail = "Menerima frame H.265/HEVC 60fps.".to_string();
+        g.stage_detail = "正在接收 H.265/HEVC 60fps 画面。".to_string();
         g.note = None;
         g.error = None;
         g.audio.screen_phase = "running".to_string();
@@ -3518,7 +3518,7 @@ pub fn global_on_wifi_coredevice_error(raw_err: &str, lang_is_en: bool) -> Strin
         )
     } else {
         format!(
-            "Koneksi CoreDevice Wi-Fi gagal: {}. Pastikan iPhone menyala dan terhubung ke Wi-Fi yang sama dengan PC.",
+            "CoreDevice Wi-Fi 连接失败：{}。请确保 iPhone 已开机并连接到与电脑相同的 Wi-Fi。",
             device_error(raw_err)
         )
     };
@@ -3555,7 +3555,7 @@ pub fn global_set_screen_error(udid: Option<&str>, transport: &str, err_msg: &st
     g.error = Some(clean_err.clone());
     g.note = Some(clean_err.clone());
     g.stage_step = 0;
-    g.stage_title = "Koneksi gagal".to_string();
+    g.stage_title = "连接失败".to_string();
     g.stage_detail = clean_err;
     g.tunnel_active = false;
     g.audio.screen_phase = "error".to_string();

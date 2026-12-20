@@ -4,7 +4,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ======================================================================
-echo   iPhone Link - Creating Desktop and Start Menu Shortcuts
+echo   iPhone Link - 创建桌面和开始菜单快捷方式
 echo ======================================================================
 echo.
 
@@ -23,27 +23,27 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$scDesk.TargetPath = $target; " ^
   "$scDesk.WorkingDirectory = $currDir; " ^
   "$scDesk.IconLocation = $icon; " ^
-  "$scDesk.Description = 'iPhone Link - Native iPhone Mirroring and Control for Windows 11'; " ^
+  "$scDesk.Description = 'iPhone Link - Windows 原生 iPhone 投屏与控制'; " ^
   "$scDesk.Save(); " ^
-  "Write-Host '[OK] Desktop Shortcut created:' $deskLnk '->' $target -ForegroundColor Green; " ^
+  "Write-Host '[OK] 已创建桌面快捷方式:' $deskLnk '->' $target -ForegroundColor Green; " ^
   "$startLnk = Join-Path $startMenu 'iPhone Link.lnk'; " ^
   "$scStart = $ws.CreateShortcut($startLnk); " ^
   "$scStart.TargetPath = $target; " ^
   "$scStart.WorkingDirectory = $currDir; " ^
   "$scStart.IconLocation = $icon; " ^
-  "$scStart.Description = 'iPhone Link - Native iPhone Mirroring and Control for Windows 11'; " ^
+  "$scStart.Description = 'iPhone Link - Windows 原生 iPhone 投屏与控制'; " ^
   "$scStart.Save(); " ^
-  "Write-Host '[OK] Start Menu Shortcut created:' $startLnk '->' $target -ForegroundColor Green;"
+  "Write-Host '[OK] 已创建开始菜单快捷方式:' $startLnk '->' $target -ForegroundColor Green;"
 
 if %ERRORLEVEL% EQU 0 (
     echo.
     echo ======================================================================
-    echo   [BERHASIL] Shortcut "iPhone Link" dengan icon native telah dibuat
-    echo   di Desktop dan Start Menu Windows Anda!
+    echo   [成功] 已创建 "iPhone Link" 快捷方式（含原生图标）
+    echo   位于您的 Windows 桌面和开始菜单！
     echo ======================================================================
 ) else (
     echo.
-    echo [ERROR] Gagal membuat shortcut. Pastikan izin akses PowerShell aktif.
+    echo [错误] 创建快捷方式失败，请确认 PowerShell 访问权限正常。
 )
 
 echo.

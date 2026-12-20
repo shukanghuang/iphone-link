@@ -995,10 +995,10 @@ impl AirPlayServer {
     ) -> Result<Self, String> {
         let name = name.into();
         let listener = bind_tcp_reuseaddr(port)
-            .map_err(|e| format!("AirPlay RTSP bind port {port} gagal: {e}"))?;
+            .map_err(|e| format!("AirPlay RTSP 绑定端口 {port} 失败：{e}"))?;
         let actual_port = listener
             .local_addr()
-            .map_err(|e| format!("AirPlay local_addr gagal: {e}"))?
+            .map_err(|e| format!("AirPlay local_addr 失败：{e}"))?
             .port();
         let _ = listener.set_nonblocking(true);
 

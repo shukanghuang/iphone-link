@@ -128,13 +128,13 @@ pub fn classify_amfi_connect_or_reveal_error(err: &str) -> (&'static str, String
     {
         return (
             "device_locked_or_untrusted",
-            format!("Buka kunci layar iPhone lalu ketuk 'Percayai Komputer Ini' (Trust This Computer), kemudian klik Developer Mode lagi. ({err})"),
+            format!("请解锁 iPhone 屏幕并轻点“信任此电脑”（Trust This Computer），然后再次点击“开发者模式”。（{err}）"),
             format!("Unlock your iPhone screen and tap 'Trust This Computer', then click Developer Mode again. ({err})"),
         );
     }
     (
         "amfi_error",
-        format!("Pastikan iPhone tersambung lewat kabel USB, layar terbuka kuncinya, & telah mengetuk Trust This Computer. ({err})"),
+        format!("请确保 iPhone 已通过 USB 数据线连接、屏幕已解锁，并已轻点“信任此电脑”。（{err}）"),
         format!("Make sure your iPhone is connected via USB cable, unlocked, and Trust This Computer was accepted. ({err})"),
     )
 }
@@ -296,14 +296,14 @@ pub fn resolve_developer_mode_for_diagnostics(
                     Some(true),
                     "enabled",
                     "Enabled (Active)",
-                    "Aktif (Enabled)",
+                    "已启用（生效中）",
                 );
             } else {
                 return (
                     Some(false),
                     "disabled",
                     "Disabled (Click Unlock)",
-                    "Nonaktif (Klik Unlock)",
+                    "未启用（点击“解锁”）",
                 );
             }
         }
@@ -320,14 +320,14 @@ pub fn resolve_developer_mode_for_diagnostics(
                     Some(true),
                     "enabled",
                     "Enabled (Active)",
-                    "Aktif (Enabled)",
+                    "已启用（生效中）",
                 )
             } else {
                 (
                     Some(false),
                     "disabled",
                     "Disabled (Click Unlock)",
-                    "Nonaktif (Klik Unlock)",
+                    "未启用（点击“解锁”）",
                 )
             };
         }
@@ -337,7 +337,7 @@ pub fn resolve_developer_mode_for_diagnostics(
         None,
         "disconnected",
         "Connect iPhone via USB",
-        "Hubungkan iPhone via USB",
+        "请通过 USB 连接 iPhone",
     )
 }
 
@@ -366,7 +366,7 @@ pub fn unlock_developer_mode_menu(
                 developer_mode_status: "disconnected".to_string(),
                 status_code: "usb_required".to_string(),
                 error: Some("No USB iPhone connected (Developer Mode requires USB cable)".to_string()),
-                message_id: "Hubungkan iPhone menggunakan kabel data USB terlebih dahulu (Unlock Developer Mode hanya berjalan via USB, bukan Wi-Fi), buka kunci layar, dan ketuk Trust This Computer.".to_string(),
+                message_id: "请先用 USB 数据线连接 iPhone（解锁开发者模式必须使用 USB，不能用 Wi-Fi），解锁屏幕，然后点击“信任此电脑”。".to_string(),
                 message_en: "Connect your iPhone with a USB data cable first (Unlock Developer Mode requires USB, not Wi-Fi), unlock the screen, and tap Trust This Computer.".to_string(),
             });
         }
@@ -468,19 +468,19 @@ pub fn unlock_developer_mode_menu(
         let (status_code, msg_id, msg_en) = if dev_enabled {
             (
                 "already_enabled",
-                "Developer Mode sudah aktif di iPhone Anda. Siap langsung melakukan mirroring.",
+                "你的 iPhone 已启用开发者模式，可以直接开始镜像。",
                 "Developer Mode is already enabled on your iPhone. Ready to start mirroring.",
             )
         } else if arm_enable && enable_ok {
             (
                 "revealed_prompt_reboot",
-                "Berhasil! Perintah Developer Mode terkirim — periksa layar iPhone untuk restart & konfirmasi Nyalakan (Turn On), atau buka Settings -> Privacy & Security -> Developer Mode.",
+                "成功！开发者模式指令已发送 — 请查看 iPhone 屏幕，确认重启并启用（Turn On），或打开 设置 -> 隐私与安全性 -> 开发者模式。",
                 "Success! Developer Mode prompt sent — restart your iPhone and tap Turn On when prompted, or open Settings -> Privacy & Security -> Developer Mode.",
             )
         } else {
             (
                 "revealed_passcode_manual",
-                "Berhasil! Menu Developer Mode telah dimunculkan di iPhone Anda (jika Passcode aktif, aktifkan manual): buka Settings -> Privacy & Security -> Developer Mode (paling bawah) -> Nyalakan -> Restart iPhone.",
+                "成功！已在 iPhone 上显示开发者模式菜单（如已设置密码锁屏，请手动开启）：打开 设置 -> 隐私与安全性 -> 开发者模式（最底部）-> 开启 -> 重启 iPhone。",
                 "Success! Developer Mode menu is now visible on your iPhone. Open Settings -> Privacy & Security -> Developer Mode -> Turn On -> Restart iPhone.",
             )
         };
@@ -664,7 +664,7 @@ mod tests {
             resolve_developer_mode_for_diagnostics(None, false, false, false);
         assert_eq!(st_disc, "disconnected");
         assert_eq!(lbl_en, "Connect iPhone via USB");
-        assert_eq!(lbl_id, "Hubungkan iPhone via USB");
+        assert_eq!(lbl_id, "请通过 USB 连接 iPhone");
 
         // Connected USB check never yields None/'-' even when offline
         clear_devmode_cache(None);

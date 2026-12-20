@@ -31,4 +31,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://kelvindaniyar.github.io/iphone-link/sitemap.xml
+Sitemap: https://shukanghuang.github.io/iphone-link/sitemap.xml

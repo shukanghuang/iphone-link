@@ -2916,7 +2916,7 @@ mod tests {
         }
         assert!(st_run.contains(r#""phase":"running""#), "st_run={st_run}");
         assert!(
-            !st_run.contains("Menunggu frame pertama"),
+            !st_run.contains("正在等待首帧"),
             "Running AirPlay note MUST NOT stay stale: {st_run}"
         );
         assert!(st_run.contains("Streaming AirPlay H.264 (60fps)"), "st_run={st_run}");

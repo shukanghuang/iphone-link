@@ -299,15 +299,15 @@ mod tests {
         let modern_udid = "00008101-0011223344556677";
         let legacy_udid = "0123456789abcdef0123456789abcdef01234567";
 
-        let s_id = format!("iPhone USB {modern_udid} tidak ditemukan di usbmuxd.");
+        let s_id = format!("在 usbmuxd 中未找到 iPhone USB {modern_udid}。");
         let c_id = sanitize_ui_no_raw_udid(&s_id);
         assert!(!c_id.contains(modern_udid), "raw modern UDID leaked: {c_id}");
-        assert_eq!(c_id, "iPhone USB tidak ditemukan di usbmuxd.");
+        assert_eq!(c_id, "在 usbmuxd 中未找到 iPhone USB。");
 
-        let s_pf = format!("PairingFile Lockdown untuk {modern_udid} tidak ditemukan.");
+        let s_pf = format!("未找到 {modern_udid} 的 PairingFile Lockdown。");
         let c_pf = sanitize_ui_no_raw_udid(&s_pf);
         assert!(!c_pf.contains(modern_udid), "raw modern UDID leaked: {c_pf}");
-        assert_eq!(c_pf, "PairingFile Lockdown untuk iPhone tidak ditemukan.");
+        assert_eq!(c_pf, "未找到 iPhone 的 PairingFile Lockdown。");
 
         let s_leg = format!("USB device {legacy_udid} on 198.51.100.55 (iPhone 12) not found");
         let c_leg = sanitize_ui_no_raw_udid(&s_leg);

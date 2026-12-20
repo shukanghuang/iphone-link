@@ -27,10 +27,10 @@ if exist "%~dp0iPhone Link.exe" (
 :: 3. First-Time Automatic Setup (Runs only once when extracted in a new folder)
 title iPhone Link - First-Time Automatic Setup
 echo ==============================================================
-echo   iPhone Link - First-Time Automatic Setup (Hanya 1x Saja)
+echo   iPhone Link - 首次自动配置（仅需一次）
 echo ==============================================================
 echo.
-echo [1/3] Memeriksa instalasi Python di Windows...
+echo [1/3] 正在检查 Windows 上的 Python 环境...
 
 set "SYS_PY="
 for %%M in (3.12 3.11 3.13 3.10) do (
@@ -63,16 +63,16 @@ if not defined SYS_PY (
 
 if not defined SYS_PY goto :NO_PYTHON_FOUND
 
-echo       [OK] Python terdeteksi siap digunakan (!SYS_PY!).
+echo       [OK] 已检测到可用的 Python (!SYS_PY!).
 echo.
-echo [2/3] Membuat virtual environment lokal (venv)...
+echo [2/3] 正在创建本地虚拟环境 (venv)...
 if not exist "%~dp0venv\Scripts\python.exe" (
     !SYS_PY! -m venv "%~dp0venv"
     if !ERRORLEVEL! NEQ 0 goto :SETUP_FAILED
 )
-echo       [OK] Virtual environment siap.
+echo       [OK] 虚拟环境已就绪。
 echo.
-echo [3/3] Menginstal komponen pywebview ^& pymobiledevice3... (Mohon tunggu 1-2 menit)
+echo [3/3] 正在安装 pywebview 与 pymobiledevice3 组件...（请等待 1-2 分钟）
 if exist "%~dp0handset\_bootstrap_shims.py" (
     "%~dp0venv\Scripts\python.exe" "%~dp0handset\_bootstrap_shims.py" >nul 2>&1
 )
@@ -85,24 +85,24 @@ if !ERRORLEVEL! NEQ 0 goto :SETUP_FAILED
 
 echo.
 echo ==============================================================
-echo   [SUKSES] Setup selesai! Membuka iPhone Link sekarang...
+echo   [成功] 配置完成！正在打开 iPhone Link...
 echo ==============================================================
 goto :LAUNCH_VENV_SILENT
 
 :NO_PYTHON_FOUND
 echo.
-echo [PERINGATAN] Python 3.12 belum terinstal di PC Windows ini.
-echo iPhone Link Portable membutuhkan Python 3.12 untuk setup awal,
-echo ATAU unduh paket "Standalone EXE" tanpa Python di GitHub Releases.
+echo [提示] 此 Windows 电脑尚未安装 Python 3.12。
+echo iPhone Link 便携版首次配置需要 Python 3.12，
+echo 或从 GitHub Releases 下载无需 Python 的独立 EXE 版本。
 echo.
-set /p INSTALL_PY="Instal Python 3.12 otomatis sekarang via Windows Winget? (Y/N): "
+set /p INSTALL_PY="是否立即通过 Windows Winget 自动安装 Python 3.12？(Y/N): "
 if /i "!INSTALL_PY!"=="Y" (
     echo.
-    echo Mengunduh dan menginstal Python 3.12 via winget...
+    echo 正在通过 winget 下载并安装 Python 3.12...
     winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements
     if exist "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" (
         echo.
-        echo [OK] Python 3.12 berhasil diinstal! Melanjutkan setup venv...
+        echo [OK] Python 3.12 安装成功！继续配置 venv...
         if exist "%~dp0venv" rmdir /s /q "%~dp0venv"
         "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" -m venv "%~dp0venv"
         "%~dp0venv\Scripts\python.exe" -m pip install --upgrade pip --quiet
@@ -112,7 +112,7 @@ if /i "!INSTALL_PY!"=="Y" (
     )
 )
 echo.
-echo Silakan buka ulang "iPhone Link.bat" setelah Python selesai terinstal.
+echo Python 安装完成后，请重新运行 “iPhone Link.bat”。
 pause
 endlocal
 exit /b 1
@@ -120,9 +120,9 @@ exit /b 1
 :SETUP_FAILED
 echo.
 echo ==============================================================
-echo   [ERROR] Gagal menginstal komponen yang dibutuhkan.
-echo   Pastikan koneksi internet aktif (dan Python 3.12 tersedia),
-echo   lalu jalankan ulang "iPhone Link.bat".
+echo   [错误] 安装所需组件失败。
+echo   请确认网络连接正常（并且 Python 3.12 可用），
+echo   然后重新运行 “iPhone Link.bat”。
 echo ==============================================================
 echo.
 pause

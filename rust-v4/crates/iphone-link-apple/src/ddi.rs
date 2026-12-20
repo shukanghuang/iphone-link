@@ -88,7 +88,7 @@ pub fn cache_dir(kind: Kind) -> Result<PathBuf, String> {
             .join("ddi")
             .join(kind.folder()));
     }
-    Err("LOCALAPPDATA / USERPROFILE tidak tersedia untuk menyimpan cache DDI.".into())
+    Err("LOCALAPPDATA / USERPROFILE 不可用，无法保存 DDI 缓存。".into())
 }
 
 /// Candidate directories checked for DDI assets in strict priority order (first match wins):
@@ -188,14 +188,14 @@ where
 {
     let dirs = search_dirs(kind);
     if let Some(existing) = find_valid(kind, &dirs) {
-        on_progress(70, "Komponen Developer Disk Image sudah tersedia secara lokal.");
+        on_progress(70, "Developer Disk Image 组件已在本地可用。");
         return Ok(existing);
     }
 
     let target_dir = cache_dir(kind)?;
     std::fs::create_dir_all(&target_dir).map_err(|e| {
         format!(
-            "Gagal membuat folder cache DDI ({}): {e}",
+            "创建 DDI 缓存文件夹（{}）失败：{e}",
             target_dir.display()
         )
     })?;
@@ -219,7 +219,7 @@ where
             let pct = 10u8 + (((idx + 1) * 60) / total_files) as u8;
             on_progress(
                 pct.min(70),
-                &format!("Memverifikasi komponen {} ({}/{})...", filename, idx + 1, total_files),
+                &format!("正在校验组件 {}（{}/{}）...", filename, idx + 1, total_files),
             );
             continue;
         }
@@ -230,7 +230,7 @@ where
         on_progress(
             slice_start,
             &format!(
-                "Menyiapkan komponen iOS 27 (pertama kali) - mengunduh {} ({}/{})...",
+                "正在准备 iOS 27 组件（首次）— 下载 {}（{}/{}）...",
                 filename,
                 idx + 1,
                 total_files
@@ -260,11 +260,11 @@ where
                 let msg = if let Some(total) = total_opt.filter(|&t| t > 0) {
                     let tot_mb = total as f64 / (1024.0 * 1024.0);
                     format!(
-                        "Mengunduh {} ({:.1}/{:.1} MB)...",
+                        "正在下载 {}（{:.1}/{:.1} MB）...",
                         filename, mb, tot_mb
                     )
                 } else {
-                    format!("Mengunduh {} ({:.1} MB)...", filename, mb)
+                    format!("正在下载 {}（{:.1} MB）...", filename, mb)
                 };
                 on_progress(sub_pct, &msg);
             },
@@ -272,7 +272,7 @@ where
 
         if let Err(err) = dl_res {
             return Err(format!(
-                "Gagal mengunduh {} (butuh internet 1x untuk penyiapan pertama iPhone). Pastikan PC terhubung ke internet lalu coba lagi. / Failed to download {} (1x internet connection required for first-time setup). Detail: {}",
+                "下载 {} 失败（首次设置 iPhone 需要联网一次）。请确保电脑已连接互联网后重试。 / Failed to download {} (1x internet connection required for first-time setup). Detail: {}",
                 kind.label_id(),
                 filename,
                 err
@@ -287,7 +287,7 @@ where
             if !valid_manifest {
                 let _ = std::fs::remove_file(&dest);
                 return Err(format!(
-                    "Berkas BuildManifest.plist yang diunduh dari {url} tidak valid."
+                    "从 {url} 下载的 BuildManifest.plist 文件无效。"
                 ));
             }
         }
@@ -295,12 +295,12 @@ where
 
     if !is_valid_ddi_dir(kind, &target_dir) {
         return Err(format!(
-            "Verifikasi akhir cache DDI gagal di {}.",
+            "DDI 缓存最终校验失败（位置：{}）。",
             target_dir.display()
         ));
     }
 
-    on_progress(70, "Komponen Developer Disk Image siap dipasang ke iPhone.");
+    on_progress(70, "Developer Disk Image 组件已准备好安装到 iPhone。");
     Ok(target_dir)
 }
 

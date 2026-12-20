@@ -3204,10 +3204,10 @@ pub async fn connect_real_apple_rp_wifi_tunnel(
     let record = crate::wifi::find_record(udid)
         .or_else(|| crate::wifi::all_records().into_iter().next())
         .ok_or_else(|| {
-            "Record RemotePairing Wi-Fi (remote_<udid>.plist) belum ditemukan; colokkan kabel USB sekali lalu klik 'Atur Wi-Fi'.".to_string()
+            "未找到 Wi-Fi RemotePairing 记录（remote_<udid>.plist）；请用 USB 数据线连接一次并点击“设置 Wi-Fi”。".to_string()
         })?;
     if record.private_key.len() != 32 {
-        return Err("Record private_key Ed25519 tidak valid (bukan 32 byte).".into());
+        return Err("Ed25519 private_key 记录无效（不是 32 字节）。".into());
     }
     let mut ed_seed = [0u8; 32];
     ed_seed.copy_from_slice(&record.private_key);
@@ -3244,7 +3244,7 @@ pub async fn connect_real_apple_rp_wifi_tunnel(
         cached_ip
     };
 
-    let mut last_err = String::from("Perangkat iPhone tidak ditemukan di Wi-Fi (_remotepairing._tcp.local.).");
+    let mut last_err = String::from("在 Wi-Fi（_remotepairing._tcp.local.）中未找到 iPhone 设备。");
 
     // Step 2 & 3 (Tahap 244/250 Pilar 2): Fast `< 2.5s` 3-Round Resilient Connect Loop —
     // fresh 0/120/360 ms mDNS with instant `alt_irk` early-break, skip stale `cached_port`
@@ -3536,7 +3536,7 @@ async fn connect_real_rp_single(
     let m4_raw = b64_decode(m4_b64).ok_or("M4 base64 invalid")?;
     let m4_tlv = tlv8_decode(&m4_raw);
     if let Some(err_b) = m4_tlv.get(&0x07) {
-        return Err(format!("Pair-Verify M4 rejected (code {err_b:02X?}); jalankan 'Atur Wi-Fi' sekali via USB."));
+        return Err(format!("Pair-Verify M4 被拒绝（代码 {err_b:02X?}）；请先通过 USB 执行一次“设置 Wi-Fi”。"));
     }
 
     // Step 4: Encrypted `createListener` (`transportProtocolType = "tcp"`)

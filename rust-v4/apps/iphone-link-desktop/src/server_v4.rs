@@ -80,7 +80,7 @@ pub static LATEST_SHORTCUT_URL_CACHE: Mutex<(String, u64)> = Mutex::new((String:
 pub static DEBUG_METRICS_HISTORY: Mutex<Vec<String>> = Mutex::new(Vec::new());
 pub const STANDALONE_INPROCESS_ONLY: bool = true;
 pub const INPROCESS_ROUTE_COUNT: usize = 50;
-pub const APP_VERSION_V5: &str = "5.1.0";
+pub const APP_VERSION_V5: &str = "5.2.0";
 pub const APP_EDITION_V5: &str = "100% Pure Native Rust (Zero Python & Zero PowerShell)";
 
 // Compile-time Zero-I/O Embedded Web & Icon Assets (Tahap 232)
@@ -2326,7 +2326,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
         if (!initData || typeof initData !== 'object') return;
         try {
             window.__v4BootSettings = Object.assign({}, window.__v4BootSettings || {}, initData);
-            var lang = (initData.language === 'en') ? 'en' : 'id';
+            var lang = (initData.language === 'en') ? 'en' : 'zh';
             window.__v4CurrentLang = lang;
             localStorage.setItem('iphone_link_lang', lang);
             localStorage.setItem('iphone_link_language', lang);
@@ -2541,7 +2541,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
 
             var resolvedBtn = null;
             if (group.id === 'language-toggle-group') {
-                var authLang = window.__v4CurrentLang || document.documentElement.getAttribute('data-lang') || localStorage.getItem('iphone_link_language') || localStorage.getItem('iphone_link_lang') || 'id';
+                var authLang = window.__v4CurrentLang || document.documentElement.getAttribute('data-lang') || localStorage.getItem('iphone_link_language') || localStorage.getItem('iphone_link_lang') || 'zh';
                 resolvedBtn = buttons.find(function(b) { return b.getAttribute('data-lang') === authLang; });
             } else if (group.querySelector('[data-theme-choice]')) {
                 var th = localStorage.getItem('pane-theme') || bs.theme;
@@ -2776,7 +2776,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                 var ctx = (this && this.nodeType === 9) ? this : document;
                 if (sel === '#btn-reset-size' || sel === '#btn-reset-window-size') return origProtoQS.call(ctx, '#btn-reset-window-size') || origProtoQS.call(ctx, sel);
                 if (sel === '#lang-en') return origProtoQS.call(ctx, '#btn-lang-en') || origProtoQS.call(ctx, '[data-lang="en"]') || origProtoQS.call(ctx, sel);
-                if (sel === '#lang-id') return origProtoQS.call(ctx, '#btn-lang-id') || origProtoQS.call(ctx, '[data-lang="id"]') || origProtoQS.call(ctx, sel);
+                if (sel === '#lang-zh' || sel === '#lang-id') return origProtoQS.call(ctx, '#btn-lang-zh') || origProtoQS.call(ctx, '#btn-lang-id') || origProtoQS.call(ctx, '[data-lang="zh"]') || origProtoQS.call(ctx, sel);
                 if (sel === '#fit-autofit') return origProtoQS.call(ctx, '[data-fit-choice="autofit"]') || origProtoQS.call(ctx, sel);
                 if (sel === '#fit-fill') return origProtoQS.call(ctx, '[data-fit-choice="fill"]') || origProtoQS.call(ctx, sel);
                 if (sel === '#fit-contain') return origProtoQS.call(ctx, '[data-fit-choice="contain"]') || origProtoQS.call(ctx, sel);
@@ -2798,7 +2798,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                 var ctx = (this && this.nodeType === 9) ? this : document;
                 if (id === 'btn-reset-size' || id === 'btn-reset-window-size') return origProtoGEBI.call(ctx, 'btn-reset-window-size') || origProtoGEBI.call(ctx, id);
                 if (id === 'lang-en') return origProtoGEBI.call(ctx, 'btn-lang-en') || origProtoGEBI.call(ctx, id);
-                if (id === 'lang-id') return origProtoGEBI.call(ctx, 'btn-lang-id') || origProtoGEBI.call(ctx, id);
+                if (id === 'lang-zh' || id === 'lang-id') return origProtoGEBI.call(ctx, 'btn-lang-zh') || origProtoGEBI.call(ctx, 'btn-lang-id') || origProtoGEBI.call(ctx, id);
                 if (id === 'fit-autofit') return ctx.querySelector('[data-fit-choice="autofit"]') || origProtoGEBI.call(ctx, id);
                 if (id === 'fit-fill') return ctx.querySelector('[data-fit-choice="fill"]') || origProtoGEBI.call(ctx, id);
                 if (id === 'fit-contain') return ctx.querySelector('[data-fit-choice="contain"]') || origProtoGEBI.call(ctx, id);
@@ -2851,17 +2851,17 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
 
     window.__v4ShowMainHevcBanner = function(codec) {
         var existing = document.getElementById('v4-hevc-install-banner');
-        var isId = (window.__v4CurrentLang || 'id') === 'id';
+        var isZh = (window.__v4CurrentLang || 'zh') !== 'en';
         if (!existing) {
             existing = document.createElement('div');
             existing.id = 'v4-hevc-install-banner';
             existing.style.cssText = 'position:fixed;left:16px;right:16px;bottom:58px;z-index:99999;padding:12px 14px;border-radius:14px;background:rgba(15,23,42,0.88);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,0.45);color:#f8fafc;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 28px rgba(0,0,0,0.42);font-size:12px;';
             document.body.appendChild(existing);
         }
-        var msg = isId
-            ? 'Windows Anda belum memiliki Microsoft HEVC Video Extensions untuk mendekode video iPhone.'
+        var msg = isZh
+            ? '你的 Windows 电脑缺少 Microsoft HEVC 视频扩展，无法解码 iPhone 视频流。'
             : 'Your Windows PC is missing Microsoft HEVC Video Extensions to decode the iPhone video stream.';
-        var btnLabel = isId ? 'Pasang Codec Video HEVC (1-Klik)' : 'Install HEVC Video Codec (1-Click)';
+        var btnLabel = isZh ? '一键安装 HEVC 视频编解码器' : 'Install HEVC Video Codec (1-Click)';
         existing.innerHTML = '';
         var p = document.createElement('div');
         p.textContent = msg + (codec ? ' (' + codec + ')' : '');
@@ -2875,14 +2875,14 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
         btn.style.cssText = 'flex:1;padding:7px 12px;border-radius:9px;border:none;background:#0A84FF;color:#ffffff;font-weight:600;cursor:pointer;font-size:12px;';
         btn.onclick = function() {
             btn.disabled = true;
-            btn.textContent = isId ? 'Memasang HEVC Codec...' : 'Installing HEVC Codec...';
+            btn.textContent = isZh ? '正在安装 HEVC 编解码器...' : 'Installing HEVC Codec...';
             fetch('/api/system/install_hevc', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: '{}'
             }).then(function(r) { return r.json(); }).then(function(res) {
                 if (res && res.installed) {
-                    btn.textContent = isId ? 'Terpasang! Memuat ulang stream...' : 'Installed! Reloading stream...';
+                    btn.textContent = isZh ? '已安装！正在重新加载视频流...' : 'Installed! Reloading stream...';
                     setTimeout(function() {
                         try { existing.remove(); } catch (_) {}
                         var mf = document.getElementById('screen-view');
@@ -2896,15 +2896,15 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                         body: JSON.stringify({ target: target })
                     }).catch(function() {});
                     btn.disabled = false;
-                    btn.textContent = isId
-                        ? 'Muat Ulang Stream (Setelah Pasang)'
+                    btn.textContent = isZh
+                        ? '重新加载视频流（安装后）'
                         : 'Reload Stream (After Install)';
                     p.textContent = (res && res.mediaFeaturePackMissing)
-                        ? (isId
-                            ? 'Pengaturan Optional Features dibuka. Pasang Media Feature Pack lalu restart PC.'
+                        ? (isZh
+                            ? '已打开 Windows“可选功能”设置。请安装 Media Feature Pack 后重启电脑。'
                             : 'Windows Optional Features opened. Install Media Feature Pack then restart PC.')
-                        : (isId
-                            ? 'Microsoft Store dibuka (HEVC OEM Gratis). Setelah terpasang, klik tombol di bawah untuk muat ulang stream.'
+                        : (isZh
+                            ? '已打开 Microsoft Store（免费 OEM HEVC）。安装完成后，请点击下方按钮重新加载视频流。'
                             : 'Microsoft Store opened (Free OEM HEVC). Once installed, click below to reload the stream.');
                     btn.onclick = function() {
                         try { existing.remove(); } catch (_) {}
@@ -3136,11 +3136,11 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             function isBtnLit(el) {
                 return Boolean(el && (el.classList.contains('is-active') || el.classList.contains('active') || el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-checked') === 'true'));
             }
-            var langIdEl = document.getElementById('btn-lang-id');
+            var langIdEl = document.getElementById('btn-lang-zh') || document.getElementById('btn-lang-id');
             var langEnEl = document.getElementById('btn-lang-en');
             var activeLangId = isBtnLit(langIdEl);
             var activeLangEn = isBtnLit(langEnEl);
-            var domLangNow = activeLangEn && !activeLangId ? 'en' : ((activeLangId && !activeLangEn) ? 'id' : (window.__v4CurrentLang || document.documentElement.getAttribute('data-lang') || ''));
+            var domLangNow = activeLangEn && !activeLangId ? 'en' : ((activeLangId && !activeLangEn) ? 'zh' : (window.__v4CurrentLang || document.documentElement.getAttribute('data-lang') || ''));
             var drawerTitleEl = document.querySelector('.drawer-title');
             var drawerTitleTextNow = drawerTitleEl ? drawerTitleEl.textContent.trim() : '';
             var showScreenEl = document.getElementById('show-screen');
@@ -4002,8 +4002,8 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
     function syncVersionLabels() {
         try {
             var updVer = document.getElementById('update-current-version');
-            if (updVer && updVer.textContent.trim() !== 'iPhone Link v5.1.0') {
-                updVer.textContent = 'iPhone Link v5.1.0';
+            if (updVer && updVer.textContent.trim() !== 'iPhone Link v5.2.0') {
+                updVer.textContent = 'iPhone Link v5.2.0';
             }
             var credName = document.querySelector('.credit-app-name');
             if (credName && credName.textContent.trim() !== 'iPhone Link v5.1') {
@@ -4015,7 +4015,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
     function ensureUpdaterCardExistsInDom() {
         try {
             var card = document.getElementById('card-updater');
-            var langNow = (window.__v4CurrentLang === 'en' || document.documentElement.getAttribute('data-lang') === 'en') ? 'en' : 'id';
+            var langNow = (window.__v4CurrentLang === 'en' || document.documentElement.getAttribute('data-lang') === 'en') ? 'en' : 'zh';
             var isEn = (langNow === 'en');
             if (!card) {
                 var drawerBody = document.querySelector('#control-pane .drawer-content')
@@ -4036,7 +4036,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                     '    <div class="update-icon-badge" aria-hidden="true">',
                     '      <svg class="fluent-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>',
                     '    </div>',
-                    '    <span class="update-card-title" data-i18n="updater.title">' + (isEn ? 'SOFTWARE UPDATE' : 'PEMBARUAN PERANGKAT LUNAK') + '</span>',
+                    '    <span class="update-card-title" data-i18n="updater.title">' + (isEn ? 'SOFTWARE UPDATE' : '软件更新') + '</span>',
                     '  </div>',
                     '  <div class="update-header-actions">',
                     '    <button type="button" class="update-icon-btn" id="btn-update-info" title="Update info" aria-label="Update info" aria-expanded="false">',
@@ -4051,21 +4051,21 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                     '  <p data-i18n="updater.info"></p>',
                     '</div>',
                     '<div class="update-card-body" id="update-card-body">',
-                    '  <div class="update-version-label" id="update-current-version">iPhone Link v5.1.0</div>',
+                    '  <div class="update-version-label" id="update-current-version">iPhone Link v5.2.0</div>',
                     '  <div class="update-row">',
-                    '    <span class="update-row-label" data-i18n="updater.auto_check">' + (isEn ? 'Check automatically on startup' : 'Cek pembaruan otomatis saat dibuka') + '</span>',
+                    '    <span class="update-row-label" data-i18n="updater.auto_check">' + (isEn ? 'Check automatically on startup' : '启动时自动检查更新') + '</span>',
                     '    <button type="button" class="toggle-switch is-active" id="toggle-auto-update-check" role="switch" aria-checked="true" aria-label="Auto check updates"><span class="toggle-switch-thumb"></span></button>',
                     '  </div>',
                     '  <div class="update-row">',
-                    '    <span class="update-row-label" data-i18n="updater.channel">' + (isEn ? 'Channel' : 'Saluran Pembaruan') + '</span>',
+                    '    <span class="update-row-label" data-i18n="updater.channel">' + (isEn ? 'Channel' : '更新通道') + '</span>',
                     '    <div class="segmented segmented-channel" id="update-channel-group" role="radiogroup" aria-label="Update Channel">',
-                    '      <button type="button" class="seg is-active" id="btn-channel-stable" data-channel="stable" role="radio" aria-checked="true"><span class="btn-label" data-i18n="updater.stable">' + (isEn ? 'Stable' : 'Stabil') + '</span></button>',
+                    '      <button type="button" class="seg is-active" id="btn-channel-stable" data-channel="stable" role="radio" aria-checked="true"><span class="btn-label" data-i18n="updater.stable">' + (isEn ? 'Stable' : '稳定版') + '</span></button>',
                     '      <button type="button" class="seg" id="btn-channel-beta" data-channel="beta" role="radio" aria-checked="false"><span class="btn-label" data-i18n="updater.beta">Beta</span></button>',
                     '    </div>',
                     '  </div>',
-                    '  <div class="update-status-row"><p class="update-status-text" id="update-status-text" data-i18n="updater.status_up_to_date">' + (isEn ? 'iPhone Link is up to date.' : 'iPhone Link sudah versi terbaru.') + '</p></div>',
+                    '  <div class="update-status-row"><p class="update-status-text" id="update-status-text" data-i18n="updater.status_up_to_date">' + (isEn ? 'iPhone Link is up to date.' : 'iPhone Link 已是最新版本。') + '</p></div>',
                     '  <div class="update-progress-wrap" id="update-progress-wrap" hidden><div class="update-progress-bar"><div class="update-progress-fill" id="update-progress-fill" style="width: 0%;"></div></div><div class="update-progress-label" id="update-progress-label">0%</div></div>',
-                    '  <div class="update-action-row"><button type="button" class="ctl ctl-accent update-action-btn" id="btn-check-update"><span class="btn-label" data-i18n="updater.check_btn">' + (isEn ? 'Check for updates' : 'Periksa Pembaruan') + '</span></button></div>',
+                    '  <div class="update-action-row"><button type="button" class="ctl ctl-accent update-action-btn" id="btn-check-update"><span class="btn-label" data-i18n="updater.check_btn">' + (isEn ? 'Check for updates' : '检查更新') + '</span></button></div>',
                     '</div>'
                 ].join('');
 
@@ -4130,7 +4130,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                     bChk.addEventListener('click', function() {
                         var stEl = document.getElementById('update-status-text');
                         var curEn = (window.__v4CurrentLang === 'en');
-                        if (stEl) stEl.textContent = curEn ? 'Checking for updates...' : 'Memeriksa pembaruan...';
+                        if (stEl) stEl.textContent = curEn ? 'Checking for updates...' : '正在检查更新...';
                         var ch = (bBe && bBe.classList.contains('is-active')) ? 'beta' : 'stable';
                         postApi('/api/update/check', { channel: ch });
                     });
@@ -4150,27 +4150,27 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             var isEn = (lang === 'en');
             var drawerTitle = document.querySelector('.drawer-title');
             if (drawerTitle) {
-                var nextTitle = isEn ? 'Settings & Controls' : 'Pengaturan & Kontrol';
+                var nextTitle = isEn ? 'Settings & Controls' : '设置与控制';
                 if (drawerTitle.textContent !== nextTitle) drawerTitle.textContent = nextTitle;
             }
             var updTitle = document.querySelector('#card-updater .update-card-title');
             if (updTitle) {
-                var nextUpdTitle = isEn ? 'SOFTWARE UPDATE' : 'PEMBARUAN PERANGKAT LUNAK';
+                var nextUpdTitle = isEn ? 'SOFTWARE UPDATE' : '软件更新';
                 if (updTitle.textContent.trim() !== nextUpdTitle) updTitle.textContent = nextUpdTitle;
             }
             var updAutoLbl = document.querySelector('#card-updater [data-i18n="updater.auto_check"]');
             if (updAutoLbl) {
-                var nextAutoLbl = isEn ? 'Check automatically on startup' : 'Cek pembaruan otomatis saat dibuka';
+                var nextAutoLbl = isEn ? 'Check automatically on startup' : '启动时自动检查更新';
                 if (updAutoLbl.textContent.trim() !== nextAutoLbl) updAutoLbl.textContent = nextAutoLbl;
             }
             var updChLbl = document.querySelector('#card-updater [data-i18n="updater.channel"]');
             if (updChLbl) {
-                var nextChLbl = isEn ? 'Channel' : 'Saluran Pembaruan';
+                var nextChLbl = isEn ? 'Channel' : '更新通道';
                 if (updChLbl.textContent.trim() !== nextChLbl) updChLbl.textContent = nextChLbl;
             }
             var updStLbl = document.querySelector('#btn-channel-stable .btn-label') || document.getElementById('btn-channel-stable');
             if (updStLbl) {
-                var nextStLbl = isEn ? 'Stable' : 'Stabil';
+                var nextStLbl = isEn ? 'Stable' : '稳定版';
                 if (updStLbl.textContent.trim() !== nextStLbl) updStLbl.textContent = nextStLbl;
             }
             var updBeLbl = document.querySelector('#btn-channel-beta .btn-label') || document.getElementById('btn-channel-beta');
@@ -4181,29 +4181,29 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             if (updInfoP) {
                 var nextInfoP = isEn
                     ? 'Checks for new GitHub releases, downloads the installer, verifies SHA-256 integrity, and updates smoothly while keeping your settings.'
-                    : 'Memeriksa rilis baru di GitHub, mengunduh berkas instalasi, memverifikasi integritas SHA-256, dan memperbarui aplikasi tanpa menghapus pengaturan Anda.';
+                    : '检查 GitHub 上的新版本，下载安装包，校验 SHA-256 完整性，并在保留你的设置的同时完成更新。';
                 if (updInfoP.textContent.trim() !== nextInfoP) updInfoP.textContent = nextInfoP;
             }
             var updStatusEl = document.getElementById('update-status-text');
             if (updStatusEl) {
                 var curUpdStatus = updStatusEl.textContent.trim();
-                if (!curUpdStatus || curUpdStatus === 'iPhone Link is up to date.' || curUpdStatus === 'iPhone Link sudah versi terbaru.') {
-                    var targetUpdStatus = isEn ? 'iPhone Link is up to date.' : 'iPhone Link sudah versi terbaru.';
+                if (!curUpdStatus || curUpdStatus === 'iPhone Link is up to date.' || curUpdStatus === 'iPhone Link 已是最新版本。') {
+                    var targetUpdStatus = isEn ? 'iPhone Link is up to date.' : 'iPhone Link 已是最新版本。';
                     if (curUpdStatus !== targetUpdStatus) updStatusEl.textContent = targetUpdStatus;
                 }
             }
             var updBtnEl = document.getElementById('btn-check-update');
             if (updBtnEl && !updBtnEl.disabled && !updBtnEl.classList.contains('has-update')) {
                 var updBtnLbl = updBtnEl.querySelector('.btn-label') || updBtnEl;
-                var nextBtnLbl = isEn ? 'Check for updates' : 'Periksa Pembaruan';
+                var nextBtnLbl = isEn ? 'Check for updates' : '检查更新';
                 if (updBtnLbl.textContent.trim() !== nextBtnLbl) updBtnLbl.textContent = nextBtnLbl;
             }
             var showScreen = document.getElementById('show-screen');
             if (showScreen) {
                 var showTxt = (showScreen.textContent || '').trim();
                 var lblSpan = showScreen.querySelector('.btn-label');
-                if (!showTxt || showTxt === 'Start mirroring' || showTxt === 'Mulai mirroring') {
-                    var targetShow = isEn ? 'Start mirroring' : 'Mulai mirroring';
+                if (!showTxt || showTxt === 'Start mirroring' || showTxt === '开始镜像') {
+                    var targetShow = isEn ? 'Start mirroring' : '开始镜像';
                     if (lblSpan) {
                         if (lblSpan.textContent.trim() !== targetShow) lblSpan.textContent = targetShow;
                     } else {
@@ -4214,14 +4214,14 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             var lpStartLbl = document.querySelector('#launchpad-start-btn .btn-label');
             if (lpStartLbl) {
                 var lpTxt = lpStartLbl.textContent.trim();
-                if (!lpTxt || lpTxt === 'Start mirroring' || lpTxt === 'Mulai mirroring') {
-                    lpStartLbl.textContent = isEn ? 'Start mirroring' : 'Mulai mirroring';
+                if (!lpTxt || lpTxt === 'Start mirroring' || lpTxt === '开始镜像') {
+                    lpStartLbl.textContent = isEn ? 'Start mirroring' : '开始镜像';
                 }
             }
             var audioPcLbl = document.querySelector('#btn-audio-out-pc .btn-label');
-            if (audioPcLbl) audioPcLbl.textContent = isEn ? 'On this PC (USB)' : 'Di PC ini (USB)';
+            if (audioPcLbl) audioPcLbl.textContent = isEn ? 'On this PC (USB)' : '此电脑（USB）';
             var audioDevLbl = document.querySelector('#btn-audio-out-device .btn-label');
-            if (audioDevLbl) audioDevLbl.textContent = isEn ? 'Device only' : 'Hanya perangkat';
+            if (audioDevLbl) audioDevLbl.textContent = isEn ? 'Device only' : '仅设备';
 
             var audioBadgeLbl = document.querySelector('#audio-status-badge .btn-label');
             if (audioBadgeLbl) {
@@ -4229,11 +4229,11 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                 if (activeAudioDev) {
                     audioBadgeLbl.textContent = isEn
                         ? ('A2DP Connected: ' + activeAudioDev + ' (48 kHz WASAPI)')
-                        : ('A2DP Terhubung: ' + activeAudioDev + ' (48 kHz WASAPI)');
+                        : ('A2DP 已连接：' + activeAudioDev + ' (48 kHz WASAPI)');
                 } else {
                     audioBadgeLbl.textContent = isEn
                         ? 'PC Audio Bridge (48 kHz WASAPI \u00B7 ~40 ms)'
-                        : 'Audio PC Bridge (48 kHz WASAPI \u00B7 ~40 ms)';
+                        : '电脑音频桥接 (48 kHz WASAPI \u00B7 ~40 ms)';
                 }
             }
 
@@ -4242,9 +4242,9 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                 var activeBufBtn = document.querySelector('#segmented-audio-buffer .seg.is-active, #segmented-audio-buffer .seg.active');
                 var bufVal = activeBufBtn ? activeBufBtn.getAttribute('data-audio-buffer') : 'normal';
                 if (bufVal === 'low') {
-                    bufHint.textContent = isEn ? 'Low \u00B7 ~20 ms' : 'Rendah \u00B7 ~20 ms';
+                    bufHint.textContent = isEn ? 'Low \u00B7 ~20 ms' : '低 \u00B7 ~20 ms';
                 } else if (bufVal === 'high') {
-                    bufHint.textContent = isEn ? 'High \u00B7 ~80 ms' : 'Tinggi \u00B7 ~80 ms';
+                    bufHint.textContent = isEn ? 'High \u00B7 ~80 ms' : '高 \u00B7 ~80 ms';
                 } else {
                     bufHint.textContent = 'Normal \u00B7 ~40 ms';
                 }
@@ -4253,52 +4253,52 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             var lipSeg = document.getElementById('segmented-lip-sync');
             var lipItem = lipSeg ? lipSeg.closest('.setting-toggle-item') : null;
             var lipLbl = lipItem ? lipItem.querySelector('.setting-toggle-header .btn-label') : null;
-            if (lipLbl) lipLbl.textContent = isEn ? 'Lip Sync' : 'Sinkron Audio (Lip Sync)';
+            if (lipLbl) lipLbl.textContent = isEn ? 'Lip Sync' : '音频同步（Lip Sync）';
 
             var btSummary = document.querySelector('.audio-bt-fallback summary');
-            if (btSummary) btSummary.textContent = isEn ? 'Bluetooth A2DP Fallback Options' : 'Opsi Fallback Bluetooth A2DP';
+            if (btSummary) btSummary.textContent = isEn ? 'Bluetooth A2DP Fallback Options' : '蓝牙 A2DP 备用选项';
             var btUseLbl = document.querySelector('#btn-audio-out-bt .btn-label');
-            if (btUseLbl) btUseLbl.textContent = isEn ? 'Use Bluetooth' : 'Gunakan Bluetooth';
+            if (btUseLbl) btUseLbl.textContent = isEn ? 'Use Bluetooth' : '使用蓝牙';
             var btPairLbl = document.querySelector('#btn-audio-pair .btn-label');
-            if (btPairLbl) btPairLbl.textContent = isEn ? 'Pair BT' : 'Pasangkan BT';
+            if (btPairLbl) btPairLbl.textContent = isEn ? 'Pair BT' : '配对蓝牙';
 
             var stealthCard = document.getElementById('panel-screen-stealth');
             var stealthHdrLbl = stealthCard ? stealthCard.querySelector('.setting-toggle-header .btn-label') : null;
-            if (stealthHdrLbl) stealthHdrLbl.textContent = isEn ? 'Stealth Dim Mode (Alt+D)' : 'Mode Redup Stealth (Alt+D)';
+            if (stealthHdrLbl) stealthHdrLbl.textContent = isEn ? 'Stealth Dim Mode (Alt+D)' : '隐身变暗模式 (Alt+D)';
             var stealthBtnLbl = document.querySelector('#btn-stealth-mode .btn-label');
             var stealthHintEl = document.getElementById('stealth-mode-hint');
             if (stealthBtnLbl && stealthHintEl) {
                 var isStealthOn = stealthHintEl.textContent.trim().toUpperCase() === 'ON';
                 stealthBtnLbl.textContent = isEn
                     ? ('Stealth Dim Mode: ' + (isStealthOn ? 'ON' : 'OFF'))
-                    : ('Mode Redup Stealth: ' + (isStealthOn ? 'ON' : 'OFF'));
+                    : ('隐身变暗模式：' + (isStealthOn ? '开' : '关'));
             }
 
             var pinInput = document.getElementById('input-unlock-pin');
             if (pinInput) {
-                pinInput.setAttribute('placeholder', isEn ? '4 or 6 digit PIN' : '4 atau 6 digit PIN');
+                pinInput.setAttribute('placeholder', isEn ? '4 or 6 digit PIN' : '4 或 6 位 PIN 码');
             }
 
             // Tahap 222: Sync iOS 27 Shortcut Card Bilingual Labels (EN / ID)
             var scOcrNote = document.getElementById('shortcut-ocr-note');
             if (scOcrNote) {
-                scOcrNote.textContent = isEn ? 'Auto 100% accurate without OCR' : 'Auto 100% akurat tanpa OCR';
+                scOcrNote.textContent = isEn ? 'Auto 100% accurate without OCR' : '自动 100% 精准，无需 OCR';
             }
             var scGuideLink = document.getElementById('link-shortcut-guide-hint');
             if (scGuideLink) {
-                scGuideLink.textContent = isEn ? 'Setup Guide' : 'Panduan Setup';
+                scGuideLink.textContent = isEn ? 'Setup Guide' : '设置指南';
             }
             var scCopyUrlLbl = document.querySelector('#btn-copy-shortcut-url .btn-label') || document.getElementById('btn-copy-shortcut-url');
             if (scCopyUrlLbl) {
-                scCopyUrlLbl.textContent = isEn ? 'Copy URL' : 'Salin URL';
+                scCopyUrlLbl.textContent = isEn ? 'Copy URL' : '复制 URL';
             }
             var scGetIcloudLbl = document.querySelector('#btn-open-icloud-shortcut .btn-label') || document.getElementById('btn-open-icloud-shortcut');
             if (scGetIcloudLbl) {
-                scGetIcloudLbl.textContent = isEn ? 'Get iCloud Shortcut' : 'Ambil iCloud Shortcut';
+                scGetIcloudLbl.textContent = isEn ? 'Get iCloud Shortcut' : '获取 iCloud 快捷指令';
             }
             var scCopyPromptLbl = document.querySelector('#btn-copy-siri-prompt .btn-label') || document.getElementById('btn-copy-siri-prompt');
             if (scCopyPromptLbl) {
-                scCopyPromptLbl.textContent = isEn ? 'Copy Prompt Shortcut' : 'Salin Prompt Shortcut';
+                scCopyPromptLbl.textContent = isEn ? 'Copy Prompt Shortcut' : '复制提示词快捷指令';
             }
             if (typeof window.renderShortcutIpComparison === 'function') {
                 try { window.renderShortcutIpComparison(); } catch (_) {}
@@ -4309,7 +4309,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
     }
 
     function applyV4LanguageUiAfterAppJs(targetLang, persistToServer) {
-        var target = (targetLang === 'en') ? 'en' : 'id';
+        var target = (targetLang === 'en') ? 'en' : 'zh';
         window.__v4CurrentLang = target;
         document.documentElement.setAttribute('lang', target);
         document.documentElement.setAttribute('data-lang', target);
@@ -4317,7 +4317,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             localStorage.setItem('iphone_link_lang', target);
             localStorage.setItem('iphone_link_language', target);
         } catch (_) {}
-        var targetBtn = document.getElementById(target === 'en' ? 'btn-lang-en' : 'btn-lang-id');
+        var targetBtn = document.getElementById(target === 'en' ? 'btn-lang-en' : 'btn-lang-zh');
         if (targetBtn) {
             enforceSingleActivePerSegmentedGroup(targetBtn);
         }
@@ -4334,7 +4334,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             var origApplyLang = window.applyLanguage;
             window.__v4OrigApplyLanguage = origApplyLang;
             var wrappedApplyLang = function(lang, save) {
-                var target = (lang === 'en') ? 'en' : 'id';
+                var target = (lang === 'en') ? 'en' : 'zh';
                 window.__v4CurrentLang = target;
                 document.documentElement.setAttribute('lang', target);
                 document.documentElement.setAttribute('data-lang', target);
@@ -4353,7 +4353,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                 window.__v4ShowScreenLangObs = true;
                 var ssObs = new MutationObserver(function() {
                     if (window.__v4TranslatingDom) return;
-                    applyV4DomTranslations(window.__v4CurrentLang || 'id');
+                    applyV4DomTranslations(window.__v4CurrentLang || 'zh');
                 });
                 ssObs.observe(showScreenEl, { childList: true, characterData: true, subtree: true });
             }
@@ -4367,7 +4367,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             seedLocalStorageFromSettings(data);
             hydratePinFromSettings(data);
 
-            var lang = (data.language === 'en') ? 'en' : 'id';
+            var lang = (data.language === 'en') ? 'en' : 'zh';
             if (typeof window.__v4OrigApplyLanguage === 'function') {
                 try { window.__v4OrigApplyLanguage(lang, false); } catch (_) {}
             } else if (typeof window.applyLanguage === 'function') {
@@ -4605,8 +4605,8 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             var target = e.target && e.target.closest ? e.target.closest('button') : null;
             if (!target) return;
 
-            if (target.id === 'btn-lang-id' || target.id === 'btn-lang-en' || target.hasAttribute('data-lang')) {
-                var nextLang = (target.getAttribute('data-lang') === 'en' || target.id === 'btn-lang-en') ? 'en' : 'id';
+            if (target.id === 'btn-lang-zh' || target.id === 'btn-lang-id' || target.id === 'btn-lang-en' || target.hasAttribute('data-lang')) {
+                var nextLang = (target.getAttribute('data-lang') === 'en' || target.id === 'btn-lang-en') ? 'en' : 'zh';
                 window.__v4LastToggleChangeMs = Date.now();
                 wrapApplyLanguageIfReady();
                 setTimeout(function() {
@@ -4686,7 +4686,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             if (target.hasAttribute('data-audio-buffer')) {
                 var ab = target.getAttribute('data-audio-buffer') || 'normal';
                 enforceSingleActivePerSegmentedGroup(target);
-                setTimeout(function() { applyV4DomTranslations(window.__v4CurrentLang || 'id'); }, 0);
+                setTimeout(function() { applyV4DomTranslations(window.__v4CurrentLang || 'zh'); }, 0);
                 persistSettingPartial({ audioBufferPreset: ab }, false);
                 return;
             }
@@ -5048,7 +5048,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                 }
                 setTimeout(function() {
                     ensureUpdaterCardExistsInDom();
-                    applyV4DomTranslations(window.__v4CurrentLang || 'id');
+                    applyV4DomTranslations(window.__v4CurrentLang || 'zh');
                     var cardUpd = document.getElementById('card-updater');
                     if (cardUpd) {
                         cardUpd.classList.remove('is-collapsed');
@@ -5218,7 +5218,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             if (!window.__v4LastToggleChangeMs && window.__V4_BOOT_SETTINGS__) {
                 hydrateAllTogglesFromSettings(window.__V4_BOOT_SETTINGS__);
             }
-            applyV4DomTranslations(window.__v4CurrentLang || 'id');
+            applyV4DomTranslations(window.__v4CurrentLang || 'zh');
             sanitizeAllSegmentedGroupsOnBoot();
             syncVersionLabels();
             bindPinPersistence();
@@ -5232,7 +5232,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             if (!window.__v4LastToggleChangeMs && window.__V4_BOOT_SETTINGS__) {
                 hydrateAllTogglesFromSettings(window.__V4_BOOT_SETTINGS__);
             }
-            applyV4DomTranslations(window.__v4CurrentLang || 'id');
+            applyV4DomTranslations(window.__v4CurrentLang || 'zh');
             sanitizeAllSegmentedGroupsOnBoot();
             syncVersionLabels();
             bindPinPersistence();
@@ -5247,7 +5247,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                 sanitizeErrorBanners();
                 syncVersionLabels();
                 guardPinInputAgainstAccidentalWipe();
-                applyV4DomTranslations(window.__v4CurrentLang || 'id');
+                applyV4DomTranslations(window.__v4CurrentLang || 'zh');
                 fetch('/api/status').then(function(r){ return r.json(); }).then(function(s) {
                     if (s && s.pendingClick) {
                         window.__v4ClickSelector(s.pendingClick);
@@ -5328,9 +5328,9 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                             var spEl = document.getElementById('status-pill') || document.getElementById('pill-connection');
                             var spTxt = spEl ? (spEl.textContent || '').trim().toLowerCase() : '';
                             var isBootPlaceholder = !spTxt
-                                || spTxt.indexOf('memuat') !== -1
+                                || spTxt.indexOf('加载') !== -1
                                 || spTxt.indexOf('loading') !== -1
-                                || ((spTxt === 'menunggu iphone' || spTxt === 'waiting for iphone') && Array.isArray(s.devices) && s.devices.length > 0);
+                                || ((spTxt === '等待 iphone' || spTxt === 'waiting for iphone') && Array.isArray(s.devices) && s.devices.length > 0);
                             var curPhase = (s.screen && s.screen.phase) ? String(s.screen.phase) : 'idle';
                             var curOnlineSig = Array.isArray(s.devices)
                                 ? s.devices.map(function(d) { return d ? (d.udid + ':' + (d.usb ? 'U' : '') + (d.wifiOnline ? 'W' : '')) : ''; }).join('|')
@@ -5362,10 +5362,10 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                             }
                             var audioBadgeLblLive = document.querySelector('#audio-status-badge .btn-label') || document.getElementById('audio-status-badge');
                             if (audioBadgeLblLive && bridgeOnNow && bridgeDevNow) {
-                                var isEnAud = (window.__v4CurrentLang || 'id').toLowerCase() === 'en';
+                                var isEnAud = (window.__v4CurrentLang || 'zh').toLowerCase() === 'en';
                                 audioBadgeLblLive.textContent = isEnAud
                                     ? ('A2DP Connected: ' + bridgeDevNow + ' (48 kHz WASAPI)')
-                                    : ('A2DP Terhubung: ' + bridgeDevNow + ' (48 kHz WASAPI)');
+                                    : ('A2DP 已连接：' + bridgeDevNow + ' (48 kHz WASAPI)');
                             }
                         }
                         if (s && s.screen && s.screen.phase === 'running') {
@@ -5608,12 +5608,12 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
                         pill.id = 'v4-reconnect-pill';
                         host.appendChild(pill);
                     }
-                    var lang = (window.__v4CurrentLang || 'id').toLowerCase();
+                    var lang = (window.__v4CurrentLang || 'zh').toLowerCase();
                     var attemptMatch = (typeof noteText === 'string') ? noteText.match(/\((\d+\/\d+)\)/) : null;
                     var attemptSuffix = attemptMatch ? (' (' + attemptMatch[1] + ')') : '';
                     pill.textContent = lang === 'en'
                         ? ('\u27F3 Reconnecting' + attemptSuffix + '\u2026')
-                        : ('\u27F3 Menyambung ulang' + attemptSuffix + '\u2026');
+                        : ('\u27F3 正在重新连接' + attemptSuffix + '\u2026');
                     pill.hidden = false;
                     pill.style.display = 'block';
                     var sv = document.getElementById('screen-view');
@@ -5753,7 +5753,7 @@ pub const V4_BRIDGE_JS: &str = r#"/* v4_bridge.js - Native Rust IPC Shim for pyw
             var wp = document.getElementById('wifi-pair');
             if (wp) {
                 var txt = (wp.textContent || '').toLowerCase();
-                var inProgress = txt.indexOf('setting up') !== -1 || txt.indexOf('menyiapkan') !== -1;
+                var inProgress = txt.indexOf('setting up') !== -1 || txt.indexOf('正在设置') !== -1 || txt.indexOf('设置中') !== -1;
                 var devSel = document.getElementById('device-select');
                 var hasDevice = Boolean(
                     (devSel && devSel.options && devSel.options.length > 0 && devSel.value) ||
@@ -5918,7 +5918,7 @@ pub struct AppState {
 impl Default for AppState {
     fn default() -> Self {
         Self {
-            language: Lang::Id,
+            language: Lang::Zh,
             theme: "dark".to_string(),
             is_streaming: false,
             is_drawer_open: false,
@@ -6525,7 +6525,7 @@ fn extract_crop_object_slice(raw: &str) -> Option<&str> {
 fn format_user_settings_json(st: &AppState, folder_id: &str, has_file: bool, unlock_pin: &str) -> String {
     let bt_on = st.bluetooth_a2dp || st.audio_routing == "bluetooth";
     format!(
-        r#"{{"isFreshFolder":false,"folderInstanceId":"{}","hasUserSettingsFile":{},"unlockPin":"{}","lastSelectedUdid":"{}","crop":{{"top":{},"bottom":{},"left":{},"right":{}}},"fitMode":"{}","theme":"{}","transport":"{}","audioOut":"{}","audioTarget":"{}","audioSinkEnabled":{},"bluetoothA2dp":{},"audioVolume":{},"pcVolume":{},"audioMuted":{},"pcMuted":{},"audioBufferPreset":"{}","audioBuffer":"{}","lipSync":{},"trackpadSpeed":{},"gestureSpeed":{},"speedSensitivity":{},"crossPlatformShortcuts":{},"pastePcClipboard":{},"pcClipboardPaste":{},"ctrlVPastesPc":{},"clipboardSyncEnabled":{},"autoRotate":{},"stealthDim":{},"restoreSteps":{},"deviceProfile":"{}","customWindowSize":null,"autoCheckUpdate":{},"updateChannel":"{}","localsendReceiverEnabled":{},"localsendQuickSave":{},"localsendReceiveDir":"{}","language":"{}","version":"5.1.0","edition":"100% Pure Native Rust (Zero Python & Zero PowerShell)","zero_python_runtime":true,"zero_powershell_runtime":true}}"#,
+        r#"{{"isFreshFolder":false,"folderInstanceId":"{}","hasUserSettingsFile":{},"unlockPin":"{}","lastSelectedUdid":"{}","crop":{{"top":{},"bottom":{},"left":{},"right":{}}},"fitMode":"{}","theme":"{}","transport":"{}","audioOut":"{}","audioTarget":"{}","audioSinkEnabled":{},"bluetoothA2dp":{},"audioVolume":{},"pcVolume":{},"audioMuted":{},"pcMuted":{},"audioBufferPreset":"{}","audioBuffer":"{}","lipSync":{},"trackpadSpeed":{},"gestureSpeed":{},"speedSensitivity":{},"crossPlatformShortcuts":{},"pastePcClipboard":{},"pcClipboardPaste":{},"ctrlVPastesPc":{},"clipboardSyncEnabled":{},"autoRotate":{},"stealthDim":{},"restoreSteps":{},"deviceProfile":"{}","customWindowSize":null,"autoCheckUpdate":{},"updateChannel":"{}","localsendReceiverEnabled":{},"localsendQuickSave":{},"localsendReceiveDir":"{}","language":"{}","version":"5.2.0","edition":"100% Pure Native Rust (Zero Python & Zero PowerShell)","zero_python_runtime":true,"zero_powershell_runtime":true}}"#,
         escape_json_str(folder_id),
         has_file,
         escape_json_str(unlock_pin),
@@ -6645,8 +6645,8 @@ pub fn apply_settings_json_body_to_state(raw: &str, st: &mut AppState) -> bool {
         if lang == "en" {
             st.language = Lang::En;
             touched = true;
-        } else if lang == "id" {
-            st.language = Lang::Id;
+        } else if lang == "zh" || lang == "zh-cn" || lang == "zh-hans" {
+            st.language = Lang::Zh;
             touched = true;
         }
     }
@@ -6962,7 +6962,7 @@ pub fn save_unlock_pin_sync(state: &Arc<Mutex<AppState>>, pin: &str) -> Result<S
         return Err("PIN kosong".to_string());
     }
     if !(4..=8).contains(&digits.len()) {
-        return Err("PIN harus 4-8 digit".to_string());
+        return Err("PIN 必须为 4-8 位数字".to_string());
     }
     store_encrypted_pin(&digits)?;
     if let Ok(mut g) = SAVED_UNLOCK_PIN.lock() {
@@ -7278,9 +7278,9 @@ pub fn evaluate_apple_usb_diagnostics_pure(
 ) -> AppleUsbDiagEval {
     let service_running = svc_state == Win32ServiceState::Running;
     let (service_label_en, service_label_id) = match svc_state {
-        Win32ServiceState::Running => ("Running (Started)", "Berjalan (Started)"),
-        Win32ServiceState::Stopped => ("Installed, but Stopped", "Terpasang, tapi Berhenti"),
-        Win32ServiceState::NotInstalled => ("Not Installed", "Belum Terpasang"),
+        Win32ServiceState::Running => ("Running (Started)", "运行中（已启动）"),
+        Win32ServiceState::Stopped => ("Installed, but Stopped", "已安装但已停止"),
+        Win32ServiceState::NotInstalled => ("Not Installed", "未安装"),
     };
     AppleUsbDiagEval {
         driver_installed: driver_files_present || svc_state != Win32ServiceState::NotInstalled,
@@ -7289,7 +7289,7 @@ pub fn evaluate_apple_usb_diagnostics_pure(
         service_label_id,
         tcp_port_27015_normal: port_27015_open,
         tcp_port_label_en: if port_27015_open { "Normal" } else { "Unreachable" },
-        tcp_port_label_id: if port_27015_open { "Normal" } else { "Tidak Terjangkau" },
+        tcp_port_label_id: if port_27015_open { "正常" } else { "无法访问" },
     }
 }
 
@@ -7552,7 +7552,7 @@ fn build_native_driver_diagnostics_json_with_opts(force_refresh: bool, is_stream
         String::new()
     } else {
         format!(
-            "Terdeteksi {} sedang berjalan di latar belakang. Tutup sementara agar tidak berebut koneksi USB iPhone.",
+            "检测到 {} 正在后台运行。请暂时关闭，避免与 iPhone 的 USB 连接冲突。",
             conflicts.join(", ")
         )
     };
@@ -7589,7 +7589,7 @@ fn build_native_driver_diagnostics_json_with_opts(force_refresh: bool, is_stream
         has_usb,
         drv_installed,
         if drv_installed { "Installed" } else { "Not Installed" },
-        if drv_installed { "Terpasang" } else { "Belum Terpasang" },
+        if drv_installed { "已安装" } else { "未安装" },
         svc_running,
         usb_eval.service_label_en,
         usb_eval.service_label_id,
@@ -7598,7 +7598,7 @@ fn build_native_driver_diagnostics_json_with_opts(force_refresh: bool, is_stream
         usb_eval.tcp_port_label_id,
         hevc_ok,
         if hevc_ok { "Installed (60fps)" } else { "Missing" },
-        if hevc_ok { "Terpasang (60fps)" } else { "Belum Ada" },
+        if hevc_ok { "已安装（60fps）" } else { "缺失" },
         cap.installed,
         cap.hevc_mft_available,
         cap.h264_mft_available,
@@ -8529,7 +8529,7 @@ pub fn build_shortcut_setup_info_json(port: u16) -> String {
     let (ip_warning_id, ip_warning_en) = if !iphone_ip.is_empty() && iphone_ip != ip {
         (
             format!(
-                "[GUNAKAN IP PC: {}] — Jangan gunakan IP iPhone ({}) di Shortcut!",
+                "[请使用电脑 IP：{}] — 不要在快捷指令中使用 iPhone 的 IP（{}）！",
                 ip, iphone_ip
             ),
             format!(
@@ -8540,7 +8540,7 @@ pub fn build_shortcut_setup_info_json(port: u16) -> String {
     } else {
         (
             format!(
-                "[GUNAKAN IP PC: {}] — Pastikan memakai IP PC di atas (bukan IP iPhone).",
+                "[请使用电脑 IP：{}] — 请确认使用上面的电脑 IP（而非 iPhone 的 IP）。",
                 ip
             ),
             format!(
@@ -9804,13 +9804,13 @@ fn build_status_payload_json(
         };
 
     let raw_status_label = if has_usb_now {
-        "Terhubung (USB)"
+        "已连接（USB）"
     } else if any_wifi_online {
-        "Wi-Fi siap"
+        "Wi-Fi 就绪"
     } else if has_paired_wifi {
-        "Perangkat offline"
+        "设备离线"
     } else {
-        "Menunggu iPhone"
+        "等待 iPhone"
     };
     let status_text = translate_dynamic_status(raw_status_label, st_snap.language);
     let wallpaper_sig = get_cached_wallpaper_sig_fast();
@@ -10107,7 +10107,7 @@ fn build_status_payload_json(
   }},
   "videoPipeline": {},
   "videoPresenter": {},
-  "version": "5.1.0",
+  "version": "5.2.0",
   "edition": "100% Pure Native Rust (Zero Python & Zero PowerShell)",
   "zero_python_runtime": true,
   "zero_powershell_runtime": true{}"#,
@@ -10445,23 +10445,23 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
                 // Sync language and status_text from AppState so bilingual ID/EN works consistently
                 let st = state.lock().unwrap();
                 let lang_code = st.language.code();
-                let status_text = translate_dynamic_status("Wi-Fi siap", st.language);
+                let status_text = translate_dynamic_status("Wi-Fi 就绪", st.language);
                 drop(st);
 
                 if !sanitized.contains("status_text") {
                     sanitized = sanitized.replace(
                         r#""version": "4.0.0""#,
-                        &format!(r#""status_text": "{}", "language": "{}", "version": "5.1.0", "edition": "{}", "zero_python_runtime": true, "zero_powershell_runtime": true"#, status_text, lang_code, APP_EDITION_V5)
+                        &format!(r#""status_text": "{}", "language": "{}", "version": "5.2.0", "edition": "{}", "zero_python_runtime": true, "zero_powershell_runtime": true"#, status_text, lang_code, APP_EDITION_V5)
                     );
                 } else {
                     sanitized = sanitized
-                        .replace(r#""status_text": "Wi-Fi siap""#, &format!(r#""status_text": "{}""#, status_text))
+                        .replace(r#""status_text": "Wi-Fi 就绪""#, &format!(r#""status_text": "{}""#, status_text))
                         .replace(r#""status_text": "Wi-Fi ready""#, &format!(r#""status_text": "{}""#, status_text))
                         .replace(r#""language": "id""#, &format!(r#""language": "{}""#, lang_code))
                         .replace(r#""language": "en""#, &format!(r#""language": "{}""#, lang_code))
                         .replace(r#""language":"id""#, &format!(r#""language":"{}""#, lang_code))
                         .replace(r#""language":"en""#, &format!(r#""language":"{}""#, lang_code))
-                        .replace(r#""version": "4.0.0""#, &format!(r#""version": "5.1.0", "edition": "{}", "zero_python_runtime": true, "zero_powershell_runtime": true"#, APP_EDITION_V5));
+                        .replace(r#""version": "4.0.0""#, &format!(r#""version": "5.2.0", "edition": "{}", "zero_python_runtime": true, "zero_powershell_runtime": true"#, APP_EDITION_V5));
                 }
 
                 let dpr_float = (GLOBAL_DEVICE_PIXEL_RATIO.load(Ordering::SeqCst) as f64) / 100.0;
@@ -10550,7 +10550,7 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
 
                 if !sanitized.contains("webviewMetrics") {
                     let metrics_str = format!(
-                        r#","version":"5.1.0","edition":"100% Pure Native Rust (Zero Python & Zero PowerShell)","zero_python_runtime":true,"zero_powershell_runtime":true{}{}{}{},"webviewMetrics":{{"indexHtmlServed":{},"appCssServed":{},"appJsServed":{},"domReadyBeacon":{},"devicePixelRatio":{:.2},"appWidth":{},"appHeight":{},"launchpadVisible":{},"startBtnVisible":{},"startBtnText":"{}","userAgent":"{}","rafVerified":{},"activeTheme":"{}","domTheme":"{}","wireframeClean":{},"wireframeDetails":"{}","concentricTrackRadius":"{}","concentricButtonRadius":"{}","badgeBg":"{}","segmentedClean":{},"segmentedDetails":"{}","activeDeviceProfile":"{}","drawerRectWidth":{},"drawerRightOverflow":{},"displayColWidth":{},"sideDrawerWidth":{},"sideDrawerRightGap":{},"drawerScrollRightGap":{},"innerWidth":{},"stretchGlitchCount":{},"maxDisplayColWidthDuringClose":{},"unlockPinValue":"{}","updateVersionText":"{}","lastTrayAction":"{}","domLanguage":"{}","activeLangId":{},"activeLangEn":{},"drawerTitleText":"{}","domTogglesSummary":"{}","cardUpdaterExists":{},"cardUpdaterTitle":"{}","stealthActive":{},"audioPcActive":{},"startWithWindows":{},"trayMenuOpen":{},"trayDismissedCount":{}}}}}"#,
+                        r#","version":"5.2.0","edition":"100% Pure Native Rust (Zero Python & Zero PowerShell)","zero_python_runtime":true,"zero_powershell_runtime":true{}{}{}{},"webviewMetrics":{{"indexHtmlServed":{},"appCssServed":{},"appJsServed":{},"domReadyBeacon":{},"devicePixelRatio":{:.2},"appWidth":{},"appHeight":{},"launchpadVisible":{},"startBtnVisible":{},"startBtnText":"{}","userAgent":"{}","rafVerified":{},"activeTheme":"{}","domTheme":"{}","wireframeClean":{},"wireframeDetails":"{}","concentricTrackRadius":"{}","concentricButtonRadius":"{}","badgeBg":"{}","segmentedClean":{},"segmentedDetails":"{}","activeDeviceProfile":"{}","drawerRectWidth":{},"drawerRightOverflow":{},"displayColWidth":{},"sideDrawerWidth":{},"sideDrawerRightGap":{},"drawerScrollRightGap":{},"innerWidth":{},"stretchGlitchCount":{},"maxDisplayColWidthDuringClose":{},"unlockPinValue":"{}","updateVersionText":"{}","lastTrayAction":"{}","domLanguage":"{}","activeLangId":{},"activeLangEn":{},"drawerTitleText":"{}","domTogglesSummary":"{}","cardUpdaterExists":{},"cardUpdaterTitle":"{}","stealthActive":{},"audioPcActive":{},"startWithWindows":{},"trayMenuOpen":{},"trayDismissedCount":{}}}}}"#,
                         pending_click_str,
                         pending_test_str,
                         pending_tray_str,
@@ -12066,7 +12066,7 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
         let target_url = requested_url.unwrap_or(cached_url);
         if !crate::updater::is_allowed_github_release_url(&target_url) {
             return HttpResponse::ok_json(
-                r#"{"ok":false,"opened":false,"error":"URL pembaruan tidak valid atau tidak termasuk repositori resmi."}"#,
+                r#"{"ok":false,"opened":false,"error":"更新 URL 无效或不属于官方仓库。"}"#,
             );
         }
         let dry_run = is_dry_run_shell_open();
@@ -12358,9 +12358,9 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
         let is_streaming = is_effective_streaming_now(state);
         let diag_json = build_native_driver_diagnostics_json_with_opts(true, is_streaming);
         let msg_id = if repaired {
-            "Layanan Apple Mobile Device Service & Driver USB aktif dan siap digunakan."
+            "Apple Mobile Device Service 与 USB 驱动已验证且正常运行。"
         } else {
-            "Perbaikan driver selesai dijalankan. Jika belum aktif, jalankan Repair sebagai Administrator atau pasang ulang Setup.exe."
+            "驱动修复已执行完毕。若仍未生效，请以管理员身份运行“修复”，或重新运行 Setup.exe。"
         };
         let msg_en = if repaired {
             "Apple Mobile Device Service & USB Driver verified and running."
@@ -12391,7 +12391,7 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
             Ok(res) => return HttpResponse::ok_json(&res.to_json_string()),
             Err(err) => {
                 return HttpResponse::ok_json(&format!(
-                    r#"{{"ok":false,"connected":false,"udid":null,"revealed":false,"developer_mode_status":"disconnected","status_code":"usb_required","statusCode":"usb_required","error":"{}","message_id":"Hubungkan iPhone menggunakan kabel data USB terlebih dahulu (Unlock Developer Mode hanya berjalan via USB, bukan Wi-Fi), buka kunci layar, dan ketuk Trust This Computer.","message_en":"Connect your iPhone with a USB data cable first (Unlock Developer Mode requires USB, not Wi-Fi), unlock the screen, and tap Trust This Computer."}}"#,
+                    r#"{{"ok":false,"connected":false,"udid":null,"revealed":false,"developer_mode_status":"disconnected","status_code":"usb_required","statusCode":"usb_required","error":"{}","message_id":"请先使用 USB 数据线连接 iPhone（解锁开发者模式仅支持 USB，不支持 Wi-Fi），解锁屏幕，然后点击“信任此电脑”。","message_en":"Connect your iPhone with a USB data cable first (Unlock Developer Mode requires USB, not Wi-Fi), unlock the screen, and tap Trust This Computer."}}"#,
                     escape_json_str(&err)
                 ));
             }
@@ -13702,7 +13702,7 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
                         resolved_ios_ver.trim()
                     };
                     let msg_id = format!(
-                        "iPhone Anda menjalankan iOS {ios_disp}. Apple membatasi fitur mirroring USB 60fps & kontrol mouse/keyboard hanya untuk iOS 27+. Gunakan Mode AirPlay (Wi-Fi) untuk tampilan & audio saja."
+                        "你的 iPhone 正在运行 iOS {ios_disp}。Apple 仅允许 iOS 27+ 使用 60fps USB 镜像与鼠标/键盘控制。请使用 AirPlay 模式（Wi-Fi）获得画面与音频（仅观看）。"
                     );
                     let msg_en = format!(
                         "Your iPhone is running iOS {ios_disp}. Apple restricts 60fps USB mirroring & mouse/keyboard control to iOS 27+. Use AirPlay Mode (Wi-Fi) for display & audio (view-only)."
@@ -13719,7 +13719,7 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
                 if req_mode == "auto" {
                     let cap = query_hevc_capabilities();
                     if cap.media_feature_pack_missing {
-                        let err_msg = "Windows Edisi N/KN membutuhkan Media Feature Pack agar video mirroring dapat ditampilkan.";
+                        let err_msg = "Windows N/KN 版需要安装 Microsoft Media Feature Pack 才能解码镜像视频。";
                         let err_json = iphone_link_apple::mirror::global_set_screen_error(
                             effective_target_udid.as_deref(),
                             &req_transport,
@@ -13735,7 +13735,7 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
                         };
                         return HttpResponse::ok_json(&enriched);
                     } else if !cap.hevc_mft_available && cap.h264_mft_available {
-                        let msg_id = "Codec Video HEVC belum terpasang pada akun Windows ini. Pasang HEVC Gratis untuk USB 60fps + kontrol penuh, atau gunakan AirPlay sementara (tampilan & audio).";
+                        let msg_id = "当前 Windows 用户尚未安装 HEVC Video Extensions。请安装免费 HEVC 以使用 60fps USB + 完整控制，或临时使用 AirPlay（仅画面与音频）。";
                         let msg_en = "HEVC Video Extensions is not installed for this Windows user yet. Install Free HEVC for 60fps USB + full control, or use AirPlay temporarily (view & audio only).";
                         let payload = format!(
                             r#"{{"ok":false,"phase":"idle","stage":"","requiresDecision":true,"decisionReason":"hevc_mft_missing","hevcMftAvailable":false,"h264MftAvailable":true,"message_id":"{}","message_en":"{}"}}"#,
@@ -13811,7 +13811,7 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
                         let err_json = iphone_link_apple::mirror::global_set_screen_error(
                             target_udid.as_deref(),
                             &req_transport,
-                            &format!("Gagal memulai penerima AirPlay H.264: {e}"),
+                            &format!("启动 AirPlay H.264 接收器失败：{e}"),
                         );
                         return HttpResponse::ok_json(&err_json);
                     }
@@ -13946,10 +13946,10 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
                     };
                     match ip_opt.or(wmeta.last_ip.as_deref()).filter(|s| !s.is_empty()) {
                         Some(ip_s) => format!(
-                            "{dev_label} di {ip_s} sedang offline/terkunci. Pilih perangkat lain di Launchpad atau nyalakan layarnya."
+                            "{dev_label}（{ip_s}）已离线/已锁定。请在启动台中选择其他设备，或点亮其屏幕。"
                         ),
                         None => format!(
-                            "{dev_label} sedang offline/terkunci di jaringan Wi-Fi. Pilih perangkat lain di Launchpad atau nyalakan layarnya."
+                            "{dev_label} 在 Wi-Fi 网络中已离线/已锁定。请在启动台中选择其他设备，或点亮其屏幕。"
                         ),
                     }
                 };
@@ -14031,9 +14031,9 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
                         iphone_link_apple::diag_log::record("wifi_preflight", "missing_remote_plist");
                         let wmeta = iphone_link_apple::wifi::read_device_metadata_from_wifi_state(pinned_u);
                         let err_msg = if wmeta.last_ip.is_some() || wmeta.wifi_enabled {
-                            "Record RemotePairing Wi-Fi (remote_<udid>.plist) belum dibuat. Hubungkan kabel USB 1x lalu klik 'Atur Wi-Fi'. / Wi-Fi RemotePairing record has not been created yet. Connect USB once and click 'Set up Wi-Fi'.".to_string()
+                            "尚未创建 Wi-Fi RemotePairing 记录（remote_<udid>.plist）。请用 USB 连接一次并点击“设置 Wi-Fi”。 / Wi-Fi RemotePairing record has not been created yet. Connect USB once and click 'Set up Wi-Fi'.".to_string()
                         } else {
-                            "iPhone belum dipasangkan untuk Wi-Fi nirkabel. Colok kabel USB 1x lalu klik 'Atur Wi-Fi'. / iPhone is not paired for wireless Wi-Fi yet. Connect USB once and click 'Set up Wi-Fi'.".to_string()
+                            "iPhone 尚未配对无线 Wi-Fi。请用 USB 连接一次并点击“设置 Wi-Fi”。 / iPhone is not paired for wireless Wi-Fi yet. Connect USB once and click 'Set up Wi-Fi'.".to_string()
                         };
                         let err_json = iphone_link_apple::mirror::global_set_screen_error(
                             Some(pinned_u),
@@ -14077,10 +14077,10 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
                 iphone_link_apple::diag_log::record("wifi_preflight", "missing_remote_plist");
                 let wifi_hint = if let Some(ref ip_str) = resolved_ip {
                     format!(
-                        "iPhone terdeteksi di Wi-Fi ({ip_str}), tetapi belum diatur untuk RemotePairing Wi-Fi. Colok kabel USB 1x lalu klik 'Atur Wi-Fi'. / iPhone found on Wi-Fi ({ip_str}), but Wi-Fi RemotePairing is not set up yet. Connect USB once and click 'Set up Wi-Fi'."
+                        "已在 Wi-Fi 中发现 iPhone（{ip_str}），但尚未设置 RemotePairing Wi-Fi。请用 USB 连接一次并点击“设置 Wi-Fi”。 / iPhone found on Wi-Fi ({ip_str}), but Wi-Fi RemotePairing is not set up yet. Connect USB once and click 'Set up Wi-Fi'."
                     )
                 } else {
-                    "Record RemotePairing Wi-Fi belum tersedia dan iPhone belum terhubung via USB. Hubungkan kabel USB 1x lalu klik 'Atur Wi-Fi'. / Wi-Fi RemotePairing record missing and no USB iPhone detected. Connect USB once and click 'Set up Wi-Fi'.".to_string()
+                    "Wi-Fi RemotePairing 记录尚不可用，且 iPhone 未通过 USB 连接。请用 USB 连接一次并点击“设置 Wi-Fi”。 / Wi-Fi RemotePairing record missing and no USB iPhone detected. Connect USB once and click 'Set up Wi-Fi'.".to_string()
                 };
                 let _ = format_offline_target_error;
                 let err_json = iphone_link_apple::mirror::global_set_screen_error(
@@ -14123,7 +14123,7 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
                     let err_json = iphone_link_apple::mirror::global_set_screen_error(
                         req_udid.as_deref(),
                         &req_transport,
-                        "Perangkat iPhone USB tidak terdeteksi atau belum terpercaya (Trust). Hubungkan kabel USB dan buka kunci iPhone. / USB iPhone not detected or not trusted yet. Connect USB cable and unlock your iPhone.",
+                        "未检测到 USB iPhone 设备或尚未信任。请连接 USB 数据线并解锁 iPhone。 / USB iPhone not detected or not trusted yet. Connect USB cable and unlock your iPhone.",
                     );
                     if let Ok(mut st) = state.lock() {
                         st.is_streaming = false;
@@ -14243,7 +14243,7 @@ pub fn handle_request(req: &HttpRequest, state: &Arc<Mutex<AppState>>, web_dir: 
         if live_phase == "running" || live_phase == "starting" {
             iphone_link_apple::diag_log::record("wifi_pair", "blocked_while_streaming");
             return HttpResponse::ok_json(
-                r#"{"ok":false,"native":true,"busy":true,"error":"streaming_active","message_id":"Hentikan mirroring terlebih dahulu sebelum mengatur Wi-Fi agar koneksi USB tidak terputus.","message_en":"Stop mirroring first before setting up Wi-Fi so the active USB connection is not interrupted."}"#,
+                r#"{"ok":false,"native":true,"busy":true,"error":"streaming_active","message_id":"请先停止镜像，再设置 Wi-Fi，以免当前 USB 连接中断。","message_en":"Stop mirroring first before setting up Wi-Fi so the active USB connection is not interrupted."}"#,
             );
         }
         let req_udid = parse_string_param(&req.body, "udid")
@@ -14602,14 +14602,14 @@ fn transform_mirror_html(raw: &str) -> String {
     if !html.contains("v4-mirror-diag-overlay") {
         let diag_overlay_html = r##"<div id="v4-mirror-diag-overlay" class="v4-mirror-diag-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="v4-diag-title">
   <div class="v4-mirror-diag-card">
-    <div id="v4-diag-badge" class="v4-mirror-diag-badge">Codec / Decoder</div>
-    <div id="v4-diag-title" class="v4-mirror-diag-title">Video Decoder Perlu Diperbaiki</div>
-    <div id="v4-diag-desc" class="v4-mirror-diag-desc">PC Windows Anda belum dapat mendekode stream video H.265/HEVC dari iPhone.</div>
+    <div id="v4-diag-badge" class="v4-mirror-diag-badge">视频解码器</div>
+    <div id="v4-diag-title" class="v4-mirror-diag-title">需要修复视频解码器</div>
+    <div id="v4-diag-desc" class="v4-mirror-diag-desc">你的 Windows 电脑尚无法解码来自 iPhone 的 H.265/HEVC 视频流。</div>
     <div class="v4-mirror-diag-actions">
-      <button id="btn-diag-install-hevc" class="v4-diag-btn v4-diag-btn-primary" type="button">Install HEVC Gratis</button>
-      <button id="btn-diag-switch-airplay" class="v4-diag-btn v4-diag-btn-secondary" type="button">Pindah ke Mode H.264 (AirPlay)</button>
-      <button id="btn-diag-soft-decode" class="v4-diag-btn v4-diag-btn-secondary" type="button">Coba Software Decode</button>
-      <button id="btn-diag-copy-info" class="v4-diag-btn v4-diag-btn-ghost" type="button">Salin Info Diagnostik</button>
+      <button id="btn-diag-install-hevc" class="v4-diag-btn v4-diag-btn-primary" type="button">免费安装 HEVC</button>
+      <button id="btn-diag-switch-airplay" class="v4-diag-btn v4-diag-btn-secondary" type="button">切换到 H.264 模式（AirPlay）</button>
+      <button id="btn-diag-soft-decode" class="v4-diag-btn v4-diag-btn-secondary" type="button">尝试软件解码</button>
+      <button id="btn-diag-copy-info" class="v4-diag-btn v4-diag-btn-ghost" type="button">复制诊断信息</button>
     </div>
     <div id="v4-diag-feedback" class="v4-mirror-diag-feedback" hidden></div>
   </div>
@@ -14624,10 +14624,10 @@ fn transform_mirror_html(raw: &str) -> String {
 
 fn build_index_html_template_parts(raw: &str) -> (String, String) {
     let mut html = raw
-        .replace("iPhone Link v4.0.0", "iPhone Link v5.1.0")
-        .replace("iPhone Link v3.0.0", "iPhone Link v5.1.0")
-        .replace("iPhone Link v4.0", "iPhone Link v5.1")
-        .replace("iPhone Link v3.0", "iPhone Link v5.1");
+        .replace("iPhone Link v4.0.0", "iPhone Link v5.2.0")
+        .replace("iPhone Link v3.0.0", "iPhone Link v5.2.0")
+        .replace("iPhone Link v4.0", "iPhone Link v5.2")
+        .replace("iPhone Link v3.0", "iPhone Link v5.2");
     if !html.contains("tahap222-theme-contrast") {
         html = html.replace(
             "</head>",
@@ -15849,7 +15849,7 @@ mod tests {
         let _guard = TEST_SERIAL_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut state_raw = AppState::default();
         assert_eq!(state_raw.fit_mode, "autofit");
-        assert_eq!(state_raw.language, Lang::Id);
+        assert_eq!(state_raw.language, Lang::Zh);
 
         let full_patch = r#"{"language":"en","theme":"light","fitMode":"contain","deviceProfile":"ipad","autoRotate":true,"crop":{"top":12,"bottom":24,"left":8,"right":16},"audioOut":"bluetooth","bluetoothA2dp":true,"audioVolume":72,"audioMuted":true,"audioBufferPreset":"high","lipSync":false,"trackpadSpeed":140,"crossPlatformShortcuts":false,"pastePcClipboard":false,"transport":"wifi","autoCheckUpdate":false,"updateChannel":"beta"}"#;
         let touched = apply_settings_json_body_to_state(full_patch, &mut state_raw);
@@ -16017,11 +16017,11 @@ mod tests {
 
         // Verify V4_BRIDGE_JS contains ensureUpdaterCardExistsInDom & ID/EN labels
         assert!(V4_BRIDGE_JS.contains("ensureUpdaterCardExistsInDom"));
-        assert!(V4_BRIDGE_JS.contains("PEMBARUAN PERANGKAT LUNAK"));
+        assert!(V4_BRIDGE_JS.contains("软件更新"));
         assert!(V4_BRIDGE_JS.contains("SOFTWARE UPDATE"));
-        assert!(V4_BRIDGE_JS.contains("Saluran Pembaruan"));
-        assert!(V4_BRIDGE_JS.contains("Cek pembaruan otomatis saat dibuka"));
-        assert!(V4_BRIDGE_JS.contains("Periksa Pembaruan"));
+        assert!(V4_BRIDGE_JS.contains("更新通道"));
+        assert!(V4_BRIDGE_JS.contains("启动时自动检查更新"));
+        assert!(V4_BRIDGE_JS.contains("检查更新"));
         assert!(V4_BRIDGE_JS.contains("cardUpdaterExists"));
     }
 
@@ -18502,7 +18502,7 @@ mod tests {
         assert!(V4_TRUE_ACRYLIC_CSS.contains("text-overflow: ellipsis !important;"));
         assert!(V4_TRUE_ACRYLIC_CSS.contains("border-radius: 999px !important;"));
         assert!(
-            V4_BRIDGE_JS.contains("Menyambung ulang")
+            V4_BRIDGE_JS.contains("正在重新连接")
                 && !V4_BRIDGE_JS.contains("pill.textContent = noteText ||"),
             "reconnect pill JS must sanitize noteText and never dump raw IO errors"
         );
@@ -19929,9 +19929,9 @@ mod tests {
 
         let app_js = EMBEDDED_APP_JS;
         assert!(app_js.contains("/api/audio/airplay-mute"));
-        assert!(app_js.contains("Audio AirPlay Aktif (44.1 kHz)"));
+        assert!(app_js.contains("AirPlay 音频已启用（44.1 kHz）"));
         assert!(app_js.contains("AirPlay Audio Active (44.1 kHz)"));
-        assert!(app_js.contains("AirPlay H.264 Full HD 60 FPS + Audio PC (tanpa sentuh/keyboard)"));
+        assert!(app_js.contains("AirPlay H.264 Full HD 60 FPS + 电脑音频（不支持触控/键盘）"));
         assert!(app_js.contains("AirPlay H.264 Full HD 60 FPS + PC Audio (no touch/keyboard)"));
 
         let mirror_js = EMBEDDED_MIRROR_JS;
@@ -20425,19 +20425,19 @@ mod tests {
             !closed_running.tcp_port_27015_normal,
             "Port 27015 closed must NEVER report Normal just because registry/SCM exists"
         );
-        assert_eq!(closed_running.tcp_port_label_id, "Tidak Terjangkau");
+        assert_eq!(closed_running.tcp_port_label_id, "无法访问");
 
         // Stopped service MUST report service_running == false with honest Stopped label
         let stopped = evaluate_apple_usb_diagnostics_pure(false, Win32ServiceState::Stopped, true);
         assert!(stopped.driver_installed);
         assert!(!stopped.service_running);
         assert!(!stopped.tcp_port_27015_normal);
-        assert_eq!(stopped.service_label_id, "Terpasang, tapi Berhenti");
+        assert_eq!(stopped.service_label_id, "已安装但已停止");
 
         // Open port 27015 -> true
         let healthy = evaluate_apple_usb_diagnostics_pure(true, Win32ServiceState::Running, true);
         assert!(healthy.tcp_port_27015_normal);
-        assert_eq!(healthy.tcp_port_label_en, "Normal");
+        assert_eq!(healthy.tcp_port_label_en, "正常");
     }
 
     #[test]

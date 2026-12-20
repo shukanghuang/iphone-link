@@ -24,16 +24,16 @@ if exist "%~dp0venv\Scripts\python.exe" (
 
 :: Check if standalone EXE exists and venv is not ready
 if exist "%~dp0iPhone Link.exe" (
-    echo Membuka iPhone Link Standalone EXE...
+    echo 正在打开 iPhone Link 独立版...
     start "" "%~dp0iPhone Link.exe"
     endlocal
     exit /b 0
 )
 
 echo ==============================================================
-echo   iPhone Link - First-Time Automatic Setup (Hanya 1x Saja)
+echo   iPhone Link - 首次自动配置（仅需一次）
 echo ==============================================================
-echo [1/3] Memeriksa instalasi Python di Windows...
+echo [1/3] 正在检查 Windows 上的 Python 环境...
 
 set "SYS_PY="
 for %%M in (3.12 3.11 3.13 3.10) do (
@@ -66,14 +66,14 @@ if not defined SYS_PY (
 
 if not defined SYS_PY goto :NO_PYTHON
 
-echo       [OK] Python ditemukan (!SYS_PY!).
-echo [2/3] Membuat virtual environment lokal (venv)...
+echo       [OK] 已找到 Python（!SYS_PY!）。
+echo [2/3] 正在创建本地虚拟环境 (venv)...
 if not exist "%~dp0venv\Scripts\python.exe" (
     !SYS_PY! -m venv "%~dp0venv"
     if !ERRORLEVEL! NEQ 0 goto :INSTALL_ERR
 )
 
-echo [3/3] Menginstal komponen pywebview ^& pymobiledevice3... (Mohon tunggu 1-2 menit)
+echo [3/3] 正在安装 pywebview 与 pymobiledevice3 组件...（请等待 1-2 分钟）
 if exist "%~dp0handset\_bootstrap_shims.py" (
     "%~dp0venv\Scripts\python.exe" "%~dp0handset\_bootstrap_shims.py" >nul 2>&1
 )
@@ -85,13 +85,13 @@ if !ERRORLEVEL! NEQ 0 goto :INSTALL_ERR
 if !ERRORLEVEL! NEQ 0 goto :INSTALL_ERR
 
 echo.
-echo [OK] Setup pertama berhasil diselesaikan!
+echo [OK] 首次配置已完成！
 echo.
 goto :RUN_APP
 
 :NO_PYTHON
 echo.
-echo [PERINGATAN] Python 3.12 belum terinstal di PC Windows ini.
+echo [提示] 此 Windows 电脑尚未安装 Python 3.12。
 set /p INSTALL_PY="Instal Python 3.12 otomatis via Windows Winget sekarang? (Y/N): "
 if /i "!INSTALL_PY!"=="Y" (
     winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements
@@ -104,26 +104,26 @@ if /i "!INSTALL_PY!"=="Y" (
         if !ERRORLEVEL! EQU 0 goto :RUN_APP
     )
 )
-echo Silakan jalankan ulang "run.bat" setelah Python terinstal.
+echo Python 安装完成后，请重新运行 “run.bat”。
 pause
 endlocal
 exit /b 1
 
 :INSTALL_ERR
 echo.
-echo [ERROR] Gagal menginstal dependensi Python. Periksa koneksi internet Anda lalu coba lagi.
+echo [错误] 安装 Python 依赖失败，请检查网络连接后重试。
 pause
 endlocal
 exit /b 1
 
 :RUN_APP
-echo Menjalankan iPhone Link (Isolated Backend Server + Native Frameless Window)...
+echo 正在启动 iPhone Link（独立后端服务 + 原生无边框窗口）...
 "%~dp0venv\Scripts\python.exe" "%~dp0handset\gui.py"
 
 if !ERRORLEVEL! NEQ 0 (
     echo.
     echo ==============================================================
-    echo [ERROR] Aplikasi berhenti dengan kode error: !ERRORLEVEL!
+    echo [错误] 应用异常退出，错误代码: !ERRORLEVEL!
     echo ==============================================================
     echo.
     pause
