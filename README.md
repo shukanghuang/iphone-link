@@ -24,7 +24,6 @@
 本分支的改动：
 
 - **默认简体中文界面**：原生 Rust/Slint 界面与旧版 Web 回退界面的文案默认全部为简体中文，可在设置中一键切换 English / 简体中文。
-- **移除印尼语**：界面语言不再提供 Bahasa Indonesia；`id` 语言代码统一替换为 `zh`。
 - **更新源指向本 Fork**：应用内“检查更新”改为读取 `shukanghuang/iphone-link` 的 Releases，版本号升级为 `5.2.0`。
 - **文档中文化**：本 README 与发布说明改为简体中文。
 
