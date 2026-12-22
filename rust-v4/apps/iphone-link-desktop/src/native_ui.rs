@@ -629,6 +629,62 @@ pub fn compute_native_window_target_logical_size(drawer_open: bool, is_landscape
     compute_native_window_target_logical_size_for_profile(drawer_open, is_landscape, "auto")
 }
 
+/// Default window footprint on Windows: fill the monitor work area vertically from the top
+/// edge down to the taskbar, and derive the width from the phone/iPad stage aspect ratio
+/// while preserving the 38px Top Bar + 44px Quick Nav chrome. Portrait phones therefore get
+/// an edge-to-edge full-height window with no vertical gaps; landscape (or a drawer-open
+/// window on a narrow monitor) falls back to width-constrained contain so it never overflows.
+fn compute_native_fitted_window_logical_size(
+    drawer_open: bool,
+    is_landscape: bool,
+    device_profile: &str,
+    scale: f32,
+    wa: WinRect,
+) -> (f32, f32) {
+    let s = if scale.is_finite() && scale > 0.25 { scale } else { 1.0 };
+    let base_w = if is_landscape {
+        NATIVE_LANDSCAPE_WIDTH
+    } else if device_profile.trim().eq_ignore_ascii_case("ipad") {
+        NATIVE_IPAD_PORTRAIT_WIDTH
+    } else {
+        NATIVE_PORTRAIT_WIDTH
+    };
+    let base_h = if is_landscape {
+        NATIVE_LANDSCAPE_HEIGHT
+    } else {
+        NATIVE_PORTRAIT_HEIGHT
+    };
+    let chrome_h = NATIVE_TOP_BAR_HEIGHT + NATIVE_QUICK_NAV_HEIGHT;
+    let stage_aspect = (base_w / (base_h - chrome_h).max(1.0)).max(0.05);
+    let wa_w = wa.width().max(1) as f32;
+    let wa_h = wa.height().max(1) as f32;
+    let chrome_px = chrome_h * s;
+    let drawer_px = if drawer_open { NATIVE_DRAWER_WIDTH * s } else { 0.0 };
+    let avail_stage_h_px = (wa_h - chrome_px).max(1.0);
+    let mut stage_h_px = avail_stage_h_px;
+    let mut stage_w_px = stage_h_px * stage_aspect;
+    let mut total_w_px = stage_w_px + drawer_px;
+    if total_w_px > wa_w {
+        let fit = (wa_w - drawer_px).max(1.0) / stage_w_px.max(1.0);
+        stage_h_px = (avail_stage_h_px * fit).max(1.0);
+        stage_w_px = stage_h_px * stage_aspect;
+        total_w_px = (stage_w_px + drawer_px).min(wa_w);
+    }
+    let total_h_px = (chrome_px + stage_h_px).min(wa_h).max(1.0);
+    (total_w_px / s, total_h_px / s)
+}
+
+fn compute_native_fitted_window_logical_size_for_hwnd(
+    hwnd: isize,
+    drawer_open: bool,
+    is_landscape: bool,
+    device_profile: &str,
+) -> (f32, f32) {
+    let scale = query_hwnd_scale(hwnd);
+    let wa = query_work_area(hwnd);
+    compute_native_fitted_window_logical_size(drawer_open, is_landscape, device_profile, scale, wa)
+}
+
 /// Computes the exact physical pixel rectangle `(x, y, width, height)` for the D3D11 Child `HWND`
 /// (`LiveVideoHwnd`) inside the Slint window client area across DPI scales (`1.0`, `1.25`, `1.5`, etc.),
 /// Portrait/Landscape orientations, Drawer Open/Closed (`-360 px`), and Full Screen.
@@ -1724,10 +1780,12 @@ fn compute_fullscreen_exit_physical_rect(
     device_profile: &str,
     scale: f32,
 ) -> (i32, i32, i32, i32) {
-    let (lw, lh) = compute_native_window_target_logical_size_for_profile(
+    let (lw, lh) = compute_native_fitted_window_logical_size(
         drawer_open,
         is_landscape,
         device_profile,
+        scale,
+        wa,
     );
     let (cx, cy, cw, ch) = compute_centered_window_rect(lw, lh, scale, wa);
     if let Some(rc) = saved_rc {
@@ -3998,8 +4056,9 @@ fn apply_embedded_window_icons_and_aumid(hwnd: isize) {
 
 fn compute_centered_window_rect(logical_w: f32, logical_h: f32, scale: f32, wa: WinRect) -> (i32, i32, u32, u32) {
     let s = if scale.is_finite() && scale > 0.25 { scale } else { 1.0 };
-    let phys_w = (logical_w * s).round().min((wa.width() - 16) as f32).max(320.0) as i32;
-    let phys_h = (logical_h * s).round().min((wa.height() - 16) as f32).max(400.0) as i32;
+    // Full work-area height is intentional (default = vertically edge-to-edge above taskbar).
+    let phys_w = ((logical_w * s).round().max(320.0).min((wa.width().max(1)) as f32)) as i32;
+    let phys_h = ((logical_h * s).round().max(400.0).min((wa.height().max(1)) as f32)) as i32;
     let x = wa.left + ((wa.width() - phys_w) / 2).max(0);
     let y = wa.top + ((wa.height() - phys_h) / 2).max(0);
     (x, y, phys_w as u32, phys_h as u32)
@@ -4048,8 +4107,9 @@ fn compute_resize_preserve_origin_rect(
             }
         }
     }
-    let phys_w = (logical_w * scale).round().min((wa.width() - 16) as f32).max(320.0) as i32;
-    let phys_h = (logical_h * scale).round().min((wa.height() - 16) as f32).max(400.0) as i32;
+    let scale = if scale.is_finite() && scale > 0.25 { scale } else { 1.0 };
+    let phys_w = ((logical_w * scale).round().max(320.0).min((wa.width().max(1)) as f32)) as i32;
+    let phys_h = ((logical_h * scale).round().max(400.0).min((wa.height().max(1)) as f32)) as i32;
     let mut x = cur.left;
     let mut y = cur.top;
     if x + phys_w > wa.right {
@@ -6309,10 +6369,12 @@ pub fn run_native_ui(
     // Create Single Win32 HWND + 2-Layer DirectComposition Presenter with 0 ms white flash
     let init_scale = query_hwnd_scale(0);
     let init_wa = query_work_area(0);
-    let (lw0, lh0) = compute_native_window_target_logical_size_for_profile(
+    let (lw0, lh0) = compute_native_fitted_window_logical_size(
         false,
         false,
         init_prof.as_str(),
+        init_scale,
+        init_wa,
     );
     let (wx0, wy0, wphys0, hphys0) = compute_centered_window_rect(lw0, lh0, init_scale, init_wa);
 
@@ -7322,7 +7384,8 @@ pub fn run_native_ui(
                     to_w,
                 });
             } else {
-                let (lw, lh) = compute_native_window_target_logical_size_for_profile(
+                let (lw, lh) = compute_native_fitted_window_logical_size_for_hwnd(
+                    hwnd,
                     next_open,
                     u.get_is_landscape(),
                     u.get_device_profile().as_str(),
@@ -8389,7 +8452,8 @@ pub fn run_native_ui(
                             }
                             let hwnd = hwnd_t.get();
                             if !u2.get_is_fullscreen() && hwnd != 0 {
-                                let (lw, lh) = compute_native_window_target_logical_size_for_profile(
+                                let (lw, lh) = compute_native_fitted_window_logical_size_for_hwnd(
+                                    hwnd,
                                     u2.get_drawer_open(),
                                     false,
                                     u2.get_device_profile().as_str(),
@@ -8459,7 +8523,8 @@ pub fn run_native_ui(
                             }
                             let hwnd = hwnd_t.get();
                             if !u2.get_is_fullscreen() && hwnd != 0 {
-                                let (lw, lh) = compute_native_window_target_logical_size_for_profile(
+                                let (lw, lh) = compute_native_fitted_window_logical_size_for_hwnd(
+                                    hwnd,
                                     u2.get_drawer_open(),
                                     false,
                                     u2.get_device_profile().as_str(),
@@ -8555,7 +8620,8 @@ pub fn run_native_ui(
                 p.notify_autorotate_manual_override(next_land);
             }
             if !u.get_is_fullscreen() && hwnd != 0 {
-                let (lw, lh) = compute_native_window_target_logical_size_for_profile(
+                let (lw, lh) = compute_native_fitted_window_logical_size_for_hwnd(
+                    hwnd,
                     u.get_drawer_open(),
                     next_land,
                     u.get_device_profile().as_str(),
@@ -8870,7 +8936,8 @@ pub fn run_native_ui(
             }
             let hwnd = hwnd_cell.get();
             if !u.get_is_fullscreen() && hwnd != 0 {
-                let (lw, lh) = compute_native_window_target_logical_size_for_profile(
+                let (lw, lh) = compute_native_fitted_window_logical_size_for_hwnd(
+                    hwnd,
                     u.get_drawer_open(),
                     next_land,
                     u.get_device_profile().as_str(),
@@ -8906,7 +8973,8 @@ pub fn run_native_ui(
                 u.set_device_profile(SharedString::from(prof));
                 let hwnd = hwnd_cell.get();
                 if !u.get_is_fullscreen() && hwnd != 0 {
-                    let (lw, lh) = compute_native_window_target_logical_size_for_profile(
+                    let (lw, lh) = compute_native_fitted_window_logical_size_for_hwnd(
+                        hwnd,
                         u.get_drawer_open(),
                         u.get_is_landscape(),
                         prof,
@@ -8939,7 +9007,8 @@ pub fn run_native_ui(
             sub_st.is_fullscreen.store(false, Ordering::SeqCst);
             let hwnd = hwnd_cell.get();
             if hwnd != 0 {
-                let (lw, lh) = compute_native_window_target_logical_size_for_profile(
+                let (lw, lh) = compute_native_fitted_window_logical_size_for_hwnd(
+                    hwnd,
                     u.get_drawer_open(),
                     u.get_is_landscape(),
                     u.get_device_profile().as_str(),
@@ -11571,7 +11640,8 @@ pub fn run_native_ui(
                             p.set_rotation(new_deg);
                             p.set_window_landscape(want_land);
                             if !u.get_is_fullscreen() && hwnd != 0 {
-                                let (lw, lh) = compute_native_window_target_logical_size_for_profile(
+                                let (lw, lh) = compute_native_fitted_window_logical_size_for_hwnd(
+                                    hwnd,
                                     u.get_drawer_open(),
                                     want_land,
                                     u.get_device_profile().as_str(),
@@ -11593,7 +11663,8 @@ pub fn run_native_ui(
                     router_c.update_config(|c| c.rotation_deg = 0);
                     p.set_rotation(0);
                     if !u.get_is_fullscreen() && hwnd != 0 {
-                        let (lw, lh) = compute_native_window_target_logical_size_for_profile(
+                        let (lw, lh) = compute_native_fitted_window_logical_size_for_hwnd(
+                            hwnd,
                             u.get_drawer_open(),
                             false,
                             u.get_device_profile().as_str(),
@@ -16830,11 +16901,12 @@ mod tests {
             bottom: 1032,
         };
         // 1. Matching layout preserves user-dragged windowed coordinates clamped inside work area
+        // (fitted default on 1920x1032 @ 1.0: drawer open = 798x1032, full work-area height)
         let saved_portrait = Some(WinRect {
             left: 300,
-            top: 90,
-            right: 1006,
-            bottom: 922,
+            top: 0,
+            right: 1098,
+            bottom: 1032,
         });
         let (x1, y1, w1, h1) = compute_fullscreen_exit_physical_rect(
             saved_portrait,
@@ -16844,7 +16916,7 @@ mod tests {
             "iphone17pro",
             1.0,
         );
-        assert_eq!((x1, y1, w1, h1), (300, 90, 706, 832));
+        assert_eq!((x1, y1, w1, h1), (300, 0, 798, 1032));
 
         // 2. If user closed Drawer or rotated to Landscape while in Fullscreen, exit snaps to new Windowed dimensions
         let (x2, y2, w2, h2) = compute_fullscreen_exit_physical_rect(
@@ -16855,7 +16927,7 @@ mod tests {
             "iphone17pro",
             1.0,
         );
-        assert_eq!((w2, h2), (346, 832));
+        assert_eq!((w2, h2), (438, 1032));
         assert!(x2 > 0 && y2 >= 0);
 
         // 3. Verify Slint is-fullscreen flips BEFORE atomic_resize_host_window, while dcomp_presenter.rs keeps atomic_resize_host_window
